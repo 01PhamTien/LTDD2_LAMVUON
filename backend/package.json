@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=22.13.0" },
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "simulate": "node scripts/simulate.js",
     "test": "node --test",
-    "check": "node --check src/server.js && node --check src/app.js"
+    "check": "node --check src/server.js && node --check src/app.js && node --check scripts/simulate.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

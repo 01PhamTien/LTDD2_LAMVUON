@@ -1,0 +1,50 @@
+name: Kiem tra du an
+
+on:
+  push:
+    branches:
+      - phat-trien
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  backend:
+    name: Kiem tra Backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Tai ma nguon
+        uses: actions/checkout@v4
+      - name: Cai Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+      - name: Cai dependencies
+        run: npm install
+      - name: Kiem tra cu phap
+        run: npm run check
+      - name: Chay unit test
+        run: npm test
+      - name: Kiem tra diagram Wokwi
+        run: node -e "JSON.parse(require('fs').readFileSync('../wokwi/diagram.json', 'utf8')); console.log('diagram.json hop le')"
+
+  mobile:
+    name: Kiem tra Mobile Expo SDK 57
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Tai ma nguon
+        uses: actions/checkout@v4
+      - name: Cai Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+      - name: Cai dependencies
+        run: npm install
+      - name: Kiem tra dependency Expo
+        run: npx expo install --check

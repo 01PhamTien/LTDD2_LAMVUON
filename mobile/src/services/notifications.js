@@ -9,7 +9,19 @@ Notifications.setNotificationHandler({
   })
 });
 
+async function prepareAndroidChannel() {
+  if (Notifications.setNotificationChannelAsync) {
+    await Notifications.setNotificationChannelAsync("smart-farm-alerts", {
+      name: "Cảnh báo nông trại",
+      importance: Notifications.AndroidImportance.HIGH,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: "#216B49"
+    });
+  }
+}
+
 export async function showLocalAlertNotification(alert) {
+  await prepareAndroidChannel();
   const permissions = await Notifications.getPermissionsAsync();
   let status = permissions.status;
   if (status !== "granted") {
