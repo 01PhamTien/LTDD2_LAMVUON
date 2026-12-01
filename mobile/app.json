@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Smart Farm",
+    "slug": "smart-farm-ltdd2",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.ltdd.smartfarm"
+    },
+    "ios": {
+      "bundleIdentifier": "com.ltdd.smartfarm"
+    },
+    "plugins": [
+      "expo-notifications"
+    ],
+    "extra": {
+      "farmId": "farm_01",
+      "deviceId": "device_01"
+    }
+  }
+}
