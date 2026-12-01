@@ -2,7 +2,7 @@
 
 Phần mềm đã được chuẩn bị trước. Các bước dưới đây cần thao tác trên máy tính, tài khoản Wokwi/HiveMQ và điện thoại của bạn.
 
-## A. Chạy thử Backend và Simulator trước (chưa cần Wokwi)
+## A. Chạy thử Backend và Simulator trước (chưa cần phần cứng)
 
 1. Cài Node.js 22.13 trở lên.
 2. Clone repository và chuyển sang nhánh phat-trien.
@@ -40,16 +40,16 @@ Không dùng localhost trên điện thoại thật. Điện thoại và máy t�
 3. Thêm sketch.ino từ wokwi/sketch.ino.
 4. Cài các thư viện trong wokwi/libraries.txt bằng Library Manager.
 5. Tạo file secrets.h từ wokwi/secrets.example.h.
-6. Tạo HiveMQ Cloud cluster và credential riêng.
+6. Tạo HiveMQ Cloud cluster và credential riêng cho đồ án.
 7. Điền MQTT_HOST, MQTT_USERNAME và MQTT_PASSWORD trong secrets.h.
 8. Chạy mô phỏng, xem Serial Monitor và kiểm tra kết nối MQTT.
 
-Nếu chưa tạo HiveMQ, firmware vẫn đọc cảm biến và in Serial; dữ liệu chưa đi đến Backend qua MQTT.
+Wokwi Public Gateway có thể kết nối Internet đi ra ngoài nhưng không truy cập trực tiếp mạng LAN. Do đó dùng HiveMQ Cloud làm broker trung gian. Nếu chưa tạo HiveMQ, firmware vẫn đọc cảm biến và in Serial nhưng chưa gửi dữ liệu đến Backend qua MQTT.
 
 ## D. Điều chỉnh cảm biến trong Wokwi
 
 - DHT22: bấm cảm biến để chỉnh nhiệt độ và độ ẩm.
-- Soil potentiometer: chỉnh giá trị độ ẩm đất; giá trị thấp sẽ kích hoạt cảnh báo đất khô.
+- Soil potentiometer: chỉnh giá trị độ ẩm đất; giá trị phần trăm thấp kích hoạt cảnh báo đất khô.
 - MQ-2: chỉnh thuộc tính ppm của cảm biến mô phỏng.
 - Flame potentiometer: tăng giá trị để kích hoạt flameDetected.
 - PIR: dùng thao tác Simulate Motion.
@@ -65,7 +65,7 @@ Nếu chưa tạo HiveMQ, firmware vẫn đọc cảm biến và in Serial; dữ
 - Tạo Firebase project và service account.
 - Chỉ đưa JSON service account vào biến FIREBASE_SERVICE_ACCOUNT_JSON ở môi trường Backend.
 - Không gửi hoặc commit service account lên GitHub.
-- Remote push trên Android cần development build; Expo Go SDK 57 chỉ dùng để kiểm tra giao diện và local notification.
+- Remote push trên Android cần development build; Expo Go SDK 57 dùng để kiểm tra giao diện và local notification.
 
 ## F. Khi có ESP32 thật
 
