@@ -26,10 +26,16 @@ jobs:
         run: npm install
       - name: Kiem tra cu phap
         run: npm run check
-      - name: Chay unit test
+      - name: Chay unit va API test
         run: npm test
       - name: Kiem tra diagram Wokwi
         run: node -e "JSON.parse(require('fs').readFileSync('../wokwi/diagram.json', 'utf8')); console.log('diagram.json hop le')"
+      - name: Kiem tra Docker Compose
+        working-directory: .
+        run: docker compose config --quiet
+      - name: Build Docker image
+        working-directory: .
+        run: docker build -t smart-farm-backend-test ./backend
 
   mobile:
     name: Kiem tra Mobile Expo SDK 57
@@ -48,3 +54,5 @@ jobs:
         run: npm install
       - name: Kiem tra dependency Expo
         run: npx expo install --check
+      - name: Dung thu bundle Android
+        run: npx expo export --platform android
