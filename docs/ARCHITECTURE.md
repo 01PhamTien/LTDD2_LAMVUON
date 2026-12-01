@@ -72,6 +72,13 @@ GasLevel là chỉ số mô phỏng 0-1000, không phải ppm đã hiệu chuẩ
 - Không có MQTT_URL: HTTP simulator hoạt động; lệnh điều khiển được mô phỏng trong Backend.
 - Có MQTT_URL: Backend kết nối broker và publish lệnh xuống thiết bị.
 
-## 7. Bảo mật
+## 7. Giới hạn bản MVP và an toàn
 
-Không commit .env, secrets.h, Firebase service account hoặc token. API ingest HTTP chỉ bật cho phát triển; production cần xác thực thiết bị. Lệnh điều khiển cần được xác thực và ghi nhận.
+- Bản đầu chỉ điều khiển thủ công máy bơm/quạt. Chưa bật tự động tưới hoặc tự động quạt cho đến khi thống nhất ngưỡng, chế độ fail-safe và kiểm thử thiết bị.
+- Chưa có đăng nhập/phân quyền. API hiện phù hợp cho môi trường demo/local; không mở ra Internet công khai trước khi bổ sung xác thực và phân quyền.
+- HTTP telemetry ingest là endpoint phát triển, cần bảo vệ bằng xác thực thiết bị trước khi dùng production.
+- Lệnh điều khiển phải được xác thực và ghi nhận trước khi triển khai thật.
+
+## 8. Bảo mật
+
+Không commit .env, secrets.h, Firebase service account hoặc token. MQTT dùng TLS và credential riêng. Không dùng chỉ số gas mô phỏng để đánh giá an toàn cháy nổ.

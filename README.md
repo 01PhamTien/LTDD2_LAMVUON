@@ -32,16 +32,12 @@ Wokwi ESP32 / Node.js Simulator
 ~~~
 
 ## Cấu trúc
-
 - backend/: Node.js API, MQTT, rule cảnh báo, lưu trữ, simulator và test.
 - mobile/: React Native dùng Expo SDK 57.
 - wokwi/: sơ đồ mạch và firmware ESP32 mô phỏng.
 - docs/: kiến trúc, MQTT contract, API, hướng dẫn chạy và kiểm thử.
 
-## Chạy Backend
-
-Yêu cầu Node.js 22 trở lên.
-
+## Chạy nhanh Backend
 ~~~bash
 cd backend
 cp .env.example .env
@@ -49,21 +45,13 @@ npm install
 npm run dev
 ~~~
 
-API mặc định: http://localhost:3000/api/v1
-
-## Chạy mô phỏng không cần phần cứng
-
 Mở terminal thứ hai:
-
 ~~~bash
 cd backend
 npm run simulate
 ~~~
 
-Simulator tự luân phiên kịch bản bình thường, nhiệt độ cao, đất khô, khí gas, cháy và xâm nhập. Nếu chưa cấu hình MQTT, dữ liệu được gửi qua HTTP tới Backend.
-
-## Chạy Mobile App
-
+## Chạy Mobile
 ~~~bash
 cd mobile
 cp .env.example .env
@@ -71,26 +59,34 @@ npm install
 npx expo start
 ~~~
 
-Ứng dụng được ghim Expo SDK 57 / React Native 0.86. Trên điện thoại thật, đổi địa chỉ API trong mobile/.env thành IPv4 LAN của máy tính, ví dụ http://192.168.1.10:3000/api/v1.
+Trên điện thoại thật, thay API URL trong mobile/.env thành IPv4 LAN của máy tính. Dự án dùng Expo SDK 57.
+
+## Chạy bằng Docker
+~~~bash
+cp .env.docker.example .env
+docker compose --profile demo up --build -d
+~~~
 
 ## Kiểm thử
-
 ~~~bash
 cd backend
 npm test
 ~~~
 
 ## Tài liệu
-
 - [Hướng dẫn chạy dự án](docs/CHAY_DU_AN.md)
+- [Các bước người dùng cần thực hiện](docs/CONG_VIEC_NGUOI_DUNG.md)
 - [Kiến trúc](docs/ARCHITECTURE.md)
 - [Hợp đồng MQTT](docs/HOP_DONG_MQTT.md)
 - [REST API](docs/API.md)
 - [Quy trình Git](docs/DEVELOPMENT_WORKFLOW.md)
 - [Kế hoạch kiểm thử](docs/KE_HOACH_KIEM_THU.md)
 
-## Lưu ý
+## Giới hạn hiện tại
 
-Expo Go phải cùng SDK với dự án. Local notifications có thể kiểm thử trong Expo Go; remote push notification trên Android cần development build. HiveMQ, MongoDB, Firebase và Wokwi cần được cấu hình riêng bằng secret, không commit lên GitHub.
+- API chưa có đăng nhập/phân quyền; chỉ dùng local/demo, chưa mở công khai.
+- Điều khiển máy bơm/quạt hiện là thủ công; chưa bật tự động hóa.
+- Remote FCM trên Android cần development build; Expo Go SDK 57 dùng để chạy UI và local notification.
+- MongoDB, HiveMQ, Firebase và Wokwi cần cấu hình credential riêng; không commit secrets.
 
-Đây là nền tảng phần mềm ban đầu; chưa coi là kiểm thử end-to-end cho đến khi hoàn thành checklist trong docs/KE_HOACH_KIEM_THU.md.
+Không merge nhánh phat-trien vào main cho đến khi hoàn tất kiểm thử end-to-end và người dùng xác nhận.

@@ -45,19 +45,9 @@ Bật thêm simulator:
 docker compose --profile demo up --build -d
 ~~~
 
-Xem log:
+Xem log bằng docker compose logs -f backend simulator. Dừng bằng docker compose down.
 
-~~~bash
-docker compose logs -f backend simulator
-~~~
-
-Dừng:
-
-~~~bash
-docker compose down
-~~~
-
-Dữ liệu MongoDB lưu trong volume smartfarm_mongo_data. Không dùng cấu hình mặc định này cho production nếu chưa thêm bảo mật và backup.
+Dữ liệu MongoDB lưu trong volume smartfarm_mongo_data. Đây là cấu hình local/demo, không dùng production nếu chưa thêm xác thực, backup và bảo mật.
 
 ## 5. Chạy Mobile App
 
@@ -100,7 +90,11 @@ Backend dùng Firebase Admin SDK. Điền FIREBASE_SERVICE_ACCOUNT_JSON bằng J
 
 Remote push trên Android không hoạt động trong Expo Go từ SDK 53 trở lên; cần development build. App vẫn có local notification và danh sách cảnh báo để demo bằng Expo Go.
 
-## 9. Địa chỉ mạng
+## 9. Cảnh báo trước khi deploy công khai
+
+Backend hiện chưa có đăng nhập hoặc phân quyền. Chỉ chạy local/demo hoặc môi trường mạng được kiểm soát. Không mở port Backend công khai và không nối thiết bị thật vào hệ thống điều khiển công khai trước khi bổ sung xác thực API/thiết bị, TLS, giới hạn quyền điều khiển và kiểm thử an toàn.
+
+## 10. Địa chỉ mạng
 
 - Máy tính chạy Backend: localhost:3000.
 - Điện thoại thật: dùng IPv4 LAN của máy tính.
