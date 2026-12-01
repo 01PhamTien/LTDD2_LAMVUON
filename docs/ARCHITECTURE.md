@@ -1,95 +1,77 @@
-# Smart Farm Architecture
+# Kiến trúc hệ thống Smart Farm
 
-## Agreed development principle
+## 1. Mục tiêu
 
-**Simulation First, Hardware Ready.** The first implementation runs without physical devices. The IoT firmware/simulator is an independently replaceable data source. When physical ESP32 boards arrive, they must publish the same MQTT topics and JSON schema so the backend and mobile app do not need source-specific rewrites.
+Xây dựng ứng dụng di động quản lý nông trại thông minh. Hệ thống phải chạy được khi chưa có phần cứng và cho phép thay nguồn mô phỏng bằng ESP32 thật mà không đổi hợp đồng dữ liệu.
 
-## System responsibilities
+## 2. Các tầng
 
-1. **IoT source (Wokwi now, physical ESP32 later)**
-   - Read or simulate environmental and security sensor values.
-   - Publish telemetry and device status over MQTT.
-   - Subscribe to device-control commands.
-   - Report actuator state after applying a command.
-2. **MQTT broker (HiveMQ Cloud)**
-   - Route telemetry, status, alert, and control messages.
-3. **Node.js backend**
-   - Validate incoming messages.
-   - Normalize and process telemetry.
-   - Evaluate alert rules.
-   - Persist readings, alerts, and device state.
-   - Expose REST endpoints to the mobile app.
-   - Send Firebase Cloud Messaging notifications for qualifying alerts.
-4. **React Native mobile app**
-   - Dashboard and live/latest readings.
-   - Sensor history and alert history.
-   - Device state and control actions.
-   - Push-notification handling.
+### IoT
+- Giai đoạn mô phỏng: ESP32 trên Wokwi hoặc Node.js Simulator.
+- Giai đoạn phần cứng: ESP32 thật và cảm biến tương ứng.
+- Thu thập nhiệt độ, độ ẩm không khí, độ ẩm đất, khí gas, tín hiệu cháy và chuyển động.
+- Điều khiển máy bơm và quạt qua relay/đầu ra số.
+- Gửi telemetry, trạng thái và nhận lệnh qua MQTT.
 
-## MQTT topic contract
+### Truyền thông
+- HiveMQ Cloud là MQTT Broker.
+- Dữ liệu đi từ thiết bị đến Backend; lệnh điều khiển đi từ Backend đến thiết bị.
+- MQTT sử dụng TLS và credential riêng.
 
-Use a consistent device-scoped namespace:
+### Backend
+- Node.js + Express cung cấp REST API.
+- MQTT Subscriber nhận dữ liệu từ thiết bị.
+- Telemetry Service kiểm tra và chuẩn hóa dữ liệu.
+- Alert Engine áp dụng ngưỡng cảnh báo tập trung.
+- MongoDB là tùy chọn; nếu chưa cấu hình, Backend chạy in-memory.
+- Firebase Admin tùy chọn để gửi FCM khi có service account và token thiết bị.
 
-- `smartfarm/{farmId}/{deviceId}/telemetry`
-- `smartfarm/{farmId}/{deviceId}/alerts`
-- `smartfarm/{farmId}/{deviceId}/status`
-- `smartfarm/{farmId}/{deviceId}/control`
+### Mobile
+- React Native, Expo SDK 57.
+- Dashboard, giám sát cảm biến, điều khiển thiết bị, lịch sử cảnh báo.
+- Polling REST API mỗi 5 giây ở bản đầu.
+- Local notification dùng được trong Expo Go; remote push cần development build tương thích.
 
-Control messages flow from backend to device. Telemetry/status/alerts flow from device to backend. The backend must validate `farmId` and `deviceId` against the topic and payload.
+## 3. Nguyên tắc thay thế phần cứng
 
-## Telemetry schema v1
+Backend không phụ thuộc vào Wokwi. Wokwi, Node.js Simulator và ESP32 thật phải gửi cùng schema telemetry v1. Trường source chỉ để truy vết nguồn, không dùng để thay đổi nghiệp vụ.
 
-```json
-{
-  "schemaVersion": 1,
-  "farmId": "farm_01",
-  "deviceId": "device_01",
-  "source": "wokwi",
-  "temperature": 28.5,
-  "humidity": 65,
-  "soilMoisture": 42,
-  "gasLevel": 120,
-  "flameDetected": false,
-  "motionDetected": false,
-  "pumpOn": false,
-  "fanOn": false,
-  "recordedAt": "2026-12-01T07:00:00.000Z"
-}
-```
+Khi có ESP32 thật:
+1. Dùng lại topic và JSON schema.
+2. Đổi source thành esp32.
+3. Hiệu chuẩn cách quy đổi giá trị cảm biến.
+4. Cấu hình Wi-Fi, MQTT TLS và credential.
+5. Kiểm thử lệnh điều khiển, trạng thái online và reconnect.
 
-Rules:
-- `source` is metadata (`wokwi`, `simulator`, or `esp32`); business logic must not depend on it.
-- Sensor values use documented units and ranges. Soil moisture is normalized to 0–100%.
-- `recordedAt` is ISO-8601 UTC. Backend also records its own `receivedAt`.
-- Missing/invalid fields are rejected or marked unavailable; never silently treated as safe values.
-- Real and simulated devices publish the same schema version.
+## 4. Chức năng bản đầu
 
-## Alert rules (initial configurable defaults)
+- Dashboard dữ liệu mới nhất.
+- Lịch sử cảm biến.
+- Trạng thái máy bơm và quạt.
+- Cảnh báo nhiệt độ cao/thấp, đất khô, khí gas, cháy, xâm nhập.
+- Xác nhận đã xử lý cảnh báo.
+- Điều khiển thủ công máy bơm/quạt.
+- Bộ mô phỏng tạo kịch bản khi chưa có thiết bị.
 
-- Temperature above/below configured farm thresholds.
-- Soil moisture below configured threshold.
-- Gas level above configured threshold.
-- Flame detected.
-- Motion detected while security monitoring is enabled.
+## 5. Ngưỡng mặc định
 
-The backend is the authoritative rule evaluator. Device-side warnings may be added later, but must not replace server-side validation and alert history.
+Đây là giá trị demo, cần hiệu chỉnh theo cây trồng và môi trường thực tế:
+- Nhiệt độ cao: trên 35°C.
+- Nhiệt độ thấp: dưới 10°C.
+- Độ ẩm đất thấp: dưới 30%.
+- Khí gas: từ 600 đơn vị mô phỏng trở lên.
+- Cháy: flameDetected = true.
+- Xâm nhập: motionDetected = true.
 
-## Simulation plan
+GasLevel là chỉ số mô phỏng 0-1000, không phải ppm đã hiệu chuẩn. MQ-2 thật phải được hiệu chuẩn.
 
-Start with Wokwi ESP32 and virtual sensors/actuators. For scenarios not represented by a physical Wokwi component, use an explicitly labeled simulated input or backend test fixture. A software-only simulator may also publish the same MQTT contract for repeatable integration tests.
+## 6. Chế độ vận hành
 
-## Hardware replacement checklist
+- Không có MONGODB_URI: in-memory, dữ liệu mất khi Backend khởi động lại.
+- Có MONGODB_URI: Backend ghi/đọc MongoDB.
+- Không có MQTT_URL: HTTP simulator hoạt động; lệnh điều khiển được mô phỏng trong Backend.
+- Có MQTT_URL: Backend kết nối broker và publish lệnh xuống thiết bị.
 
-1. Flash the agreed firmware to the physical ESP32.
-2. Configure Wi-Fi and MQTT credentials using local secrets.
-3. Keep the same topic structure and telemetry schema.
-4. Change only `source` to `esp32` and calibrate sensor mappings/units.
-5. Verify reconnect, retained/LWT status if used, QoS, and command acknowledgements.
-6. Run end-to-end tests before considering the hardware source production-ready.
+## 7. Bảo mật
 
-## Security
-
-- Use TLS MQTT and authenticated broker credentials.
-- Never commit credentials, Firebase service-account keys, tokens, or `.env`.
-- Validate control commands and restrict who can publish to control topics.
-- Use command IDs and acknowledgements to avoid ambiguous actuator state.
+Không commit .env, secrets.h, Firebase service account hoặc token. API ingest HTTP chỉ bật cho phát triển; production cần xác thực thiết bị. Lệnh điều khiển cần được xác thực và ghi nhận.

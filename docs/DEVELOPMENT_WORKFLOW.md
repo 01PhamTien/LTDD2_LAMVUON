@@ -1,36 +1,28 @@
-# Git Workflow
+# Quy trình Git
 
-## Branch policy
+## Nhánh
+- **main**: nhánh chính, chỉ chứa phiên bản ổn định đã kiểm thử và được người dùng chấp nhận.
+- **phat-trien**: nhánh phát triển tích hợp. Tất cả thay đổi hiện tại thực hiện tại đây.
+- Nhánh tính năng nếu cần: tên tiếng Việt không dấu, ví dụ tinh-nang/canh-bao, tạo từ phat-trien.
 
-- `main`: stable, reviewed, demo-ready project only.
-- `dev`: integration branch for completed and in-progress features.
-- `feature/<short-name>`: optional short-lived branches for individual features, branched from `dev`.
+Nhánh dev được tạo ở bước khởi tạo ban đầu trước khi thống nhất quy ước tiếng Việt. Từ nay không dùng dev để phát triển; nhánh làm việc chính là phat-trien.
 
-All development changes go to `dev` (or a feature branch merged into `dev`). Do not commit feature work directly to `main`.
+## Quy tắc commit
 
-## Completion and release
+Commit message viết tiếng Việt, ngắn gọn, mô tả đúng thay đổi. Ví dụ:
+- Thêm nền tảng Backend và API
+- Tích hợp MQTT và xử lý cảnh báo
+- Xây dựng giao diện ứng dụng di động
+- Sửa lỗi đồng bộ trạng thái thiết bị
 
-1. Implement and test a feature on a feature branch or directly on `dev`.
-2. Review the diff and verify the app/backend still work.
-3. Merge feature branches into `dev`.
-4. When the full project is complete and accepted, open a pull request from `dev` to `main`.
-5. Merge that pull request only after final review and end-to-end validation.
+## Quy trình
+1. Phát triển trên phat-trien hoặc nhánh tính năng tiếng Việt.
+2. Kiểm tra diff và chạy test liên quan.
+3. Tích hợp nhánh tính năng vào phat-trien.
+4. Chỉ khi toàn bộ dự án hoàn thành, kiểm thử end-to-end và được người dùng xác nhận mới tạo Pull Request phat-trien sang main.
+5. Không tự động merge và không ghi code trực tiếp lên main.
 
-No automatic merge from `dev` to `main`.
-
-## Commit conventions
-
-Use concise conventional prefixes where practical:
-
-- `feat:` new functionality
-- `fix:` bug fix
-- `docs:` documentation
-- `test:` tests
-- `refactor:` internal restructuring
-- `chore:` tooling/configuration
-
-## Collaboration split
-
-- Assistant: repository structure, backend, API, MQTT integration, database layer, notification integration, mobile app and documentation; provide tested code and setup instructions.
-- User: Wokwi/ESP32 firmware and circuit work when direct simulator/hardware interaction is needed. Assistant provides exact wiring, code, configuration and test steps, then reviews user-provided results.
-- Shared: agree on MQTT topics, JSON schema, thresholds, and acceptance tests before changing contracts.
+## Phân công
+- Trợ lý: Backend, API, MQTT integration, Database, Firebase Admin, React Native App, tài liệu và test.
+- Người dùng: thao tác tạo/chạy Wokwi, cung cấp thông tin broker bí mật, chạy thử trên máy/điện thoại và kiểm tra phần cứng khi có.
+- Cùng thống nhất: topic, schema, ngưỡng cảnh báo và tiêu chí nghiệm thu.

@@ -1,82 +1,96 @@
 # Smart Farm - LTDD2_LAMVUON
 
-Du an ung dung di dong quan ly nong trai thong minh, phat trien theo huong Simulation First - Hardware Ready.
+Ứng dụng di động quản lý nông trại thông minh, phát triển theo nguyên tắc **Simulation First - Hardware Ready**.
 
-## Trang thai repository
+- Hiện tại: mô phỏng ESP32 và cảm biến bằng Wokwi hoặc Node.js Simulator.
+- Khi có thiết bị: thay nguồn dữ liệu bằng ESP32 thật, giữ nguyên MQTT Topic, JSON Schema, Backend và Mobile App.
+- Nhánh phát triển: **phat-trien**.
+- Nhánh phát hành: **main** (không phát triển trực tiếp).
 
-Repository hien tai duoc khoi tao moi. Phien ban dau tien tap trung vao tang IoT simulation va MQTT contract de co the thay Wokwi bang ESP32 that ma khong doi Backend/App.
+## Kiến trúc
 
-## Kien truc
+~~~text
+Wokwi ESP32 / Node.js Simulator
+             | MQTT over TLS
+             v
+         HiveMQ Cloud
+             | MQTT Subscriber
+             v
+       Node.js + Express
+       - Validate telemetry
+       - Alert rules
+       - MongoDB / in-memory
+       - REST API
+       - Firebase Admin (optional)
+             | REST polling
+             v
+       React Native / Expo SDK 57
+       - Dashboard
+       - Sensors
+       - Devices
+       - Alerts
+~~~
 
-```text
-Wokwi ESP32 simulator  ---- MQTT ----> HiveMQ Cloud
-                                          |
-                                          v
-                                   Node.js Backend
-                                   - MQTT subscriber
-                                   - REST API
-                                   - Rule engine
-                                   - Mock data simulator
-                                          |
-                                  REST / WebSocket (later)
-                                          |
-                                          v
-                                    React Native App
-```
+## Cấu trúc
 
-## MQTT contract
+- backend/: Node.js API, MQTT, rule cảnh báo, lưu trữ, simulator và test.
+- mobile/: React Native dùng Expo SDK 57.
+- wokwi/: sơ đồ mạch và firmware ESP32 mô phỏng.
+- docs/: kiến trúc, MQTT contract, API, hướng dẫn chạy và kiểm thử.
 
-- `smartfarm/farm_01/device_01/telemetry`
-- `smartfarm/farm_01/device_01/alerts`
-- `smartfarm/farm_01/device_01/status`
-- `smartfarm/farm_01/device_01/control`
+## Chạy Backend
 
-Telemetry JSON:
+Yêu cầu Node.js 22 trở lên.
 
-```json
-{
-  "schemaVersion": 1,
-  "farmId": "farm_01",
-  "deviceId": "device_01",
-  "source": "wokwi",
-  "temperature": 28.5,
-  "humidity": 65,
-  "soilMoisture": 42,
-  "gasLevel": 120,
-  "flameDetected": false,
-  "motionDetected": false,
-  "pumpOn": false,
-  "fanOn": false,
-  "recordedAt": "2026-12-01T07:00:00.000Z"
-}
-```
-
-Khi thay bang ESP32 that, giu nguyen topic va schema; chi thay `source` thanh `esp32`.
-
-## Chay backend
-
-```bash
+~~~bash
 cd backend
 cp .env.example .env
 npm install
 npm run dev
-```
+~~~
 
-Mac dinh backend chay che do local va mo API tai `http://localhost:3000`. MQTT chi duoc ket noi khi cau hinh `MQTT_URL`.
+API mặc định: http://localhost:3000/api/v1
 
-## Mo phong khong can phan cung
+## Chạy mô phỏng không cần phần cứng
 
-```bash
+Mở terminal thứ hai:
+
+~~~bash
 cd backend
 npm run simulate
-```
+~~~
 
-Simulator gui telemetry theo MQTT neu co `MQTT_URL`; neu khong co, no gui truc tiep vao rule engine cua backend qua HTTP. Xem `backend/README.md`.
+Simulator tự luân phiên kịch bản bình thường, nhiệt độ cao, đất khô, khí gas, cháy và xâm nhập. Nếu chưa cấu hình MQTT, dữ liệu được gửi qua HTTP tới Backend.
 
-## Wokwi
+## Chạy Mobile App
 
-Mo thu muc `wokwi/` va dua `diagram.json` + `sketch.ino` vao mot project ESP32 tren https://wokwi.com/. Cau hinh MQTT host/username/password trong Secret Manager cua Wokwi (khong commit thong tin that).
+~~~bash
+cd mobile
+cp .env.example .env
+npm install
+npx expo start
+~~~
 
-## Bao mat
+Ứng dụng được ghim Expo SDK 57 / React Native 0.86. Trên điện thoại thật, đổi địa chỉ API trong mobile/.env thành IPv4 LAN của máy tính, ví dụ http://192.168.1.10:3000/api/v1.
 
-Khong commit `.env`, token Firebase, MQTT password hoac private key. Chi su dung credential test trong moi truong phat trien.
+## Kiểm thử
+
+~~~bash
+cd backend
+npm test
+~~~
+
+## Tài liệu
+
+- [Hướng dẫn chạy dự án](docs/CHAY_DU_AN.md)
+- [Kiến trúc](docs/ARCHITECTURE.md)
+- [Hợp đồng MQTT](docs/HOP_DONG_MQTT.md)
+- [REST API](docs/API.md)
+- [Quy trình Git](docs/DEVELOPMENT_WORKFLOW.md)
+- [Kế hoạch kiểm thử](docs/KE_HOACH_KIEM_THU.md)
+
+## Lưu ý
+
+Expo Go phải cùng SDK với dự án. Local notifications có thể kiểm thử trong Expo Go; remote push notification trên Android cần development build. HiveMQ, MongoDB, Firebase và Wokwi cần được cấu hình riêng bằng secret, không commit lên GitHub.
+
+Đây là nền tảng phần mềm ban đầu; chưa coi là kiểm thử end-to-end cho đến khi hoàn thành checklist trong docs/KE_HOACH_KIEM_THU.md.
