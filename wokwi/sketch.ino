@@ -19,7 +19,6 @@
 #define DEVICE_SOURCE "wokwi"
 #endif
 
-// GPIO duoc chon de co the thay the bang ESP32 DevKit V1 that.
 static const int DHT_PIN = 15;
 static const int GAS_PIN = 34;
 static const int SOIL_PIN = 35;
@@ -48,9 +47,7 @@ String topicFor(const char* suffix) {
 
 String isoTimestamp() {
   struct tm timeInfo;
-  if (!getLocalTime(&timeInfo, 20)) {
-    return "1970-01-01T00:00:00.000Z";
-  }
+  if (!getLocalTime(&timeInfo, 20)) return "1970-01-01T00:00:00.000Z";
   char buffer[25];
   strftime(buffer, sizeof(buffer), "%Y-%m-%dT%H:%M:%S.000Z", &timeInfo);
   return String(buffer);
@@ -63,7 +60,6 @@ void applyActuators() {
 
 void publishStatus() {
   if (!mqttClient.connected()) return;
-
   JsonDocument doc;
   doc["schemaVersion"] = 1;
   doc["farmId"] = FARM_ID;
@@ -110,13 +106,11 @@ void connectWifi() {
   Serial.print("[WiFi] Dang ket noi Wokwi-GUEST");
   WiFi.mode(WIFI_STA);
   WiFi.begin("Wokwi-GUEST", "", 6);
-
   const unsigned long startedAt = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - startedAt < 20000) {
     delay(250);
     Serial.print(".");
   }
-
   if (WiFi.status() == WL_CONNECTED) {
     Serial.println();
     Serial.print("[WiFi] Da ket noi, IP: ");
@@ -129,28 +123,22 @@ void connectWifi() {
 }
 
 bool connectMqtt() {
+  lastMqttAttemptAt = millis();
   if (WiFi.status() != WL_CONNECTED) return false;
   if (strlen(MQTT_HOST) == 0 || String(MQTT_HOST).startsWith("YOUR_")) {
     Serial.println("[MQTT] Chua dien MQTT_HOST trong secrets.h.");
     return false;
   }
 
-  lastMqttAttemptAt = millis();
   const String clientId = String("smartfarm-") + DEVICE_ID + "-" + String((uint32_t)ESP.getEfuseMac(), HEX);
   const String statusTopic = topicFor("status");
   const char* willPayload = "{\"schemaVersion\":1,\"farmId\":\"" FARM_ID "\",\"deviceId\":\"" DEVICE_ID "\",\"source\":\"" DEVICE_SOURCE "\",\"online\":false}";
 
   Serial.print("[MQTT] Dang ket noi ");
   Serial.println(MQTT_HOST);
-
   const bool connected = mqttClient.connect(
-    clientId.c_str(),
-    MQTT_USERNAME,
-    MQTT_PASSWORD,
-    statusTopic.c_str(),
-    1,
-    true,
-    willPayload
+    clientId.c_str(), MQTT_USERNAME, MQTT_PASSWORD,
+    statusTopic.c_str(), 1, true, willPayload
   );
 
   if (connected) {
@@ -174,10 +162,8 @@ void publishTelemetry() {
 
   const int soilRaw = analogRead(SOIL_PIN);
   const int soilMoisture = constrain(map(soilRaw, 0, 4095, 100, 0), 0, 100);
-
   const int gasRaw = analogRead(GAS_PIN);
   const int gasLevel = constrain(map(gasRaw, 0, 4095, 0, GAS_LEVEL_MAX), 0, GAS_LEVEL_MAX);
-
   const int flameRaw = analogRead(FLAME_PIN);
   const bool flameDetected = flameRaw >= FLAME_RAW_THRESHOLD;
   const bool motionDetected = digitalRead(PIR_PIN) == HIGH;
@@ -199,11 +185,8 @@ void publishTelemetry() {
 
   char payload[640];
   serializeJson(doc, payload, sizeof(payload));
-
   const String topic = topicFor("telemetry");
-  if (mqttClient.connected()) {
-    mqttClient.publish(topic.c_str(), payload, false);
-  }
+  if (mqttClient.connected()) mqttClient.publish(topic.c_str(), payload, false);
 
   Serial.print("[DATA] T=");
   Serial.print(climate.temperature, 1);
@@ -222,20 +205,17 @@ void publishTelemetry() {
 void setup() {
   Serial.begin(115200);
   delay(300);
-
   analogReadResolution(12);
   pinMode(PIR_PIN, INPUT);
   pinMode(PUMP_PIN, OUTPUT);
   pinMode(FAN_PIN, OUTPUT);
   applyActuators();
-
   dht.setup(DHT_PIN, DHTesp::DHT22);
 
 #if MQTT_INSECURE_TLS
   // Chi dung de demo tren Wokwi. ESP32 that phai xac thuc CA certificate.
   secureClient.setInsecure();
 #else
-  // Khi dung phan cung that, bo sung MQTT_ROOT_CA trong secrets.h va dung setCACert.
   #ifdef MQTT_ROOT_CA
     secureClient.setCACert(MQTT_ROOT_CA);
   #endif
@@ -244,7 +224,6 @@ void setup() {
   mqttClient.setServer(MQTT_HOST, MQTT_PORT);
   mqttClient.setCallback(onMqttMessage);
   mqttClient.setBufferSize(768);
-
   connectWifi();
   if (WiFi.status() == WL_CONNECTED) connectMqtt();
 }
@@ -264,7 +243,6 @@ void loop() {
   }
 
   mqttClient.loop();
-
   if (millis() - lastTelemetryAt >= TELEMETRY_INTERVAL_MS) {
     lastTelemetryAt = millis();
     publishTelemetry();

@@ -8,7 +8,7 @@ import {
   Text,
   View
 } from "react-native";
-import { COLORS, Pill } from "./src/components/ui";
+import { COLORS } from "./src/components/ui";
 import { useFarmData } from "./src/hooks/useFarmData";
 import { showLocalAlertNotification } from "./src/services/notifications";
 import DashboardScreen from "./src/screens/DashboardScreen";
@@ -60,11 +60,7 @@ export default function App() {
   }
 
   async function controlDevice(payload) {
-    try {
-      await data.sendControl(payload);
-    } catch (error) {
-      throw error;
-    }
+    await data.sendControl(payload);
   }
 
   async function acknowledgeAlert(alertId) {
@@ -75,7 +71,13 @@ export default function App() {
   let screen = null;
 
   if (activeTab === "dashboard") {
-    screen = <DashboardScreen {...data} onNavigate={setActiveTab} />;
+    screen = (
+      <DashboardScreen
+        {...data}
+        onRefresh={() => data.refresh(true)}
+        onNavigate={setActiveTab}
+      />
+    );
   } else if (activeTab === "sensors") {
     screen = <SensorsScreen readings={data.readings} refreshing={data.refreshing} onRefresh={() => data.refresh(true)} />;
   } else if (activeTab === "devices") {
