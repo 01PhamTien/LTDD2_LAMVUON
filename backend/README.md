@@ -1,8 +1,8 @@
 # Backend Smart Farm
 
-Node.js 22+, Express 5, MQTT, MongoDB tùy chọn và Firebase Admin tùy chọn.
+Node.js 22.13+, Express 5, MQTT, MongoDB tùy chọn và Firebase Admin tùy chọn.
 
-## Cài đặt
+## Cài đặt trực tiếp
 ~~~bash
 cp .env.example .env
 npm install
@@ -16,6 +16,13 @@ npm run dev
 - npm run simulate -- fire: chạy riêng kịch bản cháy.
 - npm test: chạy kiểm thử bằng node:test.
 - npm run check: kiểm tra cú pháp entry point.
+
+## Docker
+Từ thư mục gốc repository:
+~~~bash
+docker compose up --build -d mongo backend
+docker compose --profile demo up --build -d
+~~~
 
 ## Chế độ không cần dịch vụ ngoài
 
