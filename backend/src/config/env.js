@@ -3,13 +3,18 @@ const numberValue = (value, fallback) => {
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
+const nodeEnv = process.env.NODE_ENV || "development";
+const allowHttpIngest = process.env.ALLOW_HTTP_INGEST === undefined
+  ? nodeEnv !== "production"
+  : process.env.ALLOW_HTTP_INGEST === "true";
+
 export const env = Object.freeze({
-  nodeEnv: process.env.NODE_ENV || "development",
+  nodeEnv,
   port: numberValue(process.env.PORT, 3000),
   corsOrigin: process.env.CORS_ORIGIN || "*",
   defaultFarmId: process.env.DEFAULT_FARM_ID || "farm_01",
   defaultDeviceId: process.env.DEFAULT_DEVICE_ID || "device_01",
-  allowHttpIngest: process.env.ALLOW_HTTP_INGEST !== "false",
+  allowHttpIngest,
   mongoUri: process.env.MONGODB_URI || "",
   mqttUrl: process.env.MQTT_URL || "",
   mqttUsername: process.env.MQTT_USERNAME || "",

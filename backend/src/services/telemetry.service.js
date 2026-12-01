@@ -10,6 +10,13 @@ export function validateTelemetry(payload) {
   for (const field of ["farmId", "deviceId"]) {
     if (typeof payload[field] !== "string" || !payload[field].trim()) errors.push(field + " la truong bat buoc.");
   }
+  if (payload.schemaVersion !== undefined && Number(payload.schemaVersion) !== 1) {
+    errors.push("schemaVersion hien chi ho tro phien ban 1.");
+  }
+  if (payload.source && !["wokwi", "simulator", "esp32"].includes(payload.source)) {
+    errors.push("source phai la wokwi, simulator hoac esp32.");
+  }
+
   const ranges = {
     temperature: [-40, 125],
     humidity: [0, 100],

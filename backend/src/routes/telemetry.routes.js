@@ -5,7 +5,7 @@ import { ingestTelemetry } from "../services/telemetry.service.js";
 const router = Router();
 router.post("/", async (req, res, next) => {
   try {
-    if (!env.allowHttpIngest && env.nodeEnv === "production") {
+    if (!env.allowHttpIngest) {
       return res.status(403).json({ success: false, message: "HTTP telemetry ingest da bi tat." });
     }
     const result = await ingestTelemetry(req.body);

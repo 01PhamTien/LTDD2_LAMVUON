@@ -5,6 +5,8 @@ import { validateTelemetry } from "../src/services/telemetry.service.js";
 const validPayload = {
   farmId: "farm_01",
   deviceId: "device_01",
+  schemaVersion: 1,
+  source: "simulator",
   temperature: 28,
   humidity: 60,
   soilMoisture: 45,
@@ -25,5 +27,10 @@ test("tu choi telemetry ngoai khoang", () => {
 
 test("tu choi telemetry thieu dinh danh", () => {
   const result = validateTelemetry({ ...validPayload, farmId: "" });
+  assert.equal(result.valid, false);
+});
+
+test("tu choi schema khong duoc ho tro", () => {
+  const result = validateTelemetry({ ...validPayload, schemaVersion: 2 });
   assert.equal(result.valid, false);
 });

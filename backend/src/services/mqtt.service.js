@@ -40,11 +40,21 @@ export function startMqtt() {
 
   client.on("message", async (topic, buffer) => {
     try {
-      const payload = JSON.parse(buffer.toString());
       const parts = topic.split("/");
-      const farmId = payload.farmId || parts[1];
-      const deviceId = payload.deviceId || parts[2];
+      if (parts.length !== 4 || parts[0] !== env.mqttTopicPrefix) {
+        throw new Error("MQTT topic khong dung cau truc.");
+      }
+      const payload = JSON.parse(buffer.toString());
+      const farmId = parts[1];
+      const deviceId = parts[2];
       const kind = parts[3];
+
+      if (payload.farmId && payload.farmId !== farmId) {
+        throw new Error("farmId trong payload khong khop topic.");
+      }
+      if (payload.deviceId && payload.deviceId !== deviceId) {
+        throw new Error("deviceId trong payload khong khop topic.");
+      }
 
       if (kind === "telemetry") {
         await ingestTelemetry({ ...payload, farmId, deviceId });
