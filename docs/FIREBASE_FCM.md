@@ -7,7 +7,7 @@ Tài liệu này triển khai FCM trực tiếp: Android native device token -> 
 - Expo SDK 57, Android app ID: com.ltdd.smartfarm.
 - Android Development Build; Expo Go Android không hỗ trợ remote push từ SDK 53 trở lên.
 - Firebase project và Cloud Messaging API.
-- Google Services file google-services.json.
+- google-services.json cho Android app.
 - Firebase service account JSON cho Backend.
 
 ## 2. Firebase Console
@@ -15,12 +15,34 @@ Tài liệu này triển khai FCM trực tiếp: Android native device token -> 
 1. Mở https://console.firebase.google.com/ và tạo project.
 2. Thêm Android app với package name chính xác: com.ltdd.smartfarm.
 3. Tải google-services.json.
-4. Đặt file tại mobile/google-services.json. File này bị Git ignore trong repository.
+4. Đặt file tại mobile/google-services.json. File này bị Git Ignore trong repository.
 5. Trong Project settings > Service accounts, tạo private key JSON cho service account.
 6. Bật Firebase Cloud Messaging API (HTTP v1) trong Google Cloud project gắn với Firebase.
 7. Đặt service account file tại backend/firebase-service-account.json. Không commit, không gửi qua chat, không đưa vào Mobile App.
 
-## 3. Cấu hình Backend
+## 3. Đưa google-services.json lên EAS dưới dạng file secret
+
+Từ thư mục mobile, kiểm tra file:
+
+~~~powershell
+Test-Path .\\google-services.json
+~~~
+
+Kết quả phải là True. Sau đó tải file lên EAS project, không commit vào Git:
+
+~~~powershell
+npx eas-cli@latest env:set --name GOOGLE_SERVICES_JSON --type file --value .\\google-services.json --environment development --visibility secret
+~~~
+
+Nếu EAS CLI hỏi xác nhận upload file, xác nhận. Kiểm tra biến đã tồn tại:
+
+~~~powershell
+npx eas-cli@latest env:list --environment development
+~~~
+
+Không hiển thị hoặc chia sẻ nội dung file trong log/chat. GOOGLE_SERVICES_JSON là file environment variable dùng để cung cấp file bị Git Ignore cho EAS Build.
+
+## 4. Cấu hình Backend
 
 Trong backend/.env:
 
@@ -32,20 +54,13 @@ Backend chạy từ thư mục backend, nên đường dẫn trên trỏ tới b
 
 Khởi động lại Backend sau khi đặt file.
 
-## 4. Cấu hình Mobile
+## 5. Cấu hình Mobile và EAS
 
-app.json đã khai báo:
-- android.googleServicesFile = ./google-services.json
-- expo-notifications defaultChannel = smart-farm-alerts
-- package name = com.ltdd.smartfarm
+mobile/app.json chứa package name và plugin Expo Notifications. mobile/app.config.js dùng GOOGLE_SERVICES_JSON từ EAS, hoặc fallback về ./google-services.json khi chạy local.
 
-Mobile lấy native token bằng Notifications.getDevicePushTokenAsync() rồi đăng ký với Backend qua PUT /api/v1/devices/device_01/push-token.
+mobile/eas.json ghim development build vào EAS environment development.
 
-Backend lưu token và gửi FCM khi Alert Engine tạo cảnh báo mới.
-
-## 5. Cài và tạo Development Build
-
-Expo Go chỉ dùng để kiểm tra local notification. Remote push trên Android yêu cầu development build.
+## 6. Tạo Development Build
 
 Tại thư mục mobile:
 
@@ -53,15 +68,14 @@ Tại thư mục mobile:
 npm install
 npx expo install --check
 npx eas-cli@latest login
-npx eas-cli@latest init
 npx eas-cli@latest build --platform android --profile development
 ~~~
 
-Nếu EAS hỏi tạo project, xác nhận. EAS có thể yêu cầu cấu hình credentials cho Android.
+Nếu đã đăng nhập và liên kết EAS project thì không cần chạy lại login/init.
 
-Cài APK development build được tạo ra lên điện thoại Android. Không gỡ Expo Go bắt buộc; có thể cài song song app Smart Farm development build vì package ID khác Expo Go.
+EAS tạo APK development build. Cài APK lên điện thoại Android. Có thể giữ Expo Go song song.
 
-## 6. Kiểm thử
+## 7. Kiểm thử
 
 1. Chạy Backend với service account đã cấu hình.
 2. Chạy app development build trên điện thoại thật.
@@ -73,10 +87,10 @@ Cài APK development build được tạo ra lên điện thoại Android. Khôn
 
 API thử FCM chỉ hoạt động khi NODE_ENV khác production.
 
-## 7. Bảo mật
+## 8. Bảo mật
 
 - Không commit backend/firebase-service-account.json.
 - Không gửi service account private key qua chat.
 - Không đặt service account trong mobile hoặc google-services.json.
-- google-services.json là cấu hình ứng dụng Android; service account JSON là khóa riêng tư có quyền gửi thông báo.
+- google-services.json là cấu hình Android app; service account JSON là khóa riêng tư có quyền gửi thông báo.
 - API hiện tại chưa có đăng nhập/phân quyền; chỉ dùng local/demo và không mở công khai.
