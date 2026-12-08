@@ -15,6 +15,7 @@ const deviceState = { pumpOn: false, fanOn: false };
 let tick = 0;
 let connected = false;
 let stopping = false;
+let mqttWaitLogged = false;
 
 const mqttClient = env.mqttUrl ? mqtt.connect(env.mqttUrl, {
   username: env.mqttUsername || undefined,
@@ -34,11 +35,7 @@ const mqttClient = env.mqttUrl ? mqtt.connect(env.mqttUrl, {
 function publishStatus() {
   if (!mqttClient?.connected) return;
   const status = createDeviceStatus({
-    farmId,
-    deviceId,
-    source: "simulator",
-    state: deviceState,
-    online: true
+    farmId, deviceId, source: "simulator", state: deviceState, online: true
   });
   mqttClient.publish(statusTopic, JSON.stringify(status), { qos: 1, retain: true }, (error) => {
     if (error) console.error("[Simulator] Khong gui duoc status:", error.message);
@@ -49,6 +46,7 @@ function publishStatus() {
 if (mqttClient) {
   mqttClient.on("connect", () => {
     connected = true;
+    mqttWaitLogged = false;
     console.log("[Simulator] Da ket noi MQTT.");
     mqttClient.subscribe(controlTopic, { qos: 1 }, (error) => {
       if (error) {
@@ -118,7 +116,14 @@ function buildTelemetry() {
 }
 
 async function sendTelemetry(data) {
-  if (mqttClient && connected) {
+  if (mqttClient) {
+    if (!connected) {
+      if (!mqttWaitLogged) {
+        console.warn("[Simulator] MQTT da duoc cau hinh nhung chua ket noi; tam thoi khong gui telemetry.");
+        mqttWaitLogged = true;
+      }
+      return;
+    }
     mqttClient.publish(telemetryTopic, JSON.stringify(data), { qos: 1 }, (error) => {
       if (error) console.error("[Simulator] Gui telemetry MQTT that bai:", error.message);
     });
@@ -139,11 +144,9 @@ async function sendTelemetry(data) {
 }
 
 console.log("[Simulator] Bat dau. Kich ban: " + requestedScenario + ". Chu ky: " + interval + "ms.");
-if (mqttClient) {
-  console.log("[Simulator] Che do MQTT: vua gui telemetry vua nhan lenh dieu khien.");
-} else {
-  console.log("[Simulator] Che do HTTP: khong co MQTT_URL, lenh dieu khien duoc mo phong boi Backend.");
-}
+console.log(mqttClient
+  ? "[Simulator] Che do MQTT: publish telemetry va subscribe control/status."
+  : "[Simulator] Che do HTTP: chua cau hinh MQTT_URL, lenh duoc mo phong boi Backend.");
 
 await sendTelemetry(buildTelemetry());
 const timer = setInterval(() => {

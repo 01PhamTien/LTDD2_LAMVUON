@@ -19,7 +19,7 @@ export const env = Object.freeze({
   mqttUrl: process.env.MQTT_URL || "",
   mqttUsername: process.env.MQTT_USERNAME || "",
   mqttPassword: process.env.MQTT_PASSWORD || "",
-  mqttTopicPrefix: process.env.MQTT_TOPIC_PREFIX || "smartfarm",
+  mqttTopicPrefix: (process.env.MQTT_TOPIC_PREFIX || "smartfarm/ltdd2_lamvuon").replace(/\/+$/, ""),
   alertCooldownMs: numberValue(process.env.ALERT_COOLDOWN_MS, 120000),
   simulatorIntervalMs: numberValue(process.env.SIMULATOR_INTERVAL_MS, 5000),
   simulatorApiUrl: process.env.SIMULATOR_API_URL || "http://localhost:3000/api/v1/telemetry",

@@ -40,24 +40,34 @@ export function startMqtt() {
 
   client.on("message", async (topic, buffer) => {
     try {
-      const parts = topic.split("/");
-      if (parts.length !== 4 || parts[0] !== env.mqttTopicPrefix) {
-        throw new Error("MQTT topic khong dung cau truc.");
+      const topicPrefix = env.mqttTopicPrefix + "/";
+      if (!topic.startsWith(topicPrefix)) return;
+
+      const parts = topic.slice(topicPrefix.length).split("/");
+      if (parts.length !== 3) {
+        console.warn("[MQTT] Bo qua topic sai cau truc:", topic);
+        return;
       }
+
+      const [farmId, deviceId, kind] = parts;
       const payload = JSON.parse(buffer.toString());
-      const farmId = parts[1];
-      const deviceId = parts[2];
-      const kind = parts[3];
 
       if (payload.farmId && payload.farmId !== farmId) {
-        throw new Error("farmId trong payload khong khop topic.");
+        console.warn("[MQTT] Bo qua message sai farmId:", topic);
+        return;
       }
       if (payload.deviceId && payload.deviceId !== deviceId) {
-        throw new Error("deviceId trong payload khong khop topic.");
+        console.warn("[MQTT] Bo qua message sai deviceId:", topic);
+        return;
       }
 
       if (kind === "telemetry") {
-        await ingestTelemetry({ ...payload, farmId, deviceId });
+        try {
+          await ingestTelemetry({ ...payload, farmId, deviceId });
+        } catch (error) {
+          const details = Array.isArray(error.details) ? error.details.join("; ") : error.message;
+          console.warn("[MQTT] Bo qua telemetry khong hop le:", topic, "|", details);
+        }
       } else if (kind === "status") {
         const device = await upsertDevice({
           ...payload, farmId, deviceId,
@@ -74,7 +84,7 @@ export function startMqtt() {
         eventBus.emit("alert", alert);
       }
     } catch (error) {
-      console.error("[MQTT] Khong xu ly duoc message:", error.message);
+      console.error("[MQTT] Khong xu ly duoc message:", topic, error.message);
     }
   });
   return client;

@@ -9,7 +9,7 @@
 #define MQTT_PASSWORD ""
 
 #define MQTT_INSECURE_TLS true
-#define MQTT_TOPIC_PREFIX "smartfarm"
+#define MQTT_TOPIC_PREFIX "smartfarm/ltdd2_lamvuon"
 #define FARM_ID "farm_01"
 #define DEVICE_ID "device_01"
 #define DEVICE_SOURCE "wokwi"
