@@ -11,9 +11,11 @@ coverage/
 Thumbs.db
 *.log
 backend/node_modules/
+backend/firebase-service-account.json
 mobile/node_modules/
 mobile/.expo/
 mobile/android/
 mobile/ios/
+mobile/google-services.json
 wokwi/secrets.h
 wokwi/credentials.h

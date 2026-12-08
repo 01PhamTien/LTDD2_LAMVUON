@@ -6,13 +6,21 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "android": {
-      "package": "com.ltdd.smartfarm"
+      "package": "com.ltdd.smartfarm",
+      "googleServicesFile": "./google-services.json"
     },
     "ios": {
       "bundleIdentifier": "com.ltdd.smartfarm"
     },
     "plugins": [
-      "expo-notifications"
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "smart-farm-alerts",
+          "color": "#216B49"
+        }
+      ],
+      "expo-dev-client"
     ],
     "extra": {
       "farmId": "farm_01",

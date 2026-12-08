@@ -3,7 +3,16 @@ import { Text, View } from "react-native";
 import { ActionButton, Card, COLORS, Pill, ScreenScroll, SectionTitle } from "../components/ui";
 import { API_BASE_URL, DEVICE_ID, FARM_ID } from "../config";
 
-export default function SettingsScreen({ connected, usingDemoData, error, refreshing, onRefresh, onTestNotification }) {
+export default function SettingsScreen({
+  connected,
+  usingDemoData,
+  error,
+  refreshing,
+  remotePushReady,
+  onRefresh,
+  onTestNotification,
+  onTestRemoteNotification
+}) {
   return (
     <ScreenScroll refreshing={refreshing} onRefresh={onRefresh}>
       <View>
@@ -40,12 +49,17 @@ export default function SettingsScreen({ connected, usingDemoData, error, refres
       </Card>
 
       <Card>
-        <Text style={{ color: COLORS.text, fontWeight: "900", fontSize: 16 }}>Thông báo</Text>
-        <Text style={{ color: COLORS.muted, fontSize: 12, lineHeight: 19, marginTop: 7 }}>
-          Expo Go hỗ trợ thông báo cục bộ. Thông báo đẩy từ xa qua FCM trên Android cần development build; Backend đã có phần gửi FCM chờ cấu hình token và service account.
+        <Text style={{ color: COLORS.text, fontWeight: "900", fontSize: 16 }}>Firebase Cloud Messaging</Text>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
+          <Text style={{ color: COLORS.muted, fontSize: 12 }}>Đăng ký thiết bị</Text>
+          <Pill label={remotePushReady ? "ĐÃ ĐĂNG KÝ" : "CHƯA ĐĂNG KÝ"} tone={remotePushReady ? "green" : "amber"} />
+        </View>
+        <Text style={{ color: COLORS.muted, fontSize: 12, lineHeight: 19, marginTop: 8 }}>
+          FCM cần Android Development Build, Firebase google-services.json và service account phía Backend. Expo Go chỉ dùng để thử local notification.
         </Text>
-        <View style={{ marginTop: 13 }}>
-          <ActionButton label="Thử thông báo cục bộ" onPress={onTestNotification} />
+        <View style={{ marginTop: 13, gap: 9 }}>
+          <ActionButton label="Thử thông báo cục bộ" onPress={onTestNotification} variant="secondary" />
+          <ActionButton label="Gửi thử Firebase Push" onPress={onTestRemoteNotification} disabled={!connected || !remotePushReady} />
         </View>
       </Card>
 

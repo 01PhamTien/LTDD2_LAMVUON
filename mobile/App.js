@@ -10,7 +10,12 @@ import {
 } from "react-native";
 import { COLORS } from "./src/components/ui";
 import { useFarmData } from "./src/hooks/useFarmData";
-import { showLocalAlertNotification } from "./src/services/notifications";
+import { farmApi } from "./src/api/client";
+import {
+  listenForPushTokenChanges,
+  registerForRemotePushNotifications,
+  showLocalAlertNotification
+} from "./src/services/notifications";
 import DashboardScreen from "./src/screens/DashboardScreen";
 import SensorsScreen from "./src/screens/SensorsScreen";
 import DevicesScreen from "./src/screens/DevicesScreen";
@@ -27,9 +32,24 @@ const TABS = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [remotePushReady, setRemotePushReady] = useState(false);
   const data = useFarmData();
   const seenAlertIds = useRef(new Set());
   const hasSeededAlerts = useRef(false);
+  const pushRegistrationAttempted = useRef(false);
+
+  useEffect(() => {
+    if (!data.connected || pushRegistrationAttempted.current) return;
+    pushRegistrationAttempted.current = true;
+    registerForRemotePushNotifications()
+      .then((result) => setRemotePushReady(Boolean(result.registered)))
+      .catch((error) => console.warn("[FCM] Chua dang ky duoc native token:", error.message));
+  }, [data.connected]);
+
+  useEffect(() => listenForPushTokenChanges(
+    () => setRemotePushReady(true),
+    (error) => console.warn("[FCM] Cap nhat token that bai:", error.message)
+  ), []);
 
   useEffect(() => {
     if (!data.connected) return;
@@ -42,10 +62,12 @@ export default function App() {
       const id = String(item._id || item.id);
       if (!seenAlertIds.current.has(id)) {
         seenAlertIds.current.add(id);
-        if (item.status === "open") showLocalAlertNotification(item).catch(() => {});
+        if (item.status === "open" && !remotePushReady) {
+          showLocalAlertNotification(item).catch(() => {});
+        }
       }
     });
-  }, [data.alerts, data.connected]);
+  }, [data.alerts, data.connected, remotePushReady]);
 
   async function testNotification() {
     try {
@@ -56,6 +78,15 @@ export default function App() {
       if (!sent) Alert.alert("Chưa cấp quyền", "Hãy cấp quyền thông báo cho ứng dụng trong cài đặt điện thoại.");
     } catch (error) {
       Alert.alert("Không thể gửi thông báo", error.message);
+    }
+  }
+
+  async function testRemoteNotification() {
+    try {
+      const result = await farmApi.testPushNotification();
+      Alert.alert("Đã gửi Firebase Push", "Firebase chấp nhận " + result.sent + " thông báo.");
+    } catch (error) {
+      Alert.alert("Không thể gửi Firebase Push", error.message);
     }
   }
 
@@ -85,7 +116,18 @@ export default function App() {
   } else if (activeTab === "alerts") {
     screen = <AlertsScreen alerts={data.alerts} connected={data.connected} refreshing={data.refreshing} onRefresh={() => data.refresh(true)} onAcknowledge={acknowledgeAlert} />;
   } else {
-    screen = <SettingsScreen connected={data.connected} usingDemoData={data.usingDemoData} error={data.error} refreshing={data.refreshing} onRefresh={() => data.refresh(true)} onTestNotification={testNotification} />;
+    screen = (
+      <SettingsScreen
+        connected={data.connected}
+        usingDemoData={data.usingDemoData}
+        error={data.error}
+        refreshing={data.refreshing}
+        remotePushReady={remotePushReady}
+        onRefresh={() => data.refresh(true)}
+        onTestNotification={testNotification}
+        onTestRemoteNotification={testRemoteNotification}
+      />
+    );
   }
 
   return (

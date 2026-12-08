@@ -7,11 +7,13 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "build:android:dev": "eas build --platform android --profile development"
   },
   "dependencies": {
     "expo": "~57.0.23",
-    "expo-notifications": "~57.0.9",
+    "expo-dev-client": "~57.0.22",
+    "expo-notifications": "~57.0.25",
     "react": "19.2.3",
     "react-native": "0.86.3"
   }

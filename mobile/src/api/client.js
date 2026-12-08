@@ -25,6 +25,14 @@ export const farmApi = {
     method: "POST",
     body: JSON.stringify({ farmId: FARM_ID, ...payload })
   }),
+  registerPushToken: (token) => request("/devices/" + encodeURIComponent(DEVICE_ID) + "/push-token", {
+    method: "PUT",
+    body: JSON.stringify({ farmId: FARM_ID, token })
+  }),
+  testPushNotification: () => request("/devices/" + encodeURIComponent(DEVICE_ID) + "/test-notification", {
+    method: "POST",
+    body: JSON.stringify({ farmId: FARM_ID })
+  }),
   acknowledgeAlert: (alertId) => request("/alerts/" + encodeURIComponent(alertId) + "/acknowledge", {
     method: "PATCH",
     body: JSON.stringify({})

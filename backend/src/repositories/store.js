@@ -48,19 +48,14 @@ export async function upsertDevice(data) {
     _id: existing._id || randomUUID(),
     updatedAt: new Date()
   };
-
-  // Khong tu dong ghi de lastSeenAt khi nhan Last Will offline.
-  // Gia tri nay phai giu thoi diem cuoi cung thiet bi thuc su online.
   if (data.lastSeenAt) merged.lastSeenAt = data.lastSeenAt;
   else if (!existing.lastSeenAt && data.online !== false) merged.lastSeenAt = new Date();
-
   memory.devices.set(data.deviceId, merged);
   if (mongoReady()) {
     try {
-      const update = { $set: { ...data, updatedAt: new Date() } };
       const doc = await Device.findOneAndUpdate(
         { deviceId: data.deviceId },
-        update,
+        { $set: { ...data, updatedAt: new Date() } },
         { new: true, upsert: true, setDefaultsOnInsert: true }
       );
       return toPlain(doc);
@@ -178,4 +173,11 @@ export async function addPushToken({ farmId, deviceId, token }) {
     farmId, deviceId, pushTokens: tokens,
     source: device?.source || "mobile"
   });
+}
+
+export async function removePushTokens({ farmId, deviceId, tokens }) {
+  const device = await getDevice(deviceId, farmId);
+  if (!device) return null;
+  const remaining = (device.pushTokens || []).filter((token) => !tokens.includes(token));
+  return upsertDevice({ farmId, deviceId, pushTokens: remaining, source: device.source });
 }

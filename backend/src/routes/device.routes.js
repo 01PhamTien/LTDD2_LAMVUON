@@ -2,6 +2,7 @@ import { Router } from "express";
 import { env } from "../config/env.js";
 import { addPushToken, getDevice, listDevices } from "../repositories/store.js";
 import { controlDevice } from "../services/control.service.js";
+import { sendTestNotification } from "../services/notification.service.js";
 
 const router = Router();
 
@@ -43,8 +44,23 @@ router.put("/:deviceId/push-token", async (req, res, next) => {
       deviceId: req.params.deviceId,
       token: token.trim()
     });
-    res.json({ success: true, data: device });
+    res.json({ success: true, data: { deviceId: device.deviceId, registered: true } });
   } catch (error) { next(error); }
+});
+
+router.post("/:deviceId/test-notification", async (req, res, next) => {
+  try {
+    if (env.nodeEnv === "production") {
+      return res.status(404).json({ success: false, message: "Khong tim thay API." });
+    }
+    const result = await sendTestNotification({
+      farmId: req.body.farmId || env.defaultFarmId,
+      deviceId: req.params.deviceId
+    });
+    res.json({ success: true, data: result });
+  } catch (error) {
+    next(error);
+  }
 });
 
 export default router;
