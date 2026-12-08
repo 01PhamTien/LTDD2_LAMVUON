@@ -10,30 +10,35 @@
 - [ ] Gas cao, cháy, xâm nhập tạo cảnh báo.
 - [ ] Cảnh báo trùng được giới hạn bởi cooldown.
 - [ ] PATCH acknowledge đổi trạng thái cảnh báo.
-- [ ] Lệnh pump/fan cập nhật trạng thái mô phỏng.
-- [ ] npm test chạy thành công.
+- [x] Lệnh pump/fan cập nhật trạng thái mô phỏng.
+- [x] npm test chạy thành công trên GitHub Actions.
 
 ## MQTT / Wokwi
-- [ ] ESP32 kết nối Wi-Fi Wokwi-GUEST.
-- [ ] ESP32 kết nối HiveMQ qua TLS.
-- [ ] Backend subscribe telemetry/status/alerts.
-- [ ] Telemetry xuất hiện trên REST API.
-- [ ] Lệnh điều khiển từ API được ESP32 nhận.
-- [ ] ESP32 publish trạng thái sau khi đổi relay.
+- [x] ESP32 kết nối Wi-Fi Wokwi-GUEST (người dùng đã chạy và xác nhận Serial Monitor).
+- [x] ESP32 kết nối MQTT Broker qua TLS (người dùng đã chạy và xác nhận Serial Monitor).
+- [ ] Backend subscribe telemetry/status/alerts và xác nhận dữ liệu Wokwi xuất hiện trên REST API.
+- [ ] Telemetry Wokwi xuất hiện trên REST API.
+- [x] Lệnh điều khiển máy bơm từ App được ESP32 Wokwi nhận và LED mô phỏng sáng (người dùng xác nhận).
+- [x] Lệnh điều khiển quạt từ App được ESP32 Wokwi nhận và LED mô phỏng sáng (người dùng xác nhận).
+- [ ] ESP32 publish trạng thái sau khi đổi relay và Backend/App phản ánh trạng thái đã xác nhận.
 - [ ] Mất mạng và reconnect không làm treo firmware.
 
 ## Mobile
-- [ ] Expo Go SDK 57 mở được ứng dụng.
-- [ ] Dashboard hiển thị dữ liệu mới nhất.
-- [ ] Có trạng thái rõ ràng khi API mất kết nối.
-- [ ] Màn hình cảm biến hiển thị lịch sử.
-- [ ] Bật/tắt máy bơm và quạt gọi đúng API.
-- [ ] Cảnh báo hiển thị và xác nhận xử lý được.
+- [x] Expo Go SDK 57 mở được ứng dụng.
+- [x] Dashboard gọi được API khi cấu hình địa chỉ LAN đúng.
+- [x] Màn hình cảm biến hiển thị dữ liệu.
+- [x] Bật/tắt máy bơm và quạt gọi đúng API.
+- [ ] Cảnh báo hiển thị và xác nhận xử lý được trên dữ liệu Wokwi.
 - [ ] Local notification hoạt động khi được cấp quyền.
 
 ## End-to-end
-- [ ] Node.js Simulator -> Backend -> Mobile.
-- [ ] Wokwi -> HiveMQ -> Backend -> Mobile.
-- [ ] Kiểm tra toàn bộ kịch bản cảnh báo.
+- [x] Node.js Simulator -> Backend -> Mobile.
+- [ ] Wokwi -> MQTT Broker -> Backend -> Mobile (cần xác nhận telemetry Wokwi trong API).
+- [ ] Kiểm tra toàn bộ kịch bản cảnh báo từ cảm biến Wokwi.
 - [ ] Không có secret trong Git.
 - [ ] Chỉ tạo PR sang main sau khi người dùng nghiệm thu.
+
+## Bằng chứng kiểm thử Wokwi
+- Người dùng xác nhận ESP32 Wokwi kết nối Wi-Fi và MQTT thành công.
+- Người dùng xác nhận bật máy bơm và quạt từ App làm LED mô phỏng tương ứng sáng.
+- Chưa đánh dấu hoàn tất luồng telemetry Wokwi -> Backend/API và trạng thái phản hồi cho đến khi kiểm tra các topic telemetry/status cùng Farm Overview.
