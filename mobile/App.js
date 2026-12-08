@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Alert,
   Pressable,
@@ -33,22 +33,49 @@ const TABS = [
 export default function App() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [remotePushReady, setRemotePushReady] = useState(false);
+  const [registeringPush, setRegisteringPush] = useState(false);
+  const [pushRegistrationError, setPushRegistrationError] = useState("");
   const data = useFarmData();
   const seenAlertIds = useRef(new Set());
   const hasSeededAlerts = useRef(false);
-  const pushRegistrationAttempted = useRef(false);
+  const pushRegistrationInFlight = useRef(false);
+
+  const registerPush = useCallback(async () => {
+    if (!data.connected || pushRegistrationInFlight.current || remotePushReady) return;
+    pushRegistrationInFlight.current = true;
+    setRegisteringPush(true);
+    setPushRegistrationError("");
+    try {
+      const result = await registerForRemotePushNotifications();
+      if (result.registered) {
+        setRemotePushReady(true);
+        setPushRegistrationError("");
+        console.log("[FCM] Native FCM token da duoc dang ky voi Backend.");
+      } else {
+        setPushRegistrationError(result.reason || "Chua dang ky duoc FCM token.");
+      }
+    } catch (error) {
+      setPushRegistrationError(error.message || "Khong lay duoc FCM token.");
+      console.warn("[FCM] Dang ky native token that bai:", error.message);
+    } finally {
+      pushRegistrationInFlight.current = false;
+      setRegisteringPush(false);
+    }
+  }, [data.connected, remotePushReady]);
 
   useEffect(() => {
-    if (!data.connected || pushRegistrationAttempted.current) return;
-    pushRegistrationAttempted.current = true;
-    registerForRemotePushNotifications()
-      .then((result) => setRemotePushReady(Boolean(result.registered)))
-      .catch((error) => console.warn("[FCM] Chua dang ky duoc native token:", error.message));
-  }, [data.connected]);
+    if (data.connected && !remotePushReady) registerPush();
+  }, [data.connected, remotePushReady, registerPush]);
 
   useEffect(() => listenForPushTokenChanges(
-    () => setRemotePushReady(true),
-    (error) => console.warn("[FCM] Cap nhat token that bai:", error.message)
+    () => {
+      setRemotePushReady(true);
+      setPushRegistrationError("");
+    },
+    (error) => {
+      setPushRegistrationError(error.message || "Cap nhat FCM token that bai.");
+      console.warn("[FCM] Cap nhat token that bai:", error.message);
+    }
   ), []);
 
   useEffect(() => {
@@ -123,9 +150,12 @@ export default function App() {
         error={data.error}
         refreshing={data.refreshing}
         remotePushReady={remotePushReady}
+        registeringPush={registeringPush}
+        pushRegistrationError={pushRegistrationError}
         onRefresh={() => data.refresh(true)}
         onTestNotification={testNotification}
         onTestRemoteNotification={testRemoteNotification}
+        onRegisterPush={registerPush}
       />
     );
   }

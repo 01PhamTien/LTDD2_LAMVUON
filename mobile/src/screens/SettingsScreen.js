@@ -9,9 +9,12 @@ export default function SettingsScreen({
   error,
   refreshing,
   remotePushReady,
+  registeringPush,
+  pushRegistrationError,
   onRefresh,
   onTestNotification,
-  onTestRemoteNotification
+  onTestRemoteNotification,
+  onRegisterPush
 }) {
   return (
     <ScreenScroll refreshing={refreshing} onRefresh={onRefresh}>
@@ -52,12 +55,23 @@ export default function SettingsScreen({
         <Text style={{ color: COLORS.text, fontWeight: "900", fontSize: 16 }}>Firebase Cloud Messaging</Text>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
           <Text style={{ color: COLORS.muted, fontSize: 12 }}>Đăng ký thiết bị</Text>
-          <Pill label={remotePushReady ? "ĐÃ ĐĂNG KÝ" : "CHƯA ĐĂNG KÝ"} tone={remotePushReady ? "green" : "amber"} />
+          <Pill label={remotePushReady ? "ĐÃ ĐĂNG KÝ" : registeringPush ? "ĐANG ĐĂNG KÝ" : "CHƯA ĐĂNG KÝ"} tone={remotePushReady ? "green" : "amber"} />
         </View>
         <Text style={{ color: COLORS.muted, fontSize: 12, lineHeight: 19, marginTop: 8 }}>
           FCM cần Android Development Build, Firebase google-services.json và service account phía Backend. Expo Go chỉ dùng để thử local notification.
         </Text>
+        {pushRegistrationError ? (
+          <Text selectable style={{ color: COLORS.red, fontSize: 11, lineHeight: 17, marginTop: 8 }}>
+            Lỗi đăng ký: {pushRegistrationError}
+          </Text>
+        ) : null}
         <View style={{ marginTop: 13, gap: 9 }}>
+          <ActionButton
+            label={registeringPush ? "Đang đăng ký FCM..." : "Đăng ký / thử lại FCM"}
+            onPress={onRegisterPush}
+            disabled={!connected || registeringPush || remotePushReady}
+            variant="secondary"
+          />
           <ActionButton label="Thử thông báo cục bộ" onPress={onTestNotification} variant="secondary" />
           <ActionButton label="Gửi thử Firebase Push" onPress={onTestRemoteNotification} disabled={!connected || !remotePushReady} />
         </View>
