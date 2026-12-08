@@ -48,13 +48,15 @@ Backend subscribe smartfarm/+/+/telemetry, smartfarm/+/+/status và smartfarm/+/
   "schemaVersion": 1,
   "farmId": "farm_01",
   "deviceId": "device_01",
-  "source": "wokwi",
+  "source": "simulator",
   "online": true,
-  "pumpOn": false,
+  "pumpOn": true,
   "fanOn": false,
-  "recordedAt": "2026-12-01T07:00:00.000Z"
+  "recordedAt": "2026-12-08T07:00:00.000Z"
 }
 ~~~
+
+Simulator và ESP32 publish status khi kết nối, sau khi nhận lệnh control và khi ngắt kết nối. Backend dùng status để cập nhật trạng thái đã được thiết bị xác nhận.
 
 ## 4. Control schema
 
@@ -65,13 +67,23 @@ Backend subscribe smartfarm/+/+/telemetry, smartfarm/+/+/status và smartfarm/+/
   "farmId": "farm_01",
   "deviceId": "device_01",
   "pumpOn": true,
-  "fanOn": false,
   "issuedAt": "2026-12-01T07:00:00.000Z"
 }
 ~~~
 
 PumpOn/fanOn là trạng thái đích. Thiết bị chỉ thay đổi relay khi field được gửi và phải publish status sau khi áp dụng lệnh.
 
-## 5. An toàn
+## 5. Node.js Simulator hai chiều
+
+Khi cấu hình MQTT_URL, Node.js Simulator:
+- Publish telemetry mỗi 5 giây.
+- Subscribe topic smartfarm/{farmId}/{deviceId}/control.
+- Cập nhật trạng thái pumpOn/fanOn khi nhận lệnh hợp lệ.
+- Publish status retained để Backend cập nhật trạng thái thiết bị.
+- Publish trạng thái offline qua Last Will khi mất kết nối bất thường.
+
+Do đó có thể kiểm thử App -> Backend -> MQTT -> Simulator -> MQTT status -> Backend -> App mà chưa cần ESP32.
+
+## 6. An toàn
 
 Không bật máy bơm tự động khi mất kết nối hoặc dữ liệu cảm biến không hợp lệ. Không coi dữ liệu gas mô phỏng là cảnh báo an toàn thật. MQTT dùng TLS và credential riêng. Lệnh điều khiển phải được xác thực ở Backend.

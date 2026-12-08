@@ -10,6 +10,15 @@ import alertRoutes from "./routes/alert.routes.js";
 import telemetryRoutes from "./routes/telemetry.routes.js";
 
 const app = express();
+
+// API polling from the mobile app must return JSON consistently.
+// Disable conditional ETag responses so clients do not receive body-less 304 responses.
+app.disable("etag");
+app.use((_req, res, next) => {
+  res.setHeader("Cache-Control", "no-store");
+  next();
+});
+
 app.use(helmet());
 app.use(cors({ origin: env.corsOrigin }));
 app.use(express.json({ limit: "64kb" }));

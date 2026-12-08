@@ -1,26 +1,90 @@
 import "dotenv/config";
 import mqtt from "mqtt";
 import { env } from "../src/config/env.js";
+import { applyDeviceCommand, createDeviceStatus } from "../src/services/simulator-device.js";
 
 const farmId = process.env.SIMULATOR_FARM_ID || env.defaultFarmId;
 const deviceId = process.env.SIMULATOR_DEVICE_ID || env.defaultDeviceId;
 const requestedScenario = process.argv[2] || "auto";
 const interval = env.simulatorIntervalMs;
+const controlTopic = env.mqttTopicPrefix + "/" + farmId + "/" + deviceId + "/control";
+const statusTopic = env.mqttTopicPrefix + "/" + farmId + "/" + deviceId + "/status";
+const telemetryTopic = env.mqttTopicPrefix + "/" + farmId + "/" + deviceId + "/telemetry";
+
+const deviceState = { pumpOn: false, fanOn: false };
+let tick = 0;
+let connected = false;
+let stopping = false;
+
 const mqttClient = env.mqttUrl ? mqtt.connect(env.mqttUrl, {
   username: env.mqttUsername || undefined,
   password: env.mqttPassword || undefined,
-  reconnectPeriod: 5000
+  reconnectPeriod: 5000,
+  connectTimeout: 10000,
+  will: {
+    topic: statusTopic,
+    payload: JSON.stringify(createDeviceStatus({
+      farmId, deviceId, state: deviceState, online: false
+    })),
+    qos: 1,
+    retain: true
+  }
 }) : null;
 
-let tick = 0;
-let connected = false;
+function publishStatus() {
+  if (!mqttClient?.connected) return;
+  const status = createDeviceStatus({
+    farmId,
+    deviceId,
+    source: "simulator",
+    state: deviceState,
+    online: true
+  });
+  mqttClient.publish(statusTopic, JSON.stringify(status), { qos: 1, retain: true }, (error) => {
+    if (error) console.error("[Simulator] Khong gui duoc status:", error.message);
+    else console.log("[Simulator] STATUS pump=" + deviceState.pumpOn + " fan=" + deviceState.fanOn);
+  });
+}
+
 if (mqttClient) {
   mqttClient.on("connect", () => {
     connected = true;
     console.log("[Simulator] Da ket noi MQTT.");
+    mqttClient.subscribe(controlTopic, { qos: 1 }, (error) => {
+      if (error) {
+        console.error("[Simulator] Khong subscribe duoc control:", error.message);
+        return;
+      }
+      console.log("[Simulator] Dang lang nghe lenh: " + controlTopic);
+      publishStatus();
+    });
   });
-  mqttClient.on("close", () => { connected = false; });
+
+  mqttClient.on("close", () => {
+    connected = false;
+    console.log("[Simulator] MQTT da ngat ket noi.");
+  });
+  mqttClient.on("reconnect", () => console.log("[Simulator] Dang ket noi lai MQTT..."));
   mqttClient.on("error", (error) => console.error("[Simulator] MQTT:", error.message));
+
+  mqttClient.on("message", (topic, buffer) => {
+    if (topic !== controlTopic) return;
+    try {
+      const command = JSON.parse(buffer.toString());
+      const nextState = applyDeviceCommand(deviceState, command, { farmId, deviceId });
+      if (!nextState) {
+        console.warn("[Simulator] Bo qua lenh control khong hop le hoac khong dung thiet bi.");
+        return;
+      }
+
+      deviceState.pumpOn = nextState.pumpOn;
+      deviceState.fanOn = nextState.fanOn;
+      console.log("[Simulator] Da thuc thi lenh " + (command.commandId || "khong-co-id"));
+      publishStatus();
+    } catch (error) {
+      console.error("[Simulator] Khong doc duoc lenh control:", error.message);
+    }
+  });
 }
 
 const scenarios = ["normal", "high-temperature", "dry-soil", "gas", "fire", "intrusion"];
@@ -40,6 +104,8 @@ function buildTelemetry() {
     gasLevel: Math.round(110 + Math.random() * 50),
     flameDetected: false,
     motionDetected: false,
+    pumpOn: deviceState.pumpOn,
+    fanOn: deviceState.fanOn,
     recordedAt: new Date().toISOString()
   };
   if (scenario === "high-temperature") data.temperature = 39;
@@ -52,12 +118,14 @@ function buildTelemetry() {
 }
 
 async function sendTelemetry(data) {
-  const topic = env.mqttTopicPrefix + "/" + farmId + "/" + deviceId + "/telemetry";
   if (mqttClient && connected) {
-    mqttClient.publish(topic, JSON.stringify(data), { qos: 1 });
-    console.log("[Simulator] MQTT " + data.scenario + " | " + data.temperature + "C | dat " + data.soilMoisture + "%");
+    mqttClient.publish(telemetryTopic, JSON.stringify(data), { qos: 1 }, (error) => {
+      if (error) console.error("[Simulator] Gui telemetry MQTT that bai:", error.message);
+    });
+    console.log("[Simulator] MQTT " + data.scenario + " | " + data.temperature + "C | dat " + data.soilMoisture + "% | pump=" + data.pumpOn + " fan=" + data.fanOn);
     return;
   }
+
   const response = await fetch(env.simulatorApiUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -71,14 +139,37 @@ async function sendTelemetry(data) {
 }
 
 console.log("[Simulator] Bat dau. Kich ban: " + requestedScenario + ". Chu ky: " + interval + "ms.");
-console.log("[Simulator] Neu chua co MQTT_URL, du lieu se gui qua HTTP API.");
+if (mqttClient) {
+  console.log("[Simulator] Che do MQTT: vua gui telemetry vua nhan lenh dieu khien.");
+} else {
+  console.log("[Simulator] Che do HTTP: khong co MQTT_URL, lenh dieu khien duoc mo phong boi Backend.");
+}
+
 await sendTelemetry(buildTelemetry());
-setInterval(() => {
+const timer = setInterval(() => {
   tick += 1;
   sendTelemetry(buildTelemetry()).catch((error) => console.error("[Simulator]", error.message));
 }, interval);
 
-process.on("SIGINT", () => {
+async function shutdown() {
+  if (stopping) return;
+  stopping = true;
+  clearInterval(timer);
+
+  if (mqttClient?.connected) {
+    const offlineStatus = createDeviceStatus({
+      farmId, deviceId, state: deviceState, online: false
+    });
+    mqttClient.publish(statusTopic, JSON.stringify(offlineStatus), { qos: 1, retain: true }, () => {
+      mqttClient.end(false, {}, () => process.exit(0));
+    });
+    setTimeout(() => process.exit(0), 1500).unref();
+    return;
+  }
+
   if (mqttClient) mqttClient.end();
   process.exit(0);
-});
+}
+
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);

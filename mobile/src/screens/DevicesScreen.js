@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Alert, Switch, Text, View } from "react-native";
 import { Card, COLORS, Pill, ScreenScroll, SectionTitle } from "../components/ui";
 
-function DeviceControl({ icon, title, description, value, onChange, disabled }) {
+function DeviceControl({ icon, title, description, value, pending, onChange, disabled }) {
   return (
     <Card style={{ marginBottom: 10 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
@@ -22,8 +22,13 @@ function DeviceControl({ icon, title, description, value, onChange, disabled }) 
         />
       </View>
       <View style={{ marginTop: 12, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <Text style={{ color: COLORS.muted, fontSize: 11 }}>Trạng thái hiện tại</Text>
-        <Pill label={value ? "ĐANG BẬT" : "ĐANG TẮT"} tone={value ? "green" : "gray"} />
+        <Text style={{ color: COLORS.muted, fontSize: 11 }}>
+          {pending ? "Đang chờ thiết bị xác nhận" : "Trạng thái đã xác nhận"}
+        </Text>
+        <Pill
+          label={pending ? "ĐANG GỬI" : value ? "ĐANG BẬT" : "ĐANG TẮT"}
+          tone={pending ? "amber" : value ? "green" : "gray"}
+        />
       </View>
     </Card>
   );
@@ -31,26 +36,53 @@ function DeviceControl({ icon, title, description, value, onChange, disabled }) 
 
 export default function DevicesScreen({ device, connected, usingDemoData, refreshing, onRefresh, onControl }) {
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState({ pumpOn: null, fanOn: null });
+
+  useEffect(() => {
+    setPending((current) => {
+      const next = { ...current };
+      if (current.pumpOn !== null && device?.pumpOn === current.pumpOn) next.pumpOn = null;
+      if (current.fanOn !== null && device?.fanOn === current.fanOn) next.fanOn = null;
+      return next.pumpOn === current.pumpOn && next.fanOn === current.fanOn ? current : next;
+    });
+  }, [device?.pumpOn, device?.fanOn]);
+
+  useEffect(() => {
+    if (pending.pumpOn === null && pending.fanOn === null) return undefined;
+    const timer = setTimeout(() => setPending({ pumpOn: null, fanOn: null }), 10000);
+    return () => clearTimeout(timer);
+  }, [pending.pumpOn, pending.fanOn]);
 
   async function changeControl(payload) {
     if (!connected) {
       Alert.alert("Chưa kết nối Backend", "Hãy chạy Backend và Simulator trước khi điều khiển thiết bị.");
       return;
     }
+    if (pending[payload.pumpOn !== undefined ? "pumpOn" : "fanOn"] !== null) return;
+
+    setPending((current) => ({ ...current, ...payload }));
     setBusy(true);
     try {
       await onControl(payload);
     } catch (error) {
+      setPending((current) => ({
+        ...current,
+        ...(payload.pumpOn !== undefined ? { pumpOn: null } : {}),
+        ...(payload.fanOn !== undefined ? { fanOn: null } : {})
+      }));
       Alert.alert("Không thể điều khiển", error.message);
     } finally {
       setBusy(false);
     }
   }
 
+  const pumpPending = pending.pumpOn !== null;
+  const fanPending = pending.fanOn !== null;
+
   return (
     <ScreenScroll refreshing={refreshing} onRefresh={onRefresh}>
       <View>
-        <SectionTitle title="Điều khiển thiết bị" subtitle="Gửi lệnh qua Backend và MQTT đến ESP32" />
+        <SectionTitle title="Điều khiển thiết bị" subtitle="Gửi lệnh qua Backend và MQTT đến thiết bị IoT" />
         <Card style={{ backgroundColor: COLORS.greenDark, borderColor: COLORS.greenDark }}>
           <Text style={{ color: "#C7E2D0", fontSize: 11, fontWeight: "700" }}>THIẾT BỊ ĐANG CHỌN</Text>
           <Text style={{ color: "#FFFFFF", fontSize: 20, fontWeight: "900", marginTop: 6 }}>{device?.deviceId || "device_01"}</Text>
@@ -72,16 +104,18 @@ export default function DevicesScreen({ device, connected, usingDemoData, refres
           icon="🚿"
           title="Máy bơm tưới"
           description="Điều khiển đầu ra GPIO 25 / relay máy bơm"
-          value={device?.pumpOn}
-          disabled={busy}
+          value={pumpPending ? pending.pumpOn : device?.pumpOn}
+          pending={pumpPending}
+          disabled={busy || pumpPending}
           onChange={(value) => changeControl({ pumpOn: value })}
         />
         <DeviceControl
           icon="🌀"
           title="Quạt thông gió"
           description="Điều khiển đầu ra GPIO 26 / relay quạt"
-          value={device?.fanOn}
-          disabled={busy}
+          value={fanPending ? pending.fanOn : device?.fanOn}
+          pending={fanPending}
+          disabled={busy || fanPending}
           onChange={(value) => changeControl({ fanOn: value })}
         />
       </View>

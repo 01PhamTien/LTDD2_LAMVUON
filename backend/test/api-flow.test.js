@@ -21,6 +21,8 @@ test("API hoat dong tu telemetry den canh bao va dieu khien", async (t) => {
   const healthResponse = await fetch(baseUrl + "/health");
   const health = await healthResponse.json();
   assert.equal(health.success, true);
+  assert.equal(healthResponse.headers.get("cache-control"), "no-store");
+  assert.equal(healthResponse.headers.get("etag"), null);
 
   const telemetryResponse = await fetch(baseUrl + "/telemetry", {
     method: "POST",
