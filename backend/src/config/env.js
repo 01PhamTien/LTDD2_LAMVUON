@@ -24,7 +24,7 @@ export const env = Object.freeze({
   simulatorIntervalMs: numberValue(process.env.SIMULATOR_INTERVAL_MS, 5000),
   simulatorApiUrl: process.env.SIMULATOR_API_URL || "http://localhost:3000/api/v1/telemetry",
   firebaseServiceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON || "",
-  firebaseServiceAccountPath: process.env.FIREBASE_SERVICE_ACCOUNT_PATH || "./firebase-service-account.json",
+  firebaseServiceAccountPath: process.env.FIREBASE_SERVICE_ACCOUNT_PATH || "",
   thresholds: Object.freeze({
     temperatureMax: numberValue(process.env.TEMPERATURE_MAX, 35),
     temperatureMin: numberValue(process.env.TEMPERATURE_MIN, 10),
