@@ -69,12 +69,20 @@ export function startMqtt() {
           console.warn("[MQTT] Bo qua telemetry khong hop le:", topic, "|", details);
         }
       } else if (kind === "status") {
+        const online = payload.online !== false;
+        const statusAt = new Date();
         const device = await upsertDevice({
-          ...payload, farmId, deviceId,
-          online: payload.online !== false,
-          lastSeenAt: new Date()
+          ...payload,
+          farmId,
+          deviceId,
+          online,
+          lastStatusAt: statusAt,
+          ...(online
+            ? { lastSeenAt: statusAt, offlineAt: null }
+            : { offlineAt: statusAt })
         });
         eventBus.emit("device-status", device);
+        console.log("[MQTT] Device status:", deviceId, online ? "ONLINE" : "OFFLINE");
       } else if (kind === "alerts") {
         const alert = await createAlert({
           ...payload, farmId, deviceId, status: "open",

@@ -46,15 +46,21 @@ export async function upsertDevice(data) {
     ...existing,
     ...data,
     _id: existing._id || randomUUID(),
-    lastSeenAt: data.lastSeenAt || new Date(),
     updatedAt: new Date()
   };
+
+  // Khong tu dong ghi de lastSeenAt khi nhan Last Will offline.
+  // Gia tri nay phai giu thoi diem cuoi cung thiet bi thuc su online.
+  if (data.lastSeenAt) merged.lastSeenAt = data.lastSeenAt;
+  else if (!existing.lastSeenAt && data.online !== false) merged.lastSeenAt = new Date();
+
   memory.devices.set(data.deviceId, merged);
   if (mongoReady()) {
     try {
+      const update = { $set: { ...data, updatedAt: new Date() } };
       const doc = await Device.findOneAndUpdate(
         { deviceId: data.deviceId },
-        { $set: { ...data, updatedAt: new Date() } },
+        update,
         { new: true, upsert: true, setDefaultsOnInsert: true }
       );
       return toPlain(doc);

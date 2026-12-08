@@ -48,7 +48,7 @@ Backend subscribe smartfarm/+/+/telemetry, smartfarm/+/+/status và smartfarm/+/
   "schemaVersion": 1,
   "farmId": "farm_01",
   "deviceId": "device_01",
-  "source": "simulator",
+  "source": "wokwi",
   "online": true,
   "pumpOn": true,
   "fanOn": false,
@@ -56,7 +56,15 @@ Backend subscribe smartfarm/+/+/telemetry, smartfarm/+/+/status và smartfarm/+/
 }
 ~~~
 
-Simulator và ESP32 publish status khi kết nối, sau khi nhận lệnh control và khi ngắt kết nối. Backend dùng status để cập nhật trạng thái đã được thiết bị xác nhận.
+Simulator và ESP32 publish status retained khi kết nối và sau khi nhận lệnh control. ESP32 cấu hình Last Will retained với online=false để Broker thông báo khi mất kết nối bất thường.
+
+Backend lưu:
+- online: trạng thái kết nối mới nhất.
+- lastSeenAt: thời điểm cuối cùng nhận telemetry hoặc status online.
+- lastStatusAt: thời điểm Backend nhận status gần nhất, kể cả online/offline.
+- offlineAt: thời điểm nhận status offline gần nhất; được xóa khi thiết bị online trở lại.
+
+Nếu nhận Last Will offline, lastSeenAt không được cập nhật thành thời điểm offline.
 
 ## 4. Control schema
 

@@ -48,6 +48,7 @@ export async function ingestTelemetry(payload) {
   }
 
   const previousDevice = await getDevice(payload.deviceId, payload.farmId);
+  const receivedAt = new Date();
   const normalized = {
     schemaVersion: Number(payload.schemaVersion) || 1,
     farmId: payload.farmId.trim(),
@@ -61,8 +62,8 @@ export async function ingestTelemetry(payload) {
     motionDetected: payload.motionDetected,
     pumpOn: typeof payload.pumpOn === "boolean" ? payload.pumpOn : Boolean(previousDevice?.pumpOn),
     fanOn: typeof payload.fanOn === "boolean" ? payload.fanOn : Boolean(previousDevice?.fanOn),
-    recordedAt: payload.recordedAt ? new Date(payload.recordedAt) : new Date(),
-    receivedAt: new Date()
+    recordedAt: payload.recordedAt ? new Date(payload.recordedAt) : receivedAt,
+    receivedAt
   };
 
   const reading = await saveReading(normalized);
@@ -73,7 +74,8 @@ export async function ingestTelemetry(payload) {
     online: true,
     pumpOn: normalized.pumpOn,
     fanOn: normalized.fanOn,
-    lastSeenAt: new Date()
+    lastSeenAt: receivedAt,
+    offlineAt: null
   });
   eventBus.emit("telemetry", reading);
   eventBus.emit("device-status", device);
