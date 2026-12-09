@@ -85,7 +85,7 @@ if (mqttClient) {
   });
 }
 
-const scenarios = ["normal", "high-temperature", "dry-soil", "gas", "fire", "intrusion"];
+const scenarios = ["normal", "high-temperature", "dry-soil", "fire", "intrusion"];
 
 function buildTelemetry() {
   const scenario = requestedScenario === "auto"
@@ -97,9 +97,8 @@ function buildTelemetry() {
     deviceId,
     source: "simulator",
     temperature: Number((27 + Math.sin(tick / 4) * 2).toFixed(1)),
-    humidity: Number((62 + Math.cos(tick / 5) * 5).toFixed(1)),
+    humidity: Math.round(62 + Math.cos(tick / 5) * 5),
     soilMoisture: Number((48 + Math.sin(tick / 7) * 8).toFixed(1)),
-    gasLevel: Math.round(110 + Math.random() * 50),
     flameDetected: false,
     motionDetected: false,
     pumpOn: deviceState.pumpOn,
@@ -108,7 +107,6 @@ function buildTelemetry() {
   };
   if (scenario === "high-temperature") data.temperature = 39;
   if (scenario === "dry-soil") data.soilMoisture = 12;
-  if (scenario === "gas") data.gasLevel = 850;
   if (scenario === "fire") data.flameDetected = true;
   if (scenario === "intrusion") data.motionDetected = true;
   if (!scenarios.includes(scenario)) throw new Error("Kich ban khong hop le: " + scenario);

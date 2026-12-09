@@ -28,7 +28,6 @@ export const env = Object.freeze({
   thresholds: Object.freeze({
     temperatureMax: numberValue(process.env.TEMPERATURE_MAX, 35),
     temperatureMin: numberValue(process.env.TEMPERATURE_MIN, 10),
-    soilMoistureMin: numberValue(process.env.SOIL_MOISTURE_MIN, 30),
-    gasLevelMax: numberValue(process.env.GAS_LEVEL_MAX, 600)
+    soilMoistureMin: numberValue(process.env.SOIL_MOISTURE_MIN, 30)
   })
 });

@@ -18,10 +18,9 @@ export function validateTelemetry(payload) {
   }
 
   const ranges = {
-    temperature: [-40, 125],
+    temperature: [0, 50],
     humidity: [0, 100],
-    soilMoisture: [0, 100],
-    gasLevel: [0, 1000]
+    soilMoisture: [0, 100]
   };
   for (const [field, range] of Object.entries(ranges)) {
     if (!Number.isFinite(Number(payload[field])) || Number(payload[field]) < range[0] || Number(payload[field]) > range[1]) {
@@ -57,7 +56,6 @@ export async function ingestTelemetry(payload) {
     temperature: Number(payload.temperature),
     humidity: Number(payload.humidity),
     soilMoisture: Number(payload.soilMoisture),
-    gasLevel: Number(payload.gasLevel),
     flameDetected: payload.flameDetected,
     motionDetected: payload.motionDetected,
     pumpOn: typeof payload.pumpOn === "boolean" ? payload.pumpOn : Boolean(previousDevice?.pumpOn),

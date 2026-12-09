@@ -15,7 +15,6 @@ Phần mềm đã được chuẩn bị trước. Các bước dưới đây c�
 Có thể chọn kịch bản riêng:
 - npm run simulate -- high-temperature
 - npm run simulate -- dry-soil
-- npm run simulate -- gas
 - npm run simulate -- fire
 - npm run simulate -- intrusion
 
@@ -48,9 +47,8 @@ Wokwi Public Gateway có thể kết nối Internet đi ra ngoài nhưng không 
 
 ## D. Điều chỉnh cảm biến trong Wokwi
 
-- DHT22: bấm cảm biến để chỉnh nhiệt độ và độ ẩm.
+- DHT11: bấm cảm biến để chỉnh nhiệt độ/độ ẩm.
 - Soil potentiometer: chỉnh giá trị độ ẩm đất; giá trị phần trăm thấp kích hoạt cảnh báo đất khô.
-- MQ-2: chỉnh thuộc tính ppm của cảm biến mô phỏng.
 - Flame potentiometer: tăng giá trị để kích hoạt flameDetected.
 - PIR: dùng thao tác Simulate Motion.
 - Pump/Fan: điều khiển từ màn hình Thiết bị khi MQTT đã kết nối; LED xanh và xanh dương là đèn trạng thái.
@@ -70,18 +68,19 @@ Wokwi Public Gateway có thể kết nối Internet đi ra ngoài nhưng không 
 ## F. Khi có ESP32 thật
 
 1. Giữ topic MQTT và schema telemetry v1.
-2. Thay potentiometer bằng cảm biến đất và cảm biến lửa thật.
-3. Kiểm tra MQ-2 AO, dùng chia áp nếu cần để bảo vệ ADC 3.3V.
-4. Cấu hình Wi-Fi, MQTT TLS và CA certificate.
-5. Đổi DEVICE_SOURCE thành esp32.
-6. Kiểm thử từng cảm biến, relay, reconnect và lệnh điều khiển.
+2. Dùng DHT11, cảm biến đất điện dung, cảm biến lửa AO và PIR theo sơ đồ trong docs/PHAN_CUNG_SMART_FARM.md.
+3. Cấu hình Wi-Fi, MQTT TLS và CA certificate trong secrets.h.
+4. Đổi DEVICE_SOURCE thành esp32.
+5. Kiểm tra RELAY_ACTIVE_LOW theo đúng module relay.
+6. Hiệu chuẩn SOIL_DRY_RAW, SOIL_WET_RAW và ngưỡng/polarity cảm biến lửa.
+7. Kiểm thử từng cảm biến, relay, reconnect và lệnh điều khiển.
 
 ## G. Thông tin cần thống nhất khi nghiệm thu
 
 - Địa chỉ API sau khi deploy.
 - HiveMQ host và credential đã được cấu hình cục bộ.
 - Tên farm và device ID chính thức.
-- Ngưỡng nhiệt độ, đất, gas theo môi trường thực tế.
+- Ngưỡng nhiệt độ và độ ẩm đất theo môi trường thực tế.
 - Có cần chế độ tưới tự động hay chỉ điều khiển thủ công.
 - Có cần đăng nhập và phân quyền hay không.
 

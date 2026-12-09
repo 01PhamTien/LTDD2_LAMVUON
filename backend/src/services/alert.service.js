@@ -14,11 +14,8 @@ export function evaluateRules(data, thresholds = env.thresholds) {
   if (data.soilMoisture < thresholds.soilMoistureMin) {
     alerts.push({ type: "soil_dry", severity: "warning", title: "Đất thiếu độ ẩm", message: "Độ ẩm đất " + data.soilMoisture + "% thấp hơn ngưỡng " + thresholds.soilMoistureMin + "%." });
   }
-  if (data.gasLevel >= thresholds.gasLevelMax) {
-    alerts.push({ type: "gas_high", severity: "critical", title: "Cảnh báo khí gas", message: "Chỉ số gas mô phỏng đạt " + data.gasLevel + ", vượt ngưỡng " + thresholds.gasLevelMax + "." });
-  }
   if (data.flameDetected === true) {
-    alerts.push({ type: "fire_detected", severity: "critical", title: "Phát hiện tín hiệu cháy", message: "Đầu vào mô phỏng cảm biến lửa đang được kích hoạt." });
+    alerts.push({ type: "fire_detected", severity: "critical", title: "Phát hiện tín hiệu lửa", message: "Cảm biến lửa đang báo tín hiệu nghi ngờ có lửa." });
   }
   if (data.motionDetected === true) {
     alerts.push({ type: "intrusion_detected", severity: "critical", title: "Phát hiện chuyển động", message: "Cảm biến PIR phát hiện chuyển động trong khu vực giám sát." });

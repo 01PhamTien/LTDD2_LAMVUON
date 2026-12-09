@@ -3,25 +3,25 @@
 ## Thành phần
 
 - ESP32 DevKit V1.
-- DHT22: nhiệt độ và độ ẩm không khí.
-- MQ-2: cảm biến khí gas mô phỏng.
+- DHT11: nhiệt độ và độ ẩm không khí.
 - PIR: phát hiện chuyển động.
 - Potentiometer 1: mô phỏng độ ẩm đất.
 - Potentiometer 2: mô phỏng tín hiệu cảm biến lửa.
 - LED xanh: trạng thái máy bơm.
 - LED xanh dương: trạng thái quạt.
 
+MQ-2 đã được loại khỏi cấu hình Smart Farm hiện tại.
+
 ## GPIO
 
 | Thiết bị | GPIO ESP32 |
 |---|---:|
-| DHT22 DATA | 15 |
-| MQ-2 AO | 34 |
+| DHT11 DATA | 4 |
 | Soil potentiometer SIG | 35 |
 | Flame potentiometer SIG | 33 |
 | PIR OUT | 27 |
-| Pump LED / relay control | 25 |
-| Fan LED / relay control | 26 |
+| Pump LED / relay IN1 | 25 |
+| Fan LED / relay IN2 | 26 |
 
 ## Tạo project Wokwi
 
@@ -43,18 +43,19 @@ Dùng một HiveMQ test user riêng cho đồ án. Không dùng credential produ
 
 ## Cách tạo tình huống
 
-- DHT22: bấm cảm biến, thay nhiệt độ/độ ẩm trên popup.
+- DHT11: bấm cảm biến, thay nhiệt độ/độ ẩm trên popup.
 - Soil potentiometer: chỉnh giá trị; phần trăm thấp sẽ kích hoạt cảnh báo đất khô.
-- MQ-2: thay thuộc tính ppm của cảm biến mô phỏng.
 - Flame potentiometer: xoay lên mức cao để kích hoạt flameDetected.
 - PIR: bấm PIR rồi chọn Simulate Motion.
 - Máy bơm/quạt: điều khiển từ màn hình Thiết bị khi MQTT đã kết nối; LED tương ứng sẽ sáng.
 
 ## Lưu ý phần cứng thật
 
-- GPIO 34, 35 chỉ dùng input trên ESP32.
-- MQ-2 thật thường cấp 5V; phải kiểm tra điện áp AO và dùng mạch chia áp phù hợp để không đưa quá 3.3V vào ADC ESP32.
-- Cảm biến đất thật cần hiệu chuẩn theo loại đất.
-- Potentiometer flame chỉ là tín hiệu mô phỏng, không phải cảm biến lửa thật.
+- GPIO 35 chỉ dùng input trên ESP32.
+- GPIO 33 và GPIO 35 là ADC1, có thể dùng khi Wi-Fi hoạt động.
+- Cảm biến đất thật cần hiệu chuẩn SOIL_DRY_RAW và SOIL_WET_RAW theo đất thực tế.
+- Cảm biến lửa AO phải không vượt 3.3V ở đầu vào ESP32; ưu tiên module hoạt động được ở 3.3V.
+- PIR HC-SR501 thường cấp 5V; OUT của module phải là mức logic không vượt 3.3V.
+- DHT11 dùng GPIO4; module 3 chân thường đã có điện trở kéo lên. Nếu dùng cảm biến rời 4 chân, cần điện trở kéo DATA lên VCC theo datasheet.
 - TLS đang dùng setInsecure chỉ để thử nghiệm Wokwi; phần cứng thật phải xác thực CA certificate.
-- Không dùng mô phỏng hoặc đồ án này thay thế hệ thống báo cháy/khí gas đạt chuẩn an toàn.
+- Không dùng cảm biến lửa hobby hoặc mô hình này thay thế thiết bị báo cháy đạt chuẩn an toàn.

@@ -34,8 +34,8 @@ Payload điều khiển:
 ## Telemetry HTTP cho mô phỏng
 - POST /telemetry: nhận dữ liệu từ Node.js Simulator khi chưa cấu hình MQTT.
 - Tắt endpoint bằng ALLOW_HTTP_INGEST=false.
-- Payload theo telemetry schema v1 trong docs/HOP_DONG_MQTT.md.
+- Payload theo telemetry schema v1 trong docs/HOP_DONG_MQTT.md (DHT11, độ ẩm đất, lửa và PIR; không có gasLevel).
 
 ## Realtime
 
-Bản đầu dùng polling REST mỗi 5 giây để dễ chạy trên Expo Go, không cần thư viện native bổ sung. Có thể mở rộng SSE/WebSocket sau khi ổn định.
+Bản đầu dùng polling REST mỗi 5 giây để dễ chạy trên Expo Go, không cần thư viện native bổ sung.

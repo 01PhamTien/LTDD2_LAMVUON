@@ -20,26 +20,26 @@ Backend subscribe smartfarm/+/+/telemetry, smartfarm/+/+/status và smartfarm/+/
   "schemaVersion": 1,
   "farmId": "farm_01",
   "deviceId": "device_01",
-  "source": "wokwi",
-  "temperature": 28.5,
+  "source": "esp32",
+  "temperature": 28,
   "humidity": 65,
   "soilMoisture": 42,
-  "gasLevel": 120,
   "flameDetected": false,
   "motionDetected": false,
   "pumpOn": false,
   "fanOn": false,
-  "recordedAt": "2026-12-01T07:00:00.000Z"
+  "recordedAt": "2026-12-09T07:00:00.000Z"
 }
 ~~~
 
-- temperature: độ C.
-- humidity: độ ẩm không khí, phần trăm 0-100.
-- soilMoisture: độ ẩm đất chuẩn hóa 0-100%; 0 là khô, 100 là ướt.
-- gasLevel: chỉ số gas mô phỏng 0-1000; không coi là ppm thực nếu chưa hiệu chuẩn.
+- temperature: nhiệt độ không khí, độ C; DHT11 thường đo khoảng 0–50°C.
+- humidity: độ ẩm không khí, phần trăm 0–100.
+- soilMoisture: độ ẩm đất chuẩn hóa 0–100%; 0 là khô, 100 là ướt.
 - flameDetected, motionDetected, pumpOn, fanOn: boolean.
 - recordedAt: thời điểm ISO-8601 UTC.
 - source: wokwi, simulator hoặc esp32.
+
+Không có trường gasLevel trong schema phần cứng hiện tại.
 
 ## 3. Status schema
 
@@ -48,11 +48,11 @@ Backend subscribe smartfarm/+/+/telemetry, smartfarm/+/+/status và smartfarm/+/
   "schemaVersion": 1,
   "farmId": "farm_01",
   "deviceId": "device_01",
-  "source": "wokwi",
+  "source": "esp32",
   "online": true,
   "pumpOn": true,
   "fanOn": false,
-  "recordedAt": "2026-12-08T07:00:00.000Z"
+  "recordedAt": "2026-12-09T07:00:00.000Z"
 }
 ~~~
 
@@ -75,7 +75,7 @@ Nếu nhận Last Will offline, lastSeenAt không được cập nhật thành t
   "farmId": "farm_01",
   "deviceId": "device_01",
   "pumpOn": true,
-  "issuedAt": "2026-12-01T07:00:00.000Z"
+  "issuedAt": "2026-12-09T07:00:00.000Z"
 }
 ~~~
 
@@ -94,4 +94,4 @@ Do đó có thể kiểm thử App -> Backend -> MQTT -> Simulator -> MQTT statu
 
 ## 6. An toàn
 
-Không bật máy bơm tự động khi mất kết nối hoặc dữ liệu cảm biến không hợp lệ. Không coi dữ liệu gas mô phỏng là cảnh báo an toàn thật. MQTT dùng TLS và credential riêng. Lệnh điều khiển phải được xác thực ở Backend.
+Không bật máy bơm tự động khi mất kết nối hoặc dữ liệu cảm biến không hợp lệ. Không dùng cảm biến lửa hobby làm thiết bị báo cháy đạt chuẩn. MQTT dùng TLS và credential riêng. Lệnh điều khiển phải được xác thực ở Backend.

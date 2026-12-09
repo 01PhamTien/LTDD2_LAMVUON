@@ -4,8 +4,7 @@
   "editor": "wokwi",
   "parts": [
     { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 90, "left": 40, "attrs": {} },
-    { "type": "wokwi-dht22", "id": "dht", "top": -40, "left": 320, "attrs": { "temperature": "28", "humidity": "65" } },
-    { "type": "wokwi-gas-sensor", "id": "mq2", "top": 150, "left": 320, "attrs": { "ppm": "120", "threshold": "4.4" } },
+    { "type": "wokwi-dht11", "id": "dht", "top": -40, "left": 320, "attrs": { "temperature": "28", "humidity": "65" } },
     { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": 360, "left": 320, "attrs": { "delayTime": "5" } },
     { "type": "wokwi-potentiometer", "id": "soil", "top": -80, "left": 560, "attrs": { "value": "550" } },
     { "type": "wokwi-potentiometer", "id": "flame", "top": 100, "left": 560, "attrs": { "value": "0" } },
@@ -20,13 +19,9 @@
 
     [ "dht:VCC", "esp:3V3", "red", [] ],
     [ "dht:GND", "esp:GND.1", "black", [] ],
-    [ "dht:SDA", "esp:D15", "green", [] ],
+    [ "dht:SDA", "esp:D4", "green", [] ],
 
-    [ "mq2:VCC", "esp:VIN", "red", [] ],
-    [ "mq2:GND", "esp:GND.2", "black", [] ],
-    [ "mq2:AO", "esp:D34", "orange", [] ],
-
-    [ "pir:VCC", "esp:3V3", "red", [] ],
+    [ "pir:VCC", "esp:VIN", "red", [] ],
     [ "pir:GND", "esp:GND.2", "black", [] ],
     [ "pir:OUT", "esp:D27", "green", [] ],
 

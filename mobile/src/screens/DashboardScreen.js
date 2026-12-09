@@ -46,8 +46,8 @@ export default function DashboardScreen({ overview, readings, alerts, connected,
         <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 10 }}>
           <MetricCard icon="💧" label="Độ ẩm không khí" value={Math.round(latest.humidity ?? 0)} unit="%" tone="blue" />
           <MetricCard icon="🌱" label="Độ ẩm đất" value={Math.round(latest.soilMoisture ?? 0)} unit="%" tone="green" />
-          <MetricCard icon="☁️" label="Chỉ số khí gas" value={Math.round(latest.gasLevel ?? 0)} unit="đv" tone="amber" note="Thang mô phỏng 0–1000" />
-          <MetricCard icon="🔥" label="Tín hiệu cháy" value={latest.flameDetected ? "Có" : "Không"} unit="" tone={latest.flameDetected ? "red" : "green"} />
+          <MetricCard icon="🔥" label="Tín hiệu lửa" value={latest.flameDetected ? "Có" : "Không"} unit="" tone={latest.flameDetected ? "red" : "green"} />
+          <MetricCard icon="🚶" label="Chuyển động" value={latest.motionDetected ? "Có" : "Không"} unit="" tone={latest.motionDetected ? "red" : "green"} />
         </View>
       </View>
 

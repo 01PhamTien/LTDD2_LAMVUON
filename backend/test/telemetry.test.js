@@ -10,12 +10,11 @@ const validPayload = {
   temperature: 28,
   humidity: 60,
   soilMoisture: 45,
-  gasLevel: 120,
   flameDetected: false,
   motionDetected: false
 };
 
-test("chap nhan telemetry hop le", () => {
+test("chap nhan telemetry DHT11 va cam bien dat hop le khong can gasLevel", () => {
   assert.equal(validateTelemetry(validPayload).valid, true);
 });
 

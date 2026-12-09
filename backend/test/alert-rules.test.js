@@ -6,7 +6,6 @@ const base = {
   temperature: 27,
   humidity: 60,
   soilMoisture: 55,
-  gasLevel: 100,
   flameDetected: false,
   motionDetected: false
 };
@@ -20,9 +19,9 @@ test("phat hien nhiet do cao va dat kho", () => {
   assert.deepEqual(alerts.map((item) => item.type), ["temperature_high", "soil_dry"]);
 });
 
-test("phat hien gas, lua va xam nhap", () => {
+test("phat hien lua va xam nhap", () => {
   const alerts = evaluateRules({
-    ...base, gasLevel: 900, flameDetected: true, motionDetected: true
+    ...base, flameDetected: true, motionDetected: true
   });
-  assert.deepEqual(alerts.map((item) => item.type), ["gas_high", "fire_detected", "intrusion_detected"]);
+  assert.deepEqual(alerts.map((item) => item.type), ["fire_detected", "intrusion_detected"]);
 });

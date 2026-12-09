@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <rect width="1600" height="1100" fill="#f7faf7"/>
+  <text x="70" y="72" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#174c35">SƠ ĐỒ 2 – NGUỒN 5V, RELAY, MÁY BƠM VÀ QUẠT</text>
+  <text x="70" y="112" font-family="Arial,sans-serif" font-size="20" fill="#52645a">Đóng/ngắt dây dương của tải qua tiếp điểm COM–NO. ESP32 vẫn cấp nguồn riêng bằng USB.</text>
+
+  <!-- ESP32 -->
+  <rect x="70" y="190" width="350" height="350" rx="24" fill="#173b36" stroke="#0c2b26" stroke-width="4"/>
+  <text x="245" y="240" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#ffffff">ESP32</text>
+  <text x="105" y="305" font-family="Arial,sans-serif" font-size="21" fill="#ffffff">GPIO25 → IN1</text>
+  <text x="105" y="375" font-family="Arial,sans-serif" font-size="21" fill="#ffffff">GPIO26 → IN2</text>
+  <text x="105" y="445" font-family="Arial,sans-serif" font-size="21" fill="#ffffff">GND → GND chung</text>
+  <text x="245" y="500" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#d6e9df">Nguồn USB riêng</text>
+
+  <!-- Adapter -->
+  <rect x="70" y="700" width="350" height="250" rx="22" fill="#fff3e5" stroke="#d58a35" stroke-width="3"/>
+  <text x="245" y="745" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#8d4b12">ADAPTER DC 5V</text>
+  <text x="110" y="795" font-family="Arial,sans-serif" font-size="21" fill="#26352c">Dây đỏ: +5V</text>
+  <text x="110" y="845" font-family="Arial,sans-serif" font-size="21" fill="#26352c">Dây đen: GND</text>
+  <text x="110" y="900" font-family="Arial,sans-serif" font-size="17" fill="#6d5736">2A chỉ dùng khi tải phù hợp</text>
+
+  <!-- Fuse -->
+  <rect x="500" y="755" width="190" height="100" rx="16" fill="#fff7df" stroke="#d6a63a" stroke-width="3"/>
+  <text x="595" y="795" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#6f5012">CẦU CHÌ DC</text>
+  <text x="595" y="827" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#6f5012">Nối tiếp dây +5V</text>
+
+  <!-- 5V distribution bus -->
+  <rect x="760" y="755" width="330" height="100" rx="16" fill="#fff0e7" stroke="#d58a35" stroke-width="3"/>
+  <text x="925" y="795" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#8d4b12">ĐIỂM CHIA +5V</text>
+  <text x="925" y="827" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#6d5736">Relay VCC + COM1 + COM2</text>
+
+  <!-- Relay module -->
+  <rect x="560" y="180" width="500" height="500" rx="24" fill="#eaf2f8" stroke="#4f8ac6" stroke-width="4"/>
+  <text x="810" y="225" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#174c35">MODULE RELAY 2 KÊNH 5V</text>
+  <rect x="590" y="250" width="440" height="155" rx="14" fill="#ffffff" stroke="#9ab5c9" stroke-width="2"/>
+  <text x="615" y="285" font-family="Arial,sans-serif" font-size="19" fill="#26352c">VCC ← +5V bus sau cầu chì</text>
+  <text x="615" y="320" font-family="Arial,sans-serif" font-size="19" fill="#26352c">GND ← GND chung</text>
+  <text x="615" y="355" font-family="Arial,sans-serif" font-size="19" fill="#26352c">IN1 ← GPIO25 (bơm)</text>
+  <text x="615" y="390" font-family="Arial,sans-serif" font-size="19" fill="#26352c">IN2 ← GPIO26 (quạt)</text>
+  <line x1="590" y1="420" x2="1030" y2="420" stroke="#9ab5c9" stroke-width="2"/>
+  <text x="615" y="455" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#174c35">KÊNH 1 – MÁY BƠM</text>
+  <text x="615" y="490" font-family="Arial,sans-serif" font-size="18" fill="#26352c">COM1 ← +5V bus</text>
+  <text x="615" y="525" font-family="Arial,sans-serif" font-size="18" fill="#26352c">NO1 → Bơm (+)</text>
+  <text x="615" y="560" font-family="Arial,sans-serif" font-size="18" fill="#26352c">NC1: không nối</text>
+  <line x1="590" y1="575" x2="1030" y2="575" stroke="#9ab5c9" stroke-width="2"/>
+  <text x="615" y="610" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#174c35">KÊNH 2 – QUẠT</text>
+  <text x="615" y="645" font-family="Arial,sans-serif" font-size="18" fill="#26352c">COM2 ← +5V bus</text>
+  <text x="615" y="675" font-family="Arial,sans-serif" font-size="18" fill="#26352c">NO2 → Quạt (+) | NC2 không nối</text>
+
+  <!-- Pump -->
+  <rect x="1220" y="235" width="320" height="175" rx="22" fill="#e7f4eb" stroke="#5c9e78" stroke-width="3"/>
+  <text x="1380" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#174c35">MÁY BƠM 5V</text>
+  <text x="1255" y="330" font-family="Arial,sans-serif" font-size="20" fill="#26352c">Cực + ← NO1</text>
+  <text x="1255" y="370" font-family="Arial,sans-serif" font-size="20" fill="#26352c">Cực − → GND nguồn</text>
+
+  <!-- Fan -->
+  <rect x="1220" y="535" width="320" height="175" rx="22" fill="#e7f0fb" stroke="#4f8ac6" stroke-width="3"/>
+  <text x="1380" y="580" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#174c35">QUẠT DC 5V</text>
+  <text x="1255" y="630" font-family="Arial,sans-serif" font-size="20" fill="#26352c">Cực + ← NO2</text>
+  <text x="1255" y="670" font-family="Arial,sans-serif" font-size="20" fill="#26352c">Cực − → GND nguồn</text>
+
+  <!-- wiring -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- logic signals -->
+    <path d="M420 305 H500 V355 H560" stroke="#2878c8" stroke-width="6"/>
+    <path d="M420 375 H520 V390 H560" stroke="#2878c8" stroke-width="6"/>
+    <path d="M420 445 H470 V320 H590" stroke="#202820" stroke-width="6"/>
+    <!-- positive supply: adapter -> fuse -> distribution -->
+    <path d="M420 795 H500" stroke="#e53935" stroke-width="8"/>
+    <path d="M690 805 H760" stroke="#e53935" stroke-width="8"/>
+    <!-- NO contacts to loads -->
+    <path d="M1030 525 H1140 V330 H1220" stroke="#e53935" stroke-width="7"/>
+    <path d="M1030 675 H1165 V630 H1220" stroke="#e53935" stroke-width="7"/>
+    <!-- common ground -->
+    <path d="M420 845 H470 V930 H1160" stroke="#202820" stroke-width="7"/>
+    <path d="M470 930 V445 H420" stroke="#202820" stroke-width="6"/>
+    <path d="M470 930 V320 H560" stroke="#202820" stroke-width="6"/>
+    <path d="M1160 930 V370 H1220" stroke="#202820" stroke-width="7"/>
+    <path d="M1160 930 V670 H1220" stroke="#202820" stroke-width="7"/>
+  </g>
+
+  <rect x="760" y="885" width="330" height="85" rx="16" fill="#edf0ed" stroke="#7d8b82" stroke-width="2"/>
+  <text x="925" y="920" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#26352c">GND CHUNG</text>
+  <text x="925" y="948" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#52645a">Adapter – relay – ESP32 – tải</text>
+
+  <rect x="70" y="985" width="1470" height="90" rx="16" fill="#fff7df" stroke="#e2b64b" stroke-width="2"/>
+  <text x="95" y="1020" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#6f5012">AN TOÀN:</text>
+  <text x="210" y="1020" font-family="Arial,sans-serif" font-size="18" fill="#4d432b">Không nối +5V adapter vào chân 5V/VIN ESP32 khi đang cấp USB. Không chạy dòng tải qua breadboard.</text>
+  <text x="95" y="1050" font-family="Arial,sans-serif" font-size="17" fill="#4d432b">Dây +5V sau cầu chì phải nối đến VCC relay, COM1 và COM2. Chọn cầu chì/adapter theo dòng thực tế của bơm và quạt.</text>
+</svg>

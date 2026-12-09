@@ -35,7 +35,6 @@ test("API hoat dong tu telemetry den canh bao va dieu khien", async (t) => {
       temperature: 40,
       humidity: 65,
       soilMoisture: 45,
-      gasLevel: 100,
       flameDetected: false,
       motionDetected: false,
       recordedAt: new Date().toISOString()

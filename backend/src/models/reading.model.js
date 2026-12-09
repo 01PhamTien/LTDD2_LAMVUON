@@ -8,7 +8,6 @@ const readingSchema = new mongoose.Schema({
   temperature: Number,
   humidity: Number,
   soilMoisture: Number,
-  gasLevel: Number,
   flameDetected: Boolean,
   motionDetected: Boolean,
   pumpOn: Boolean,

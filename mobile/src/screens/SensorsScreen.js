@@ -5,7 +5,7 @@ import { Card, COLORS, MetricCard, ScreenScroll, SectionTitle, formatTime } from
 export default function SensorsScreen({ readings, refreshing, onRefresh }) {
   const latest = readings[0] || {};
   const chartReadings = [...readings].sort((a, b) => new Date(a.recordedAt) - new Date(b.recordedAt)).slice(-10);
-  const maxTemperature = Math.max(40, ...chartReadings.map((item) => Number(item.temperature) || 0));
+  const maxTemperature = Math.max(50, ...chartReadings.map((item) => Number(item.temperature) || 0));
 
   return (
     <ScreenScroll refreshing={refreshing} onRefresh={onRefresh}>
@@ -15,7 +15,8 @@ export default function SensorsScreen({ readings, refreshing, onRefresh }) {
           <MetricCard icon="🌡️" label="Nhiệt độ" value={Number(latest.temperature ?? 0).toFixed(1)} unit="°C" />
           <MetricCard icon="💧" label="Độ ẩm không khí" value={Math.round(latest.humidity ?? 0)} unit="%" tone="blue" />
           <MetricCard icon="🌱" label="Độ ẩm đất" value={Math.round(latest.soilMoisture ?? 0)} unit="%" />
-          <MetricCard icon="☁️" label="Khí gas" value={Math.round(latest.gasLevel ?? 0)} unit="đv" tone="amber" note="Chỉ số mô phỏng" />
+          <MetricCard icon="🔥" label="Phát hiện lửa" value={latest.flameDetected ? "Có" : "Không"} unit="" tone={latest.flameDetected ? "red" : "green"} />
+          <MetricCard icon="🚶" label="Chuyển động" value={latest.motionDetected ? "Có" : "Không"} unit="" tone={latest.motionDetected ? "red" : "green"} />
         </View>
       </View>
 
@@ -49,7 +50,7 @@ export default function SensorsScreen({ readings, refreshing, onRefresh }) {
               <Text style={{ color: COLORS.muted, fontSize: 10 }}>{item.source || "sensor"}</Text>
             </View>
             <Text style={{ color: COLORS.muted, fontSize: 12, marginTop: 7 }}>
-              {Number(item.temperature || 0).toFixed(1)}°C  ·  {Math.round(item.humidity || 0)}% không khí  ·  {Math.round(item.soilMoisture || 0)}% đất  ·  Gas {Math.round(item.gasLevel || 0)}
+              {Number(item.temperature || 0).toFixed(1)}°C · {Math.round(item.humidity || 0)}% không khí · {Math.round(item.soilMoisture || 0)}% đất · Lửa: {item.flameDetected ? "Có" : "Không"} · Chuyển động: {item.motionDetected ? "Có" : "Không"}
             </Text>
           </Card>
         ))}

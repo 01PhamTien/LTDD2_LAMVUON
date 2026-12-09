@@ -8,7 +8,6 @@ export const demoReadings = Array.from({ length: 12 }, (_item, index) => ({
   temperature: Number((27 + Math.sin(index / 2) * 2).toFixed(1)),
   humidity: Math.round(62 + Math.cos(index / 3) * 5),
   soilMoisture: Math.round(48 + Math.sin(index / 2.5) * 8),
-  gasLevel: 110 + index * 4,
   flameDetected: false,
   motionDetected: false,
   pumpOn: false,

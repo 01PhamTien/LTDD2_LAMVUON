@@ -9,8 +9,8 @@ Xây dựng ứng dụng di động quản lý nông trại thông minh. Hệ th
 ### IoT
 - Giai đoạn mô phỏng: ESP32 trên Wokwi hoặc Node.js Simulator.
 - Giai đoạn phần cứng: ESP32 thật và cảm biến tương ứng.
-- Thu thập nhiệt độ, độ ẩm không khí, độ ẩm đất, khí gas, tín hiệu cháy và chuyển động.
-- Điều khiển máy bơm và quạt qua relay/đầu ra số.
+- Thu thập nhiệt độ, độ ẩm không khí, độ ẩm đất, tín hiệu lửa và chuyển động.
+- Điều khiển máy bơm và quạt qua relay.
 - Gửi telemetry, trạng thái và nhận lệnh qua MQTT.
 
 ### Truyền thông
@@ -39,7 +39,7 @@ Backend không phụ thuộc vào Wokwi. Wokwi, Node.js Simulator và ESP32 th�
 Khi có ESP32 thật:
 1. Dùng lại topic và JSON schema.
 2. Đổi source thành esp32.
-3. Hiệu chuẩn cách quy đổi giá trị cảm biến.
+3. Hiệu chuẩn cách quy đổi cảm biến đất và cảm biến lửa.
 4. Cấu hình Wi-Fi, MQTT TLS và credential.
 5. Kiểm thử lệnh điều khiển, trạng thái online và reconnect.
 
@@ -48,7 +48,7 @@ Khi có ESP32 thật:
 - Dashboard dữ liệu mới nhất.
 - Lịch sử cảm biến.
 - Trạng thái máy bơm và quạt.
-- Cảnh báo nhiệt độ cao/thấp, đất khô, khí gas, cháy, xâm nhập.
+- Cảnh báo nhiệt độ cao/thấp, đất khô, tín hiệu lửa và xâm nhập.
 - Xác nhận đã xử lý cảnh báo.
 - Điều khiển thủ công máy bơm/quạt.
 - Bộ mô phỏng tạo kịch bản khi chưa có thiết bị.
@@ -59,11 +59,8 @@ Khi có ESP32 thật:
 - Nhiệt độ cao: trên 35°C.
 - Nhiệt độ thấp: dưới 10°C.
 - Độ ẩm đất thấp: dưới 30%.
-- Khí gas: từ 600 đơn vị mô phỏng trở lên.
 - Cháy: flameDetected = true.
 - Xâm nhập: motionDetected = true.
-
-GasLevel là chỉ số mô phỏng 0-1000, không phải ppm đã hiệu chuẩn. MQ-2 thật phải được hiệu chuẩn.
 
 ## 6. Chế độ vận hành
 
@@ -78,7 +75,8 @@ GasLevel là chỉ số mô phỏng 0-1000, không phải ppm đã hiệu chuẩ
 - Chưa có đăng nhập/phân quyền. API hiện phù hợp cho môi trường demo/local; không mở ra Internet công khai trước khi bổ sung xác thực và phân quyền.
 - HTTP telemetry ingest là endpoint phát triển, cần bảo vệ bằng xác thực thiết bị trước khi dùng production.
 - Lệnh điều khiển phải được xác thực và ghi nhận trước khi triển khai thật.
+- Cảm biến lửa hobby chỉ phục vụ học tập/thử nghiệm, không thay thiết bị báo cháy đạt chuẩn.
 
 ## 8. Bảo mật
 
-Không commit .env, secrets.h, Firebase service account hoặc token. MQTT dùng TLS và credential riêng. Không dùng chỉ số gas mô phỏng để đánh giá an toàn cháy nổ.
+Không commit .env, secrets.h, Firebase service account hoặc token. MQTT dùng TLS và credential riêng.
