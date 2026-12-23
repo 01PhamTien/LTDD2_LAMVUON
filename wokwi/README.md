@@ -53,10 +53,10 @@ Dùng một HiveMQ test user riêng cho đồ án. Không dùng credential produ
 
 ## Cấu hình khi nạp lên ESP32 thật
 
-Trong secrets.h (không commit lên GitHub):
+Đối với ESP32 thật, sao chép wokwi/secrets.esp32.example.h thành wokwi/secrets.h (không commit secrets.h lên GitHub). Không dùng secrets.example.h của Wokwi cho relay cơ khí thật vì file đó cấu hình LED mô phỏng active HIGH.
 - Đặt WIFI_SSID và WIFI_PASSWORD của mạng Wi-Fi thật.
 - Đặt DEVICE_SOURCE thành esp32.
-- Đặt RELAY_ACTIVE_LOW thành true cho module relay thực tế đã kiểm thử kích mức LOW. Nếu dùng board khác, xác nhận lại logic trước khi đổi.
+- File secrets.esp32.example.h đã đặt RELAY_ACTIVE_LOW=true cho relay cơ khí đã kiểm thử kích LOW. Nếu dùng board khác, xác nhận lại logic trước khi đổi.
 - Đặt MQTT_INSECURE_TLS thành false và khai báo MQTT_ROOT_CA của broker.
 - Hiệu chuẩn SOIL_DRY_RAW và SOIL_WET_RAW theo cảm biến đất thực tế.
 - Hiệu chuẩn FLAME_RAW_THRESHOLD và FLAME_ACTIVE_LOW theo giá trị ADC thực tế.

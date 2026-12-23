@@ -119,7 +119,7 @@ Không đấu điện lưới 220V trong mô hình này. Cảm biến lửa hobb
 
 ## 7. Cấu hình firmware cho ESP32 thật
 
-Sao chép secrets.example.h thành secrets.h và không commit secrets.h lên GitHub. Cấu hình:
+Đối với ESP32 thật, sao chép secrets.esp32.example.h thành secrets.h và không commit secrets.h lên GitHub. File secrets.example.h giữ cấu hình demo Wokwi (relay LED active HIGH). Cấu hình:
 - WIFI_SSID và WIFI_PASSWORD của mạng thật.
 - DEVICE_SOURCE = esp32.
 - RELAY_ACTIVE_LOW = true cho relay hiện tại.

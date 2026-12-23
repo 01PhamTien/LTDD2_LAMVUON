@@ -99,4 +99,5 @@ Không merge nhánh phat-trien vào main cho đến khi hoàn tất kiểm thử
 
 - GPIO đã kiểm thử: DHT11=17, Soil=35, Flame=33, PIR=27, máy bơm=26, quạt=25.
 - Bốn cảm biến và hai tải đã được người dùng kiểm thử riêng trên ESP32 thật.
+- Firmware vật lý dùng wokwi/secrets.esp32.example.h làm mẫu cấu hình; không commit secrets.h.
 - Xem [tiến độ phần cứng và các việc còn lại](docs/TIEN_DO_PHAN_CUNG.md).

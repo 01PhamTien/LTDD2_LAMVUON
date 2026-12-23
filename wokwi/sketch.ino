@@ -99,7 +99,7 @@ String topicFor(const char* suffix) {
 
 String isoTimestamp() {
   struct tm timeInfo;
-  if (!getLocalTime(&timeInfo, 100)) return "1970-01-01T00:00:00.000Z";
+  if (!getLocalTime(&timeInfo, 100)) return "";
   char buffer[25];
   strftime(buffer, sizeof(buffer), "%Y-%m-%dT%H:%M:%S.000Z", &timeInfo);
   return String(buffer);
@@ -126,7 +126,8 @@ void publishStatus() {
   doc["online"] = true;
   doc["pumpOn"] = pumpOn;
   doc["fanOn"] = fanOn;
-  doc["recordedAt"] = isoTimestamp();
+  const String recordedAt = isoTimestamp();
+  if (recordedAt.length() > 0) doc["recordedAt"] = recordedAt;
 
   char payload[384];
   serializeJson(doc, payload, sizeof(payload));
@@ -223,7 +224,12 @@ bool connectMqtt() {
   if (connected) {
     Serial.println("[MQTT] Da ket noi broker.");
     const String controlTopic = topicFor("control");
-    mqttClient.subscribe(controlTopic.c_str(), 1);
+    if (mqttClient.subscribe(controlTopic.c_str(), 1)) {
+      Serial.print("[MQTT] Dang nghe lenh: ");
+      Serial.println(controlTopic);
+    } else {
+      Serial.println("[MQTT] Subscribe control that bai.");
+    }
     publishStatus();
   } else {
     Serial.print("[MQTT] Ket noi that bai, state=");
@@ -290,7 +296,9 @@ void publishTelemetry() {
   serializeJson(doc, payload, sizeof(payload));
   const String topic = topicFor("telemetry");
   if (mqttClient.connected()) {
-    mqttClient.publish(topic.c_str(), payload, false);
+    if (!mqttClient.publish(topic.c_str(), payload, false)) {
+      Serial.println("[MQTT] Gui telemetry that bai.");
+    }
   }
 
   Serial.print("[DATA] T=");

@@ -55,7 +55,7 @@ export default function DevicesScreen({ device, connected, usingDemoData, refres
 
   async function changeControl(payload) {
     if (!connected) {
-      Alert.alert("Chưa kết nối Backend", "Hãy chạy Backend và Simulator trước khi điều khiển thiết bị.");
+      Alert.alert("Chưa kết nối Backend", "Kiểm tra Backend, địa chỉ API và kết nối mạng trước khi gửi lệnh.");
       return;
     }
     if (pending[payload.pumpOn !== undefined ? "pumpOn" : "fanOn"] !== null) return;
@@ -123,7 +123,7 @@ export default function DevicesScreen({ device, connected, usingDemoData, refres
       <Card>
         <Text style={{ color: COLORS.text, fontWeight: "800" }}>Lưu ý an toàn</Text>
         <Text style={{ color: COLORS.muted, fontSize: 12, lineHeight: 19, marginTop: 7 }}>
-          Bản hiện tại chỉ điều khiển LED mô phỏng hoặc relay thử nghiệm. Không nối trực tiếp tải điện áp cao khi chưa có mạch cách ly, nguồn và bảo vệ phù hợp.
+          Nguyên mẫu điều khiển tải DC 5V qua relay. Chỉ dùng nguồn DC đúng định mức; chưa chạy đồng thời bơm và quạt khi chưa xác nhận dòng khởi động và khả năng adapter. Cầu chì DC và đầu nối cách điện chắc chắn phải được bổ sung trước khi vận hành lâu dài. Không dùng mô hình này để đóng/ngắt điện lưới 220V.
         </Text>
       </Card>
     </ScreenScroll>
