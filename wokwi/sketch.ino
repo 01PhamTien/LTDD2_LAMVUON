@@ -290,7 +290,8 @@ void publishTelemetry() {
   doc["motionDetected"] = motionDetected;
   doc["pumpOn"] = pumpOn;
   doc["fanOn"] = fanOn;
-  doc["recordedAt"] = isoTimestamp();
+  const String recordedAt = isoTimestamp();
+  if (recordedAt.length() > 0) doc["recordedAt"] = recordedAt;
 
   char payload[512];
   serializeJson(doc, payload, sizeof(payload));
