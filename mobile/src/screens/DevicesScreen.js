@@ -103,7 +103,7 @@ export default function DevicesScreen({ device, connected, usingDemoData, refres
         <DeviceControl
           icon="🚿"
           title="Máy bơm tưới"
-          description="Điều khiển đầu ra GPIO 25 / relay máy bơm"
+          description="Điều khiển đầu ra GPIO 26 / relay máy bơm"
           value={pumpPending ? pending.pumpOn : device?.pumpOn}
           pending={pumpPending}
           disabled={busy || pumpPending}
@@ -112,7 +112,7 @@ export default function DevicesScreen({ device, connected, usingDemoData, refres
         <DeviceControl
           icon="🌀"
           title="Quạt thông gió"
-          description="Điều khiển đầu ra GPIO 26 / relay quạt"
+          description="Điều khiển đầu ra GPIO 25 / relay quạt"
           value={fanPending ? pending.fanOn : device?.fanOn}
           pending={fanPending}
           disabled={busy || fanPending}

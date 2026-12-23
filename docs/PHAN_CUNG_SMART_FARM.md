@@ -1,157 +1,131 @@
-# Hướng dẫn lắp phần cứng Smart Farm
+# Hướng dẫn phần cứng Smart Farm
 
-Tài liệu này dành cho cấu hình mới: **DHT11, cảm biến đất điện dung, cảm biến lửa AO, PIR, relay 2 kênh, máy bơm 5V và quạt 5V**. Cảm biến MQ-2 đã được bỏ khỏi firmware, Backend và Mobile.
+Tài liệu này phản ánh cấu hình phần cứng đã được lắp và kiểm thử trên ESP32 DevKit V1: DHT11, cảm biến đất điện dung, cảm biến lửa, PIR HC-SR501, relay 2 kênh, máy bơm DC 5V và quạt DC 5V. MQ-2 đã được loại bỏ.
 
-## 1. Linh kiện
+## 1. Sơ đồ chân đã kiểm thử
 
-### Lấy từ ESP32 Basic Starter Kit (chỉ khi shop xác nhận có đủ)
-- ESP32 DevKit V1.
-- Breadboard.
-- Dây jumper đực-đực, đực-cái, cái-cái.
-- Relay 2 kênh 5V.
-- PIR HC-SR501.
-- DHT11.
-- Bộ điện trở, LED, nút nhấn, buzzer và OLED (tùy chọn).
-
-### Mua thêm
-- Cảm biến độ ẩm đất điện dung: 1.
-- Module cảm biến lửa có ngõ ra AO và hoạt động được ở 3.3V: 1.
-- Máy bơm chìm mini DC 5V: 1.
-- Quạt DC 5V: 1.
-- Adapter 5V; dòng cấp phải được chọn theo dòng định mức và dòng khởi động thực tế của bơm + quạt + relay. Adapter 5V-2A chỉ dùng khi tổng tải đã được xác nhận phù hợp.
-- Đế cầu chì DC có dây và cầu chì: chọn dòng sau khi biết tải thực tế.
-- Jack DC cái 5.5 x 2.1mm nếu adapter dùng đúng đầu này.
-- Domino/đầu nối vít để đấu tải; không cho dòng máy bơm/quạt chạy qua breadboard.
-- Ống dẫn nước, bình/chậu nước, hộp nhựa bảo vệ mạch.
-- Đồng hồ vạn năng để đo điện áp và kiểm tra thông mạch.
-
-Không cần mua MQ-2, module hạ áp 12V->5V hoặc điện trở chia áp MQ-2 cho cấu hình hiện tại.
-
-## 2. Bảng chân GPIO
-
-| Thiết bị | Chân cảm biến/module | ESP32 |
+| Thiết bị | Chân module | ESP32 |
 |---|---|---|
-| DHT11 | DATA/SIG | GPIO4 |
+| DHT11 | DATA / S | GPIO17 (TX2) |
 | DHT11 | VCC | 3V3 |
 | DHT11 | GND | GND |
-| Độ ẩm đất điện dung | AO/SIG | GPIO35 |
-| Độ ẩm đất điện dung | VCC | 3V3 |
-| Độ ẩm đất điện dung | GND | GND |
+| Cảm biến đất | AO / AOUT | GPIO35 |
+| Cảm biến đất | VCC | 3V3, nếu module hỗ trợ |
+| Cảm biến đất | GND | GND |
 | Cảm biến lửa | AO | GPIO33 |
-| Cảm biến lửa | VCC | 3V3 (chỉ dùng module hỗ trợ 3.3V) |
+| Cảm biến lửa | VCC | 3V3, nếu module hỗ trợ |
 | Cảm biến lửa | GND | GND |
 | PIR HC-SR501 | OUT | GPIO27 |
-| PIR HC-SR501 | VCC | 5V từ nguồn ngoài |
-| PIR HC-SR501 | GND | GND chung |
-| Relay kênh 1 | IN1 | GPIO25 |
-| Relay kênh 2 | IN2 | GPIO26 |
-| Relay module | VCC | 5V từ adapter |
-| Relay module | GND | GND chung |
+| PIR HC-SR501 | VCC | VIN 5V khi ESP32 được cấp USB |
+| PIR HC-SR501 | GND | GND ESP32 |
+| Điều khiển relay máy bơm | IN tương ứng | GPIO26 |
+| Điều khiển relay quạt | IN tương ứng | GPIO25 |
+| Relay module | VCC | VIN 5V từ USB trong cấu hình thử hiện tại |
+| Relay module | GND | GND ESP32 |
 
-DHT11 3 chân dạng module thường đã có điện trở kéo lên. Nếu dùng cảm biến DHT11 rời 4 chân, cần điện trở kéo DATA lên VCC (thường 4.7K-10K) theo sơ đồ của nhà sản xuất.
+GPIO17 là chân TX2 trên board. Không dùng UART2 đồng thời khi đang dùng chân này làm DATA cho DHT11. GPIO35 chỉ là input; không dùng làm output điều khiển relay.
 
-GPIO35 chỉ là input và dùng cho ADC. GPIO33 cũng là input ADC. Không dùng các chân này để điều khiển relay.
+## 2. Nguồn và cách chia hai mạch
 
-## 3. Sơ đồ hình ảnh
+### Mạch điều khiển (USB máy tính)
 
-### 3.1 Cảm biến và ESP32
+- USB máy tính cấp nguồn cho ESP32.
+- VIN của ESP32 đưa 5V từ USB lên thanh 5V riêng trên Breadboard.
+- Thanh 5V này cấp VCC cho module relay và VCC cho PIR trong cấu hình thử đã lắp.
+- GND ESP32 nối với GND relay và GND PIR.
+- Jumper JD-VCC/VCC trên module relay được giữ nguyên như lúc kiểm thử.
+- Tín hiệu điều khiển máy bơm dùng GPIO26; tín hiệu điều khiển quạt dùng GPIO25.
+- DHT11, cảm biến đất và cảm biến lửa dùng 3V3/GND theo bảng chân.
 
-![Sơ đồ đấu cảm biến](hardware/wiring-sensors.svg)
+Không đưa 5V vào thanh 3V3. Không nối adapter tải ngoài vào VIN ESP32 khi ESP32 đang cắm USB.
 
-### 3.2 Nguồn, relay, máy bơm và quạt
+### Mạch tải (adapter 5V–2A)
 
-![Sơ đồ nguồn và relay](hardware/wiring-relay-power.svg)
+Adapter 5V–2A cấp cho máy bơm và quạt qua các tiếp điểm cơ khí của relay:
 
-## 4. Cách nối từng cảm biến
+- Adapter dương (+5V) chia đến COM của kênh máy bơm và COM của kênh quạt.
+- NO của kênh máy bơm nối đến dây dương máy bơm.
+- NO của kênh quạt nối đến dây dương quạt.
+- Dây âm máy bơm và dây âm quạt nối về adapter âm (GND).
+- NC của cả hai kênh để trống.
+
+Mạch tải qua tiếp điểm COM-NO được cách ly khỏi mạch điều khiển. Với relay cơ khí, không cần nối adapter âm của tải với GND logic ESP32 chỉ để đóng/ngắt tải. Không nối adapter dương vào VIN, 3V3 hoặc thanh nguồn logic.
+
+**Cầu chì hiện chưa được lắp trong nguyên mẫu.** Trước khi vận hành lâu dài, nên bổ sung cầu chì DC nối tiếp trên dây dương adapter, đặt gần đầu ra nguồn. Chọn trị số theo dòng định mức, dòng khởi động của bơm/quạt và tiết diện dây; không mặc định cầu chì 2A là phù hợp.
+
+Không đưa dòng máy bơm/quạt qua Breadboard. Dùng đầu nối vít, đầu nối đòn gạt phù hợp hoặc mối hàn được bọc ống co nhiệt. Mối xoắn dây trần chỉ là giải pháp tạm thời khi thử, không để lộ đồng và không vận hành không giám sát.
+
+## 3. Cấu hình relay trong firmware
+
+Phần cứng hiện tại đã được người dùng kiểm thử với:
+- PUMP_PIN = GPIO26.
+- FAN_PIN = GPIO25.
+- RELAY_ACTIVE_LOW = true.
+
+Trong secrets.h dùng trên ESP32 thật, đặt RELAY_ACTIVE_LOW thành true. Wokwi dùng LED mô phỏng nên secrets.example.h để false. Không đổi chân GPIO trong firmware nếu chưa đổi dây vật lý và kiểm thử lại.
+
+## 4. Cảm biến và hiệu chuẩn
 
 ### DHT11
-- VCC -> 3V3 ESP32.
-- GND -> GND ESP32.
-- DATA/SIG -> GPIO4.
-- Nếu là module 3 chân, làm theo nhãn VCC/DATA/GND trên mạch; không đoán thứ tự chân chỉ dựa vào hướng nhìn.
+- VCC -> 3V3.
+- GND -> GND.
+- DATA/S -> GPIO17 (TX2).
+- Module 3 chân thường có điện trở kéo lên trên bo. DHT11 đã đọc được dữ liệu trên GPIO17 trong quá trình kiểm thử.
 
-### Cảm biến độ ẩm đất điện dung
-- VCC -> 3V3 ESP32.
-- GND -> GND ESP32.
-- AO/SIG -> GPIO35.
-- Không cấp 5V cho module nếu chưa xác nhận điện áp AO không vượt 3.3V.
-- Cắm đầu dò vào đất, không ngâm phần mạch điện tử trong nước.
+### Cảm biến đất điện dung
+- VCC -> 3V3 nếu module hỗ trợ.
+- GND -> GND.
+- AO -> GPIO35.
+- Đầu dò cắm vào đất; không nhúng phần mạch điện tử vào nước.
+- Hiệu chuẩn SOIL_DRY_RAW và SOIL_WET_RAW theo ADC đo được ở đất khô và đất ướt. Firmware quy đổi khô = 0%, ướt = 100%.
 
 ### Cảm biến lửa
-- Chọn module có AO và hoạt động ở 3.3V.
-- VCC -> 3V3 ESP32.
-- GND -> GND ESP32.
+- VCC -> 3V3 chỉ khi module hỗ trợ 3.3V.
+- GND -> GND.
 - AO -> GPIO33.
-- Chân DO không dùng trong firmware hiện tại.
-- Nếu module bắt buộc dùng 5V hoặc AO có thể lên 5V, phải dùng mạch chia áp/level shifter đã tính đúng trước GPIO33.
-- Cảm biến lửa hobby chỉ để thử nghiệm, không dùng làm hệ thống báo cháy an toàn.
+- DO không sử dụng trong firmware hiện tại.
+- AO tuyệt đối không vượt 3.3V. Nếu module chạy 5V và AO có thể lên 5V, phải dùng mạch chia áp/level shifter được tính đúng trước GPIO33.
+- Hiệu chuẩn FLAME_RAW_THRESHOLD và FLAME_ACTIVE_LOW bằng số đo bình thường và khi cảm biến nhận nguồn hồng ngoại thử nghiệm an toàn. Không dùng lửa thật để thử.
 
 ### PIR HC-SR501
-- VCC -> 5V.
-- GND -> GND chung.
+- VCC -> VIN 5V.
+- GND -> GND ESP32.
 - OUT -> GPIO27.
-- Chờ cảm biến ổn định sau khi cấp nguồn (thường 30-60 giây) rồi mới kiểm thử chuyển động.
+- Chờ cảm biến ổn định khoảng 30–60 giây sau khi cấp nguồn.
+- OUT phải không vượt 3.3V trước khi nối GPIO27.
 
-## 5. Nối nguồn và relay
+## 5. Nối relay với tải
 
-1. ESP32 cấp nguồn riêng bằng cáp USB khi nạp code và chạy thử.
-2. Adapter 5V cấp cho VCC relay, PIR và nhánh tải bơm/quạt theo sơ đồ.
-3. GND adapter phải nối chung với GND ESP32 và GND relay để tín hiệu GPIO có cùng mốc tham chiếu.
-4. Không nối cực +5V adapter vào chân 5V/VIN ESP32 khi ESP32 đang cắm USB, trừ khi đã thiết kế nguồn OR-ing đúng cách.
-5. Dây +5V tải đi qua cầu chì đặt gần đầu ra adapter, sau đó mới chia đến COM1 và COM2 của relay.
-6. NO1 -> cực dương máy bơm; cực âm máy bơm -> GND nguồn.
-7. NO2 -> cực dương quạt; cực âm quạt -> GND nguồn.
-8. NC1/NC2 không dùng.
-9. IN1 -> GPIO25; IN2 -> GPIO26.
-10. Relay phải được xác nhận là nhận mức logic 3.3V từ ESP32. Nhiều relay 5V là active LOW; firmware có cấu hình RELAY_ACTIVE_LOW trong secrets.h. Thử relay không tải trước khi nối bơm/quạt.
+Dùng tiếp điểm COM và NO để mặc định tải tắt khi relay chưa kích hoạt.
 
-Sơ đồ này đóng/ngắt dây dương (+5V) của từng tải bằng tiếp điểm COM-NO. Không đưa dòng tải qua chân GPIO hoặc breadboard.
+| Tải | COM | NO | Dây âm |
+|---|---|---|---|
+| Máy bơm | +5V adapter | Dây đỏ máy bơm | Dây đen về adapter âm |
+| Quạt | +5V adapter | Dây đỏ quạt | Dây đen về adapter âm |
 
-## 6. Nguồn 5V-2A có đủ không?
+NC không dùng. Xác định COM/NO theo ký hiệu hoặc sơ đồ trên đúng module, không đoán thứ tự cọc vít. Adapter 5V–2A chỉ được dùng khi tổng dòng chạy và dòng khởi động của tải nằm trong giới hạn nguồn. Người dùng đã thử riêng máy bơm và quạt; chưa xác nhận dòng khi chạy đồng thời.
 
-Chưa thể kết luận chỉ từ điện áp. Cần xem:
-- Dòng định mức của máy bơm.
-- Dòng khởi động của máy bơm.
-- Dòng định mức của quạt.
-- Dòng cuộn hút relay và PIR.
+## 6. Trình tự cấp nguồn an toàn
 
-Tổng dòng cực đại cần nhỏ hơn khả năng cấp của adapter và nên có dự phòng. Nếu không rõ thông số, chưa mua cầu chì theo một con số đoán trước và chưa bật đồng thời tải.
+1. Rút USB và adapter trước khi thay dây.
+2. Kiểm tra cực tính adapter, các mối nối và không để lộ đồng.
+3. Cấp USB cho ESP32 để chạy mạch điều khiển.
+4. Chỉ cắm adapter tải khi đã xác nhận COM/NO, cực tính và dòng tải.
+5. Thử từng tải riêng trước. Chưa bật đồng thời bơm và quạt nếu chưa xác nhận adapter đủ dòng.
+6. Không vận hành nguyên mẫu khi không có người giám sát vì hiện chưa có cầu chì.
+7. Đặt mạch điện cao hơn bình nước; chỉ ngâm thân máy bơm nếu đó là loại bơm chìm. Không để dây nối, relay, ESP32 hoặc adapter tiếp xúc nước.
 
-## 7. Cấu hình firmware sau khi có board thật
+Không đấu điện lưới 220V trong mô hình này. Cảm biến lửa hobby không thay thế thiết bị báo cháy đạt chuẩn.
 
-Mở file wokwi/secrets.example.h, sao chép thành secrets.h ở project firmware và chỉnh:
-- WIFI_SSID, WIFI_PASSWORD.
+## 7. Cấu hình firmware cho ESP32 thật
+
+Sao chép secrets.example.h thành secrets.h và không commit secrets.h lên GitHub. Cấu hình:
+- WIFI_SSID và WIFI_PASSWORD của mạng thật.
+- DEVICE_SOURCE = esp32.
+- RELAY_ACTIVE_LOW = true cho relay hiện tại.
 - MQTT_HOST, MQTT_USERNAME, MQTT_PASSWORD.
-- DEVICE_SOURCE thành esp32.
-- RELAY_ACTIVE_LOW thành true nếu module relay bật khi IN ở mức LOW; nếu module active HIGH thì để false.
-- MQTT_INSECURE_TLS thành false và thêm CA certificate thật của broker.
-- SOIL_DRY_RAW và SOIL_WET_RAW theo số đo thực tế.
-- FLAME_RAW_THRESHOLD và FLAME_ACTIVE_LOW theo số đo khi bình thường và khi có tín hiệu lửa.
+- MQTT_INSECURE_TLS = false và thêm CA certificate của broker.
+- SOIL_DRY_RAW, SOIL_WET_RAW theo số đo thực tế.
+- FLAME_RAW_THRESHOLD và FLAME_ACTIVE_LOW theo số đo thực tế.
 
-### Hiệu chuẩn đất
-1. Đọc SoilRaw khi đầu dò để ngoài không khí/đất khô.
-2. Ghi vào SOIL_DRY_RAW.
-3. Đọc SoilRaw khi đất ướt theo mức thử nghiệm.
-4. Ghi vào SOIL_WET_RAW.
-5. Firmware quy đổi khô=0%, ướt=100%.
-
-### Hiệu chuẩn cảm biến lửa
-1. Mở Serial Monitor, ghi FlameRaw khi không có lửa.
-2. Dùng nguồn thử nghiệm an toàn theo hướng dẫn cảm biến; không đốt vật liệu gần mạch.
-3. Ghi FlameRaw khi cảm biến phát hiện nguồn hồng ngoại thử nghiệm.
-4. Chọn ngưỡng nằm giữa hai mức và chọn FLAME_ACTIVE_LOW đúng chiều thay đổi.
-5. Kiểm thử nhiều lần để tránh cảnh báo giả.
-
-## 8. Trình tự lắp an toàn
-
-- Lắp ESP32 và cảm biến, chưa nối relay tải.
-- Đo 3.3V và 5V bằng đồng hồ vạn năng.
-- Kiểm tra DHT11, Soil AO, Flame AO và PIR từng cái trong Serial Monitor.
-- Kiểm tra relay bật/tắt khi chưa gắn bơm/quạt.
-- Kiểm tra cực tính và dòng tải của bơm/quạt.
-- Đấu bơm/quạt qua COM-NO, cầu chì và nguồn DC phù hợp.
-- Chạy thử từng tải riêng, sau đó mới thử đồng thời nếu nguồn đủ.
-- Kiểm tra MQTT telemetry, status và lệnh control.
-- Cuối cùng kiểm tra Mobile App và Firebase.
-
-Không đấu điện lưới 220V trong mô hình thử nghiệm này. Không để nước tiếp xúc breadboard, ESP32, relay hoặc adapter. Đặt mạch điện cao hơn bình nước và dùng hộp bảo vệ.
+MQTT topic và JSON schema vẫn giữ nguyên: telemetry, status và control; không có gasLevel.

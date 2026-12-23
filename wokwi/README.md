@@ -12,16 +12,18 @@
 
 MQ-2 đã được loại khỏi cấu hình Smart Farm hiện tại.
 
-## GPIO
+## GPIO đồng bộ với phần cứng đã kiểm thử
 
 | Thiết bị | GPIO ESP32 |
 |---|---:|
-| DHT11 DATA | 4 |
+| DHT11 DATA | 17 (TX2) |
 | Soil potentiometer SIG | 35 |
 | Flame potentiometer SIG | 33 |
 | PIR OUT | 27 |
-| Pump LED / relay IN1 | 25 |
-| Fan LED / relay IN2 | 26 |
+| Pump LED / relay control | 26 |
+| Fan LED / relay control | 25 |
+
+GPIO17 (TX2) được dùng làm DATA cho DHT11; không dùng UART2 đồng thời.
 
 ## Tạo project Wokwi
 
@@ -45,17 +47,29 @@ Dùng một HiveMQ test user riêng cho đồ án. Không dùng credential produ
 
 - DHT11: bấm cảm biến, thay nhiệt độ/độ ẩm trên popup.
 - Soil potentiometer: chỉnh giá trị; phần trăm thấp sẽ kích hoạt cảnh báo đất khô.
-- Flame potentiometer: xoay lên mức cao để kích hoạt flameDetected.
+- Flame potentiometer: xoay theo chiều tăng tín hiệu để kiểm tra flameDetected; chiều phát hiện thực tế phụ thuộc cấu hình FLAME_ACTIVE_LOW.
 - PIR: bấm PIR rồi chọn Simulate Motion.
 - Máy bơm/quạt: điều khiển từ màn hình Thiết bị khi MQTT đã kết nối; LED tương ứng sẽ sáng.
 
+## Cấu hình khi nạp lên ESP32 thật
+
+Trong secrets.h (không commit lên GitHub):
+- Đặt WIFI_SSID và WIFI_PASSWORD của mạng Wi-Fi thật.
+- Đặt DEVICE_SOURCE thành esp32.
+- Đặt RELAY_ACTIVE_LOW thành true cho module relay thực tế đã kiểm thử kích mức LOW. Nếu dùng board khác, xác nhận lại logic trước khi đổi.
+- Đặt MQTT_INSECURE_TLS thành false và khai báo MQTT_ROOT_CA của broker.
+- Hiệu chuẩn SOIL_DRY_RAW và SOIL_WET_RAW theo cảm biến đất thực tế.
+- Hiệu chuẩn FLAME_RAW_THRESHOLD và FLAME_ACTIVE_LOW theo giá trị ADC thực tế.
+
+Wokwi dùng LED nên RELAY_ACTIVE_LOW=false trong secrets.h mẫu. Relay cơ khí thật trong mô hình hiện tại đã được kiểm thử với RELAY_ACTIVE_LOW=true.
+
 ## Lưu ý phần cứng thật
 
-- GPIO 35 chỉ dùng input trên ESP32.
-- GPIO 33 và GPIO 35 là ADC1, có thể dùng khi Wi-Fi hoạt động.
+- GPIO35 chỉ dùng input và ADC.
+- GPIO33 và GPIO35 là ADC1, có thể dùng khi Wi-Fi hoạt động.
 - Cảm biến đất thật cần hiệu chuẩn SOIL_DRY_RAW và SOIL_WET_RAW theo đất thực tế.
 - Cảm biến lửa AO phải không vượt 3.3V ở đầu vào ESP32; ưu tiên module hoạt động được ở 3.3V.
 - PIR HC-SR501 thường cấp 5V; OUT của module phải là mức logic không vượt 3.3V.
-- DHT11 dùng GPIO4; module 3 chân thường đã có điện trở kéo lên. Nếu dùng cảm biến rời 4 chân, cần điện trở kéo DATA lên VCC theo datasheet.
-- TLS đang dùng setInsecure chỉ để thử nghiệm Wokwi; phần cứng thật phải xác thực CA certificate.
+- DHT11 module 3 chân thường đã có điện trở kéo lên; cảm biến rời 4 chân cần điện trở kéo DATA theo datasheet.
+- TLS setInsecure chỉ dùng để thử nghiệm Wokwi; ESP32 thật phải xác thực CA certificate.
 - Không dùng cảm biến lửa hobby hoặc mô hình này thay thế thiết bị báo cháy đạt chuẩn an toàn.

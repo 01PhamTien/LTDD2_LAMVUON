@@ -2,7 +2,7 @@
 
 ## Backend
 - [ ] GET /api/v1/health trả success=true.
-- [ ] Backend khởi động khi không có MongoDB và MQTT.
+- [x] Backend khởi động khi không có MongoDB và MQTT (đã kiểm tra trong quá trình phát triển).
 - [ ] POST /api/v1/telemetry nhận payload DHT11/đất/lửa/PIR hợp lệ.
 - [ ] Payload sai range hoặc thiếu định danh bị từ chối.
 - [x] Nhiệt độ cao/thấp tạo cảnh báo (người dùng đã kiểm thử cảnh báo từ cảm biến).
@@ -23,24 +23,40 @@
 - [ ] ESP32 publish trạng thái sau khi đổi relay và Backend/App phản ánh trạng thái đã xác nhận.
 - [ ] Mất mạng và reconnect không làm treo firmware.
 
+## Kiểm thử phần cứng thật (người dùng đã xác nhận)
+- [x] DHT11 đọc được nhiệt độ/độ ẩm trên GPIO17 (TX2).
+- [x] Cảm biến đất đọc ADC và thay đổi theo đất khô/ẩm.
+- [x] Cảm biến lửa đã kiểm thử.
+- [x] PIR HC-SR501 phát hiện chuyển động.
+- [x] Máy bơm 5V bật/tắt qua relay bằng GPIO26.
+- [x] Quạt 5V bật/tắt qua relay bằng GPIO25.
+- [ ] Kiểm tra dòng chạy và dòng khởi động của từng motor.
+- [ ] Xác nhận adapter 5V–2A đủ dòng trước khi chạy đồng thời.
+- [ ] Lắp cầu chì DC phù hợp trước khi vận hành lâu dài.
+- [ ] Hoàn thiện đầu nối và cách điện các mối nối tạm.
+- [ ] Nạp firmware MQTT chính lên ESP32 thật và kiểm tra telemetry/status/control end-to-end.
+
 ## Mobile
 - [x] Expo Go SDK 57 mở được ứng dụng.
 - [x] Dashboard gọi được API khi cấu hình địa chỉ LAN đúng.
 - [x] Màn hình cảm biến hiển thị dữ liệu.
 - [x] Bật/tắt máy bơm và quạt gọi đúng API.
-- [ ] Cảnh báo hiển thị và xác nhận xử lý được trên dữ liệu Wokwi.
+- [ ] Cảnh báo hiển thị và xác nhận xử lý được trên dữ liệu thiết bị thật.
 - [ ] Local notification hoạt động khi được cấp quyền.
+- [ ] Remote FCM hoạt động trên Android development build có FCM token.
 
 ## End-to-end
 - [x] Node.js Simulator -> Backend -> Mobile.
-- [ ] Wokwi -> MQTT Broker -> Backend -> Mobile.
+- [ ] ESP32 thật -> HiveMQ -> Backend -> Mobile.
+- [ ] Mobile -> Backend -> MQTT -> ESP32 -> status -> Mobile.
 - [x] Kiểm tra cảnh báo từ cảm biến lửa và PIR trên Wokwi.
 - [ ] Không có secret trong Git.
 - [ ] Chỉ tạo PR sang main sau khi người dùng nghiệm thu.
 
-## Bằng chứng kiểm thử Wokwi
-
+## Bằng chứng kiểm thử
 - Người dùng xác nhận ESP32 Wokwi kết nối Wi-Fi và MQTT thành công.
 - Người dùng xác nhận bật máy bơm và quạt từ App làm LED mô phỏng tương ứng sáng.
 - Người dùng xác nhận đã kiểm thử cảnh báo cảm biến.
-- Chưa đánh dấu hoàn tất luồng telemetry Wokwi -> Backend/API và trạng thái phản hồi cho đến khi kiểm tra các topic telemetry/status cùng Farm Overview.
+- Người dùng xác nhận bốn cảm biến thật đã đọc/phát hiện được.
+- Người dùng xác nhận máy bơm và quạt thật đã bật/tắt được bằng chương trình test relay.
+- Luồng telemetry/status/control từ ESP32 thật lên Backend/App chưa được đánh dấu hoàn tất cho đến khi kiểm thử sau khi nạp firmware chính.

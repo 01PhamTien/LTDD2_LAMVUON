@@ -23,7 +23,8 @@
 #define DEVICE_SOURCE "wokwi" // Doi thanh "esp32" khi nap len board that.
 
 // Wokwi dung LED nen relay active HIGH (false).
-// Relay 2 kenh ngoai thuc te thuong active LOW; kiem tra board truoc khi doi thanh true.
+// Relay co khi tren phan cung da kiem thu kich LOW: doi thanh true trong secrets.h
+// rieng cua ESP32 that. Khong commit secrets.h len GitHub.
 #define RELAY_ACTIVE_LOW false
 
 // Gia tri kho/uat tham khao. Phai hieu chuan lai theo cam bien dat that.

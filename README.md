@@ -94,3 +94,9 @@ npm test
 - Cảm biến lửa hobby chỉ phục vụ mô hình học tập, không thay thiết bị báo cháy đạt chuẩn.
 
 Không merge nhánh phat-trien vào main cho đến khi hoàn tất kiểm thử end-to-end và người dùng xác nhận.
+
+## Tiến độ phần cứng thật
+
+- GPIO đã kiểm thử: DHT11=17, Soil=35, Flame=33, PIR=27, máy bơm=26, quạt=25.
+- Bốn cảm biến và hai tải đã được người dùng kiểm thử riêng trên ESP32 thật.
+- Xem [tiến độ phần cứng và các việc còn lại](docs/TIEN_DO_PHAN_CUNG.md).
