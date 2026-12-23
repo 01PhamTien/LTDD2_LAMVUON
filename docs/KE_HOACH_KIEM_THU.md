@@ -25,7 +25,8 @@
 
 ## Kiểm thử phần cứng thật (người dùng đã xác nhận)
 - [x] DHT11 đọc được nhiệt độ/độ ẩm trên GPIO17 (TX2).
-- [x] Cảm biến đất đọc ADC và thay đổi theo đất khô/ẩm.
+- [x] Cảm biến đất đọc được ADC.
+- [ ] Ghi lại mốc ADC đất khô/đất ẩm và hiệu chuẩn phần trăm.
 - [x] Cảm biến lửa đã kiểm thử.
 - [x] PIR HC-SR501 phát hiện chuyển động.
 - [x] Máy bơm 5V bật/tắt qua relay bằng GPIO26.
