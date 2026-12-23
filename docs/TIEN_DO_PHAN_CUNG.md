@@ -7,7 +7,7 @@ Cập nhật theo kết quả người dùng báo cáo trong quá trình lắp v
 | Thiết bị | GPIO | Kết quả |
 |---|---:|---|
 | DHT11 | 17 (TX2) | Đọc được nhiệt độ/độ ẩm sau khi chuyển DATA sang TX2 |
-| Cảm biến đất | 35 | Đọc ADC và đã kiểm tra phản ứng đất khô/ẩm |
+| Cảm biến đất | 35 | Đọc được ADC; chưa lưu mốc hiệu chuẩn khô/ướt |
 | Cảm biến lửa | 33 | Đã kiểm thử tín hiệu |
 | PIR HC-SR501 | 27 | Đã kiểm thử phát hiện chuyển động |
 | Máy bơm qua relay | 26 | Đã bật/tắt thành công |
