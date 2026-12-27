@@ -88,4 +88,6 @@
 - **Promise.all:** chạy nhiều request đồng thời; chỉ thành công khi tất cả Promise thành công.
 - **async/await:** viết code bất đồng bộ theo cách dễ đọc hơn chuỗi .then().
 
-**Đã giải thích 74 dòng vật lý của phiên bản file được ghi trong tiêu đề.**
+| 75 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file. |
+
+**Đã giải thích 75 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
