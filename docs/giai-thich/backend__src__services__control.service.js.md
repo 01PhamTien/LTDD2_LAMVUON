@@ -51,4 +51,6 @@ File này nhận yêu cầu bật/tắt máy bơm hoặc quạt. Nếu MQTT đã
 
 App gửi \`{ pumpOn: true }\` → route gọi controlDevice → hàm tạo commandId → publishControl gửi lệnh lên topic control → ESP32 nhận lệnh, kích GPIO26 → ESP32 gửi status phản hồi → Backend cập nhật trạng thái thiết bị.
 
-**Đã giải thích toàn bộ 42 dòng vật lý của phiên bản file được ghi trong tiêu đề.**
+| 43 | *(dòng trống cuối file)* | Dòng trống cuối file: không chạy lệnh; chỉ là dòng định dạng kết thúc file. |
+
+**Đã giải thích 43 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
