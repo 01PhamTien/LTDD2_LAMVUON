@@ -1,3 +1,7 @@
+- File nguồn: `backend/src/server.js`
+- SHA nguồn: `567d55afde4de01966c2c899d3def2e2f74fe3bd`
+- Số dòng nguồn: 24
+
 # Giải thích từng dòng: backend/src/server.js
 
 File này là “nút khởi động” Backend. Nó nạp cấu hình, tạo HTTP server, kết nối database/MQTT, mở cổng cho Mobile App và xử lý tắt server an toàn.
