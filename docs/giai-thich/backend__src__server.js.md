@@ -47,4 +47,6 @@ File này là “nút khởi động” Backend. Nó nạp cấu hình, tạo HT
 6. Mở cổng API.
 7. Khi tắt máy, đóng server gọn gàng.
 
-**Đã giải thích toàn bộ 24 dòng vật lý của phiên bản file được ghi trong tiêu đề.**
+| 24 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file và giữ định dạng. |
+
+**Đã giải thích 24 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
