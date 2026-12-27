@@ -1,3 +1,7 @@
+- File nguồn: `mobile/src/hooks/useFarmData.js`
+- SHA nguồn: `57c4d88315fde3f5d9aa393468e44cf47d5b68d2`
+- Số dòng nguồn: 75
+
 # Giải thích từng dòng: mobile/src/hooks/useFarmData.js
 
 **Vai trò:** Đây là bộ quản lý dữ liệu dùng chung cho các màn hình. Nó tải tổng quan, cảm biến, cảnh báo; tự làm mới định kỳ; gửi lệnh điều khiển và xác nhận cảnh báo.
