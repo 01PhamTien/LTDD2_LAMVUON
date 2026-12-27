@@ -1,3 +1,7 @@
+- File nguồn: `backend/src/config/env.js`
+- SHA nguồn: `84da5d12b38a16875abf36efb290c7f64a19f72a`
+- Số dòng nguồn: 34
+
 # Giải thích từng dòng: backend/src/config/env.js
 
 File này đọc biến môi trường và gom chúng thành một đối tượng cấu hình thống nhất. Biến môi trường thường nằm trong file .env hoặc được cung cấp bởi Docker/hosting.
