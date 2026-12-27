@@ -42,4 +42,6 @@ File này đọc biến môi trường và gom chúng thành một đối tượ
 
 Nếu .env có \`PORT=4000\`, \`nodeEnv\` là development và \`port\` thành số 4000. Nếu không có PORT, Backend dùng 3000. Nếu \`ALLOW_HTTP_INGEST\` không được đặt trong production, HTTP ingest tự tắt theo nhánh mặc định.
 
-**Đã giải thích toàn bộ 33 dòng vật lý của phiên bản file được ghi trong tiêu đề.**
+| 34 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file. |
+
+**Đã giải thích 34 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
