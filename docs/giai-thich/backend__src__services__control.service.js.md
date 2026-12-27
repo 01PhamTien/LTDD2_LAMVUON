@@ -1,3 +1,7 @@
+- File nguồn: `backend/src/services/control.service.js`
+- SHA nguồn: `72d3fdbc3c21187a43432eb529e460fd19263f8f`
+- Số dòng nguồn: 43
+
 # Giải thích từng dòng: backend/src/services/control.service.js
 
 File này nhận yêu cầu bật/tắt máy bơm hoặc quạt. Nếu MQTT đã cấu hình, Backend gửi lệnh qua broker tới ESP32. Nếu chưa cấu hình MQTT, dự án giả lập trạng thái để App có thể được thử nghiệm.
