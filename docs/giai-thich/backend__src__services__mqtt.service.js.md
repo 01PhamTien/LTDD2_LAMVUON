@@ -1,3 +1,7 @@
+- File nguồn: `backend/src/services/mqtt.service.js`
+- SHA nguồn: `8deb5f1760262d7528090e48fec000048ba898f3`
+- Số dòng nguồn: 108
+
 # Giải thích từng dòng: backend/src/services/mqtt.service.js
 
 **Vai trò:** Cầu nối MQTT của Backend. Nó kết nối HiveMQ, nhận telemetry/status/alerts từ ESP32 và gửi lệnh control xuống thiết bị.
