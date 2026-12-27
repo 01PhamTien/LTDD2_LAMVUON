@@ -165,3 +165,16 @@ Các file dưới đây có bảng theo từng dòng nguồn, giải thích phâ
 - Arduino/C++ không nằm trong phạm vi chú giải chi tiết theo yêu cầu người học.
 
 **Không công bố hoàn tất toàn bộ cho đến khi đã biên tập sâu các phần JSX phức tạp và xác minh tất cả tài liệu khớp SHA nguồn.**
+
+
+## Báo cáo độ phủ cập nhật
+
+- [x] Đã có tài liệu tương ứng cho 40/40 file JavaScript/JSX được tìm thấy trong Backend và Mobile trên nhánh này.
+- [x] Đã bổ sung cẩm nang cú pháp JavaScript/React Native.
+- [x] Đã bổ sung hướng dẫn đọc sâu App.js.
+- [x] Đã bổ sung hướng dẫn logic nghiệp vụ cho các màn hình React Native.
+- [ ] Rà soát chuyên sâu tất cả các dòng JSX/style trong 5 màn hình và component UI; các bảng hiện có đã liệt kê dòng nhưng một số mô tả còn khái quát.
+- [ ] Rà soát khớp SHA và số dòng cho toàn bộ tài liệu sau mỗi lần code thay đổi.
+- [ ] Xử lý theo khối package-lock.json và SVG; đây là file dữ liệu/tài nguyên, không phải logic JavaScript.
+
+**Kết luận trạng thái:** Độ phủ file JavaScript/JSX đã đạt 100% (40/40 file có tài liệu). Chất lượng giải thích từng biểu thức JSX phức tạp vẫn đang được rà soát; chưa tuyên bố nghiệm thu cuối cùng.
