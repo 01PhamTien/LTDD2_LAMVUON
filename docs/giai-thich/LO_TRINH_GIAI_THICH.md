@@ -16,16 +16,29 @@ Mỗi mục phải có:
 
 Không chỉ viết “dòng này khai báo hàm”. Phải giải thích kiểu trả về, tên hàm, tham số, dấu ngoặc, thân hàm, cách gọi và giá trị trả về.
 
+## Thứ tự ưu tiên theo yêu cầu học tập
+
+**Ưu tiên cao nhất: JavaScript / Node.js / React Native.** Đây là phần cần giải thích kỹ, dễ hiểu và đầy đủ từng dòng vì người học muốn nắm được logic ứng dụng.
+
+1. Backend Node.js: server, Express, routes, services, MQTT, database, repositories, simulator.
+2. Mobile React Native: App, screens, components, hooks, API client, notifications, state và props.
+3. JavaScript tests, package scripts, npm dependencies và lockfile.
+4. Cấu hình hệ thống: Docker, GitHub Actions, môi trường và biến cấu hình.
+5. Tài liệu API, MQTT, kiến trúc và luồng dữ liệu.
+
+### Firmware Arduino / ESP32 — ưu tiên thấp
+
+Người học không yêu cầu chú giải sâu phần Arduino. Không cần làm giáo trình từng dòng cho `wokwi/sketch.ino`. Chỉ giữ:
+- Bản đồ GPIO và chức năng cảm biến/relay.
+- Cấu hình Wi-Fi/MQTT/relay quan trọng.
+- Giải thích tổng quan luồng đọc cảm biến, gửi MQTT, nhận lệnh.
+- Những lưu ý an toàn phần cứng và cấu hình cần thiết.
+
+Không dành phần lớn thời gian vào C++/Arduino khi các file Node.js và JavaScript còn chưa được giải thích.
+
 ## Danh mục mã nguồn phải hoàn tất
 
-### Firmware và mô phỏng
-- [ ] wokwi/sketch.ino
-- [ ] wokwi/diagram.json
-- [ ] wokwi/libraries.txt
-- [ ] wokwi/secrets.example.h
-- [ ] wokwi/secrets.esp32.example.h
-
-### Backend
+### Backend Node.js — ưu tiên cao nhất
 - [ ] backend/scripts/simulate.js
 - [ ] backend/src/app.js
 - [ ] backend/src/server.js
@@ -56,7 +69,7 @@ Không chỉ viết “dòng này khai báo hàm”. Phải giải thích kiểu
 - [ ] backend/test/simulator-device.test.js
 - [ ] backend/test/telemetry.test.js
 
-### Mobile
+### Mobile React Native / JavaScript — ưu tiên cao nhất
 - [ ] mobile/App.js
 - [ ] mobile/app.config.js
 - [ ] mobile/app.json
