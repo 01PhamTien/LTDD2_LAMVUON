@@ -1,3 +1,7 @@
+- File nguồn: `backend/src/services/telemetry.service.js`
+- SHA nguồn: `6dcaec896bdb84f05e40c3466dcb40cc0d388851`
+- Số dòng nguồn: 83
+
 # Giải thích từng dòng: backend/src/services/telemetry.service.js
 
 **Vai trò:** Kiểm tra dữ liệu cảm biến, chuẩn hóa dữ liệu, lưu lịch sử, cập nhật trạng thái thiết bị và tạo cảnh báo.
