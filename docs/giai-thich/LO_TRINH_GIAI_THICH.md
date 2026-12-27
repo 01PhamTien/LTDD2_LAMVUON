@@ -178,3 +178,17 @@ Các file dưới đây có bảng theo từng dòng nguồn, giải thích phâ
 - [ ] Xử lý theo khối package-lock.json và SVG; đây là file dữ liệu/tài nguyên, không phải logic JavaScript.
 
 **Kết luận trạng thái:** Độ phủ file JavaScript/JSX đã đạt 100% (40/40 file có tài liệu). Chất lượng giải thích từng biểu thức JSX phức tạp vẫn đang được rà soát; chưa tuyên bố nghiệm thu cuối cùng.
+
+
+## Nhật ký tiếp tục hoàn thiện
+
+- [x] Bổ sung bài học chuyên sâu cho \`mobile/src/components/ui.js\`: giải thích từng component dùng chung, props, callback, conditional rendering, Flexbox và từng nhóm style.
+- [x] Bổ sung bài học chuyên sâu cho AlertsScreen, SensorsScreen, SettingsScreen.
+- [x] Bổ sung mục lục liên kết các bài học chuyên sâu.
+- [x] Bổ sung SHA nguồn và số dòng nguồn còn thiếu cho các tài liệu server/app/config/control/MQTT/telemetry/API client/useFarmData.
+- [x] Kiểm tra lại cây thư mục: 40/40 file JS/JSX có tài liệu tương ứng; hiện có 73 tài liệu Markdown trong docs/giai-thich.
+
+### Chưa được coi là nghiệm thu cuối cùng
+- [ ] Kiểm tra lại từng bảng dòng của toàn bộ 40 file để bảo đảm mô tả không còn câu chung chung, nhất là JSX nhiều thuộc tính và các object StyleSheet dài.
+- [ ] Đối chiếu lại số dòng và SHA cho toàn bộ cặp nguồn/tài liệu sau khi hoàn tất chỉnh sửa.
+- [ ] Giải thích package-lock theo cấu trúc dependency; rà soát SVG theo từng nhóm phần tử.
