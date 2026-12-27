@@ -40,3 +40,53 @@ Không đưa secret thật, token, mật khẩu, private key hoặc dữ liệu 
 Khi code gốc thay đổi, tài liệu giải thích của file đó phải được cập nhật trong cùng commit hoặc commit kế tiếp. Ghi phiên bản commit nguồn ở đầu mỗi tài liệu để người học biết tài liệu đang giải thích phiên bản nào.
 
 **Trạng thái:** nhánh giải thích đã được khởi tạo. Không được xem toàn bộ repository là đã có chú giải dòng-đối-dòng cho đến khi mọi file trong danh mục phạm vi có tài liệu tương ứng.
+
+
+## Ưu tiên theo yêu cầu: Node.js và JavaScript
+
+Arduino/C++ không nằm trong phạm vi chú giải từng dòng. Chỉ giữ hướng dẫn phần cứng và luồng tổng quan ESP32.
+
+### Các tài liệu giải thích từng dòng đã có
+
+**Backend**
+- [server.js](backend__src__server.js.md)
+- [app.js](backend__src__app.js.md)
+- [config/env.js](backend__src__config__env.js.md)
+- [config/database.js](backend__src__config__database.js.md)
+- [lib/event-bus.js](backend__src__lib__event-bus.js.md)
+- [routes/alert.routes.js](backend__src__routes__alert.routes.js.md)
+- [routes/device.routes.js](backend__src__routes__device.routes.js.md)
+- [routes/farm.routes.js](backend__src__routes__farm.routes.js.md)
+- [routes/health.routes.js](backend__src__routes__health.routes.js.md)
+- [routes/telemetry.routes.js](backend__src__routes__telemetry.routes.js.md)
+- [models/alert.model.js](backend__src__models__alert.model.js.md)
+- [models/device.model.js](backend__src__models__device.model.js.md)
+- [models/reading.model.js](backend__src__models__reading.model.js.md)
+- [services/alert.service.js](backend__src__services__alert.service.js.md)
+- [services/control.service.js](backend__src__services__control.service.js.md)
+- [services/mqtt.service.js](backend__src__services__mqtt.service.js.md)
+- [services/simulator-device.js](backend__src__services__simulator-device.js.md)
+- [services/telemetry.service.js](backend__src__services__telemetry.service.js.md)
+
+**Mobile**
+- [api/client.js](mobile__src__api__client.js.md)
+- [hooks/useFarmData.js](mobile__src__hooks__useFarmData.js.md)
+
+### Vẫn còn phải làm
+
+- backend/src/repositories/store.js
+- backend/src/services/notification.service.js
+- backend/scripts/simulate.js
+- mobile/App.js
+- mobile/src/components/ui.js
+- mobile/src/config.js
+- mobile/src/data/demoData.js
+- mobile/src/screens/AlertsScreen.js
+- mobile/src/screens/DashboardScreen.js
+- mobile/src/screens/DevicesScreen.js
+- mobile/src/screens/SensorsScreen.js
+- mobile/src/screens/SettingsScreen.js
+- mobile/src/services/notifications.js
+- Các file test, cấu hình npm, Docker và GitHub Actions.
+
+**Không đánh dấu toàn bộ phần JavaScript hoàn tất cho đến khi các file còn lại được giải thích và đối chiếu đúng số dòng nguồn.**
