@@ -1,3 +1,7 @@
+- File nguồn: `backend/src/app.js`
+- SHA nguồn: `602e3cf035742a43e4db9f4714e0139ba54b4b0e`
+- Số dòng nguồn: 48
+
 # Giải thích từng dòng: backend/src/app.js
 
 File này cấu hình ứng dụng Express. Hãy hình dung Express là quầy tiếp nhận: Mobile gửi yêu cầu đến một địa chỉ API, Express chọn đúng route để xử lý và trả JSON.
