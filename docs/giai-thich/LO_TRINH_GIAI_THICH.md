@@ -1,0 +1,119 @@
+# Lộ trình giải thích mã nguồn Smart Farm
+
+Ngôn ngữ: tiếng Việt đơn giản, dành cho người mới học. Trạng thái: CHƯA HOÀN THÀNH. File này là bảng theo dõi, không có nghĩa mọi dòng đã được giải thích.
+
+## Cách giải thích bắt buộc
+
+Mỗi dòng vật lý trong file nguồn phải có mục giải thích và số dòng. Không bỏ qua dòng trống, dấu ngoặc, dấu phẩy, dấu chấm phẩy, dấu đóng khối hay comment. Dòng chỉ định dạng phải ghi rõ là dòng định dạng và giải thích vai trò cú pháp.
+
+Mỗi mục phải có:
+1. Nội dung dòng gốc và số dòng.
+2. Phân loại: import/include, khai báo, kiểu dữ liệu, biến, hằng, hàm, phương thức, lời gọi, biểu thức, toán tử, điều kiện, vòng lặp, return, JSX, cấu hình, comment, dấu cú pháp hoặc dòng trống.
+3. Giải nghĩa từ khóa và từng phần cú pháp.
+4. Tác dụng cụ thể.
+5. Cách chương trình thực thi, dữ liệu vào/ra.
+6. Ví dụ đơn giản khi cần.
+
+Không chỉ viết “dòng này khai báo hàm”. Phải giải thích kiểu trả về, tên hàm, tham số, dấu ngoặc, thân hàm, cách gọi và giá trị trả về.
+
+## Danh mục mã nguồn phải hoàn tất
+
+### Firmware và mô phỏng
+- [ ] wokwi/sketch.ino
+- [ ] wokwi/diagram.json
+- [ ] wokwi/libraries.txt
+- [ ] wokwi/secrets.example.h
+- [ ] wokwi/secrets.esp32.example.h
+
+### Backend
+- [ ] backend/scripts/simulate.js
+- [ ] backend/src/app.js
+- [ ] backend/src/server.js
+- [ ] backend/src/config/database.js
+- [ ] backend/src/config/env.js
+- [ ] backend/src/lib/event-bus.js
+- [ ] backend/src/models/alert.model.js
+- [ ] backend/src/models/device.model.js
+- [ ] backend/src/models/reading.model.js
+- [ ] backend/src/repositories/store.js
+- [ ] backend/src/routes/alert.routes.js
+- [ ] backend/src/routes/device.routes.js
+- [ ] backend/src/routes/farm.routes.js
+- [ ] backend/src/routes/health.routes.js
+- [ ] backend/src/routes/telemetry.routes.js
+- [ ] backend/src/services/alert.service.js
+- [ ] backend/src/services/control.service.js
+- [ ] backend/src/services/mqtt.service.js
+- [ ] backend/src/services/notification.service.js
+- [ ] backend/src/services/simulator-device.js
+- [ ] backend/src/services/telemetry.service.js
+
+### Backend tests
+- [ ] backend/test/alert-rules.test.js
+- [ ] backend/test/api-flow.test.js
+- [ ] backend/test/device-presence.test.js
+- [ ] backend/test/env.test.js
+- [ ] backend/test/simulator-device.test.js
+- [ ] backend/test/telemetry.test.js
+
+### Mobile
+- [ ] mobile/App.js
+- [ ] mobile/app.config.js
+- [ ] mobile/app.json
+- [ ] mobile/eas.json
+- [ ] mobile/src/api/client.js
+- [ ] mobile/src/components/ui.js
+- [ ] mobile/src/config.js
+- [ ] mobile/src/data/demoData.js
+- [ ] mobile/src/hooks/useFarmData.js
+- [ ] mobile/src/screens/AlertsScreen.js
+- [ ] mobile/src/screens/DashboardScreen.js
+- [ ] mobile/src/screens/DevicesScreen.js
+- [ ] mobile/src/screens/SensorsScreen.js
+- [ ] mobile/src/screens/SettingsScreen.js
+- [ ] mobile/src/services/notifications.js
+
+### CI, Docker và cấu hình
+- [ ] .github/workflows/kiem-tra.yml
+- [ ] docker-compose.yml
+- [ ] backend/Dockerfile
+- [ ] backend/.dockerignore
+- [ ] .editorconfig
+- [ ] .gitignore
+- [ ] .nvmrc
+- [ ] backend/package.json
+- [ ] mobile/package.json
+- [ ] backend/.env.example
+- [ ] mobile/.env.example
+- [ ] .env.docker.example
+
+### Tài liệu dự án
+- [ ] docs/API.md
+- [ ] docs/ARCHITECTURE.md
+- [ ] docs/CHAY_DU_AN.md
+- [ ] docs/CONG_VIEC_NGUOI_DUNG.md
+- [ ] docs/DEVELOPMENT_WORKFLOW.md
+- [ ] docs/FIREBASE_FCM.md
+- [ ] docs/HOP_DONG_MQTT.md
+- [ ] docs/KE_HOACH_KIEM_THU.md
+- [ ] docs/PHAN_CUNG_SMART_FARM.md
+- [ ] docs/TIEN_DO_PHAN_CUNG.md
+- [ ] backend/README.md
+- [ ] mobile/README.md
+- [ ] wokwi/README.md
+
+## File dữ liệu và tài nguyên cần giải thích theo cách phù hợp
+
+- package-lock.json: giải thích cấu trúc, các trường và vai trò khóa phiên bản dependency; không giả vờ đây là logic chương trình.
+- SVG: giải thích từng nhóm phần tử, thuộc tính và đường vẽ.
+- JPG: không có dòng code; giải thích nơi ảnh được tham chiếu và mục đích sử dụng.
+- File secrets chỉ dùng placeholder. Không đưa mật khẩu, token, private key hoặc dữ liệu riêng tư vào nhánh này.
+
+## Quy tắc nghiệm thu
+
+- Mỗi tài liệu ghi đường dẫn file gốc, commit nguồn và tổng số dòng nguồn.
+- Số dòng phải khớp đúng phiên bản nguồn được giải thích.
+- Không đánh dấu hoàn tất nếu còn dòng chưa giải thích.
+- Checklist chỉ chuyển sang [x] sau khi đối chiếu đủ toàn bộ dòng.
+- Nhánh này chỉ phục vụ học tập; không thay đổi logic chạy chính.
+- Phân biệt rõ biến, hằng số, kiểu dữ liệu, hàm, phương thức, tham số, đối số, biểu thức, câu lệnh và cấu trúc điều khiển.
