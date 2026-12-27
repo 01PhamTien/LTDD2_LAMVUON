@@ -90,3 +90,18 @@ Arduino/C++ không nằm trong phạm vi chú giải từng dòng. Chỉ giữ h
 - Các file test, cấu hình npm, Docker và GitHub Actions.
 
 **Không đánh dấu toàn bộ phần JavaScript hoàn tất cho đến khi các file còn lại được giải thích và đối chiếu đúng số dòng nguồn.**
+
+
+## Tài liệu học chuyên sâu mới
+
+- [Cẩm nang JavaScript và React Native](CAM_NANG_JAVASCRIPT_REACT_NATIVE.md): cú pháp, kiểu dữ liệu, hàm, mảng, object, Promise, async/await, JSX, props, state và hooks.
+- [Đọc hiểu sâu App.js](HUONG_DAN_DOC_APP_JS_CHI_TIET.md): vai trò component gốc, state/ref, effects, đăng ký FCM, điều hướng tab và props.
+- [Đọc hiểu sâu các màn hình](HUONG_DAN_DOC_CAC_SCREEN.md): logic điều khiển bơm/quạt, xác nhận trạng thái, Dashboard, Alerts, Sensors và Settings.
+
+## Kiểm tra độ phủ mã JavaScript
+
+Đã đối chiếu cây thư mục của nhánh \`giai-thich\`: **40/40 file có đuôi JavaScript/JSX trong Backend và Mobile có tài liệu giải thích tương ứng**. Điều này xác nhận mọi file JS/JSX đều có trang tài liệu; không đồng nghĩa mọi giải thích đã được chuyên gia rà soát từng thuật ngữ hoặc mọi JSX phức tạp đã có bài giảng riêng.
+
+Các file JSON/YAML/Docker/ENV có tài liệu cấu hình riêng. package-lock.json là metadata tự sinh nên giải thích theo cấu trúc dependency/lockfile, không coi từng dòng là logic JS. Arduino/C++ không nằm trong phạm vi chú giải theo dòng.
+
+**Cần tiếp tục rà soát chất lượng nội dung và cập nhật số dòng/SHA nếu file nguồn thay đổi.**
