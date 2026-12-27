@@ -146,3 +146,22 @@ Các file dưới đây có bảng theo từng dòng nguồn, giải thích phâ
 - [Mobile useFarmData hook](mobile__src__hooks__useFarmData.js.md)
 
 **Tiến độ:** 8 file JavaScript đã có tài liệu chú giải theo từng dòng. Đây mới là một phần của toàn bộ repository. Các file JavaScript/JSX còn lại, routes, models, repository, alerts, notifications, screens, components, tests và cấu hình vẫn phải giải thích tiếp.
+
+
+## Cập nhật tiến độ thực hiện
+
+### Đã có tài liệu theo dòng
+- Backend: server, app, config/env, config/database, event-bus, toàn bộ routes, models, repositories/store, alert/control/MQTT/notification/simulator-device/telemetry services, scripts/simulate.
+- Backend tests: 6 file test.
+- Mobile: App.js, toàn bộ 5 screens, components/ui, config, demoData, API client, useFarmData, notifications.
+- Cấu hình: backend/mobile package.json, app.config.js, app.json, eas.json, Dockerfile, docker-compose, GitHub Actions, editorconfig, gitignore, nvmrc, env examples.
+- Tài liệu API, kiến trúc, chạy dự án, công việc người dùng, workflow, Firebase và MQTT đã có bảng đọc theo dòng.
+
+### Chưa nghiệm thu hoàn toàn
+- Một số tài liệu sinh theo dòng cho JSX/JSON/YAML/Markdown đang ở mức phân loại cú pháp và giải thích vai trò từng dòng; cần biên tập sâu hơn để giải thích hết props, từng thuộc tính style, điều kiện render, luồng state và callback của mọi đoạn phức tạp.
+- Cần đối chiếu lại số dòng từng tài liệu với đúng SHA nguồn; nếu file gốc đổi thì phải cập nhật.
+- package-lock.json là file metadata máy sinh; sẽ giải thích cấu trúc và ý nghĩa dependency/lockfile theo khối, không giả vờ rằng mỗi dòng metadata là logic JavaScript.
+- SVG/ảnh là tài nguyên, không phải code JavaScript; chỉ giải thích cấu trúc/điểm tham chiếu.
+- Arduino/C++ không nằm trong phạm vi chú giải chi tiết theo yêu cầu người học.
+
+**Không công bố hoàn tất toàn bộ cho đến khi đã biên tập sâu các phần JSX phức tạp và xác minh tất cả tài liệu khớp SHA nguồn.**
