@@ -49,4 +49,6 @@
 
 Khi người dùng bật máy bơm, màn hình gọi \`farmApi.controlDevice({ pumpOn: true })\`. Hàm request thêm base URL, gửi POST JSON, đọc phản hồi. Nếu Backend trả lỗi, request ném Error để màn hình hiển thị thông báo.
 
-**Đã giải thích 40 dòng vật lý của phiên bản file được ghi trong tiêu đề.**
+| 41 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file. |
+
+**Đã giải thích 41 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
