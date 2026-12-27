@@ -130,3 +130,19 @@ Không dành phần lớn thời gian vào C++/Arduino khi các file Node.js và
 - Checklist chỉ chuyển sang [x] sau khi đối chiếu đủ toàn bộ dòng.
 - Nhánh này chỉ phục vụ học tập; không thay đổi logic chạy chính.
 - Phân biệt rõ biến, hằng số, kiểu dữ liệu, hàm, phương thức, tham số, đối số, biểu thức, câu lệnh và cấu trúc điều khiển.
+
+
+## Tài liệu JavaScript đã được tạo
+
+Các file dưới đây có bảng theo từng dòng nguồn, giải thích phân loại cú pháp, ý nghĩa từ khóa, tác dụng và luồng dữ liệu:
+
+- [Backend server.js](backend__src__server.js.md)
+- [Backend app.js](backend__src__app.js.md)
+- [Backend config/env.js](backend__src__config__env.js.md)
+- [Backend control.service.js](backend__src__services__control.service.js.md)
+- [Backend mqtt.service.js](backend__src__services__mqtt.service.js.md)
+- [Backend telemetry.service.js](backend__src__services__telemetry.service.js.md)
+- [Mobile API client](mobile__src__api__client.js.md)
+- [Mobile useFarmData hook](mobile__src__hooks__useFarmData.js.md)
+
+**Tiến độ:** 8 file JavaScript đã có tài liệu chú giải theo từng dòng. Đây mới là một phần của toàn bộ repository. Các file JavaScript/JSX còn lại, routes, models, repository, alerts, notifications, screens, components, tests và cấu hình vẫn phải giải thích tiếp.
