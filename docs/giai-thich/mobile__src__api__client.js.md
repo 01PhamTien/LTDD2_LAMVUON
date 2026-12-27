@@ -1,3 +1,7 @@
+- File nguồn: `mobile/src/api/client.js`
+- SHA nguồn: `bb5cce1593bd37f2548f3286c344b48434994c48`
+- Số dòng nguồn: 41
+
 # Giải thích từng dòng: mobile/src/api/client.js
 
 **Vai trò:** Đây là nơi Mobile App gọi Backend. Các màn hình không cần tự viết fetch nhiều lần; chúng gọi các hàm có sẵn trong farmApi.
