@@ -24,7 +24,10 @@
     ],
     "extra": {
       "farmId": "farm_01",
-      "deviceId": "device_01"
+      "deviceId": "device_01",
+      "eas": {
+        "projectId": "bf0a783e-ba00-493c-bd2b-01e86049b539"
+      }
     }
   }
 }
