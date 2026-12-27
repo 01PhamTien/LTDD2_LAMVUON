@@ -18,29 +18,29 @@ Không dùng MQ-2 và không gửi trường gasLevel.
 ## 2. Phần đã hoàn thành
 
 - [x] ESP32 DevKit V1 được đặt trên Breadboard.
-- [x] DHT11 hoạt động trên GPIO17 (TX2).
-- [x] Cảm biến độ ẩm đất đọc được và có phản ứng khi thay đổi độ ẩm.
-- [x] Cảm biến lửa đã được kiểm thử.
+- [x] DHT11 hoạt động trên GPIO17 (TX2) (lưu ý: cần đảm bảo tiếp xúc dây chắc để tránh lỗi CHECKSUM).
+- [x] Cảm biến độ ẩm đất đọc được và có phản ứng khi thay đổi độ ẩm (mốc khô ghi nhận raw≈3365).
+- [x] Cảm biến lửa đã được kiểm thử (mức bình thường ghi nhận raw≈4095, cần đổi FLAME_ACTIVE_LOW=true để tránh báo giả).
 - [x] PIR đã được kiểm thử.
 - [x] Relay 2 kênh đã nhận lệnh điều khiển.
 - [x] Máy bơm 5V đã chạy qua relay khi dùng GPIO26.
 - [x] Quạt 5V đã chạy qua relay khi dùng GPIO25.
 - [x] Đã xác định cấu hình relay thực tế dùng logic kích LOW trong chương trình test.
 - [x] Backend schema và MQTT contract hiện không yêu cầu gasLevel.
+- [x] Đã nạp firmware chính lên ESP32 thật với DEVICE_SOURCE=esp32 và RELAY_ACTIVE_LOW=true.
+- [x] Đã kiểm thử đọc dữ liệu ESP32 thật -> broker.emqx.io (test tạm) -> Backend -> Mobile LIVE.
 
 ## 3. Việc còn phải hoàn thiện
 
-- [ ] Nạp firmware chính đã đồng bộ GPIO lên ESP32 thật.
-- [ ] Đặt DEVICE_SOURCE=esp32 trong secrets.h cục bộ.
-- [ ] Đặt RELAY_ACTIVE_LOW=true trong secrets.h cục bộ cho relay đang dùng.
-- [ ] Kiểm tra lại chiều kích lửa và hiệu chuẩn FLAME_RAW_THRESHOLD / FLAME_ACTIVE_LOW.
-- [ ] Hiệu chuẩn SOIL_DRY_RAW và SOIL_WET_RAW bằng giá trị ADC thực tế.
-- [ ] Kiểm tra telemetry ESP32 thật -> HiveMQ -> Backend -> Mobile.
-- [ ] Kiểm tra lệnh Mobile -> Backend -> MQTT -> ESP32 -> status phản hồi.
+- [ ] Đo và chốt SOIL_WET_RAW khi nhúng ẩm; kiểm chứng lại dải 0%–100%.
+- [ ] Thử nguồn hồng ngoại an toàn để chốt FLAME_RAW_THRESHOLD (đã đặt mẫu FLAME_ACTIVE_LOW=true, threshold=2500 trong secrets.esp32.example.h).
+- [ ] Chuyển kết nối ESP32 thật sang HiveMQ Cloud (hoặc bật MQTT_INSECURE_TLS=false kèm CA certificate).
+- [ ] Kiểm tra lại lệnh Mobile -> Backend -> MQTT -> ESP32 -> status phản hồi trên tải bơm/quạt thật.
+- [ ] Kiểm thử Remote FCM trên Android Development Build (cần google-services.json và service account cục bộ).
 - [ ] Xác nhận dòng định mức và dòng khởi động của máy bơm/quạt so với adapter 5V–2A trước khi bật đồng thời.
 - [ ] Bổ sung cầu chì DC đúng trị số trên dây dương adapter trước khi vận hành lâu dài.
 - [ ] Thay các mối nối xoắn tạm bằng đầu nối chắc chắn hoặc mối hàn được bọc co nhiệt.
-- [ ] Kiểm tra cách điện, chống nước và cố định dây trước khi đặt mô hình vận hành.
+- [ ] Kiểm tra cách điện, chống nước và cố định dây (đặc biệt dây DHT11) trước khi đặt mô hình vận hành.
 
 ## 4. Cấu hình nguồn của nguyên mẫu
 

@@ -25,17 +25,19 @@
 
 ## Kiểm thử phần cứng thật (người dùng đã xác nhận)
 - [x] DHT11 đọc được nhiệt độ/độ ẩm trên GPIO17 (TX2).
-- [x] Cảm biến đất đọc được ADC.
-- [ ] Ghi lại mốc ADC đất khô/đất ẩm và hiệu chuẩn phần trăm.
-- [x] Cảm biến lửa đã kiểm thử.
+- [x] Cảm biến đất đọc được ADC (mốc khô ghi nhận raw≈3365).
+- [ ] Ghi lại mốc ADC đất ẩm (SOIL_WET_RAW) và xác nhận dải phần trăm 0%–100%.
+- [x] Cảm biến lửa đã kiểm thử (bình thường raw≈4095, mẫu ESP32 đã đổi FLAME_ACTIVE_LOW=true).
+- [ ] Đo lại ngưỡng cảm biến lửa với nguồn hồng ngoại an toàn để chốt FLAME_RAW_THRESHOLD.
 - [x] PIR HC-SR501 phát hiện chuyển động.
 - [x] Máy bơm 5V bật/tắt qua relay bằng GPIO26.
 - [x] Quạt 5V bật/tắt qua relay bằng GPIO25.
 - [ ] Kiểm tra dòng chạy và dòng khởi động của từng motor.
 - [ ] Xác nhận adapter 5V–2A đủ dòng trước khi chạy đồng thời.
 - [ ] Lắp cầu chì DC phù hợp trước khi vận hành lâu dài.
-- [ ] Hoàn thiện đầu nối và cách điện các mối nối tạm.
-- [ ] Nạp firmware MQTT chính lên ESP32 thật và kiểm tra telemetry/status/control end-to-end.
+- [ ] Hoàn thiện đầu nối và cách điện các mối nối tạm (đặc biệt dây DHT11).
+- [x] Nạp firmware MQTT chính lên ESP32 thật và đọc telemetry lên App (test qua broker.emqx.io).
+- [ ] Xác nhận lệnh status/control hai chiều trên tải bơm/quạt thật qua broker bảo mật (HiveMQ Cloud + CA TLS).
 
 ## Mobile
 - [x] Expo Go SDK 57 mở được ứng dụng.
@@ -51,7 +53,7 @@
 - [ ] ESP32 thật -> HiveMQ -> Backend -> Mobile.
 - [ ] Mobile -> Backend -> MQTT -> ESP32 -> status -> Mobile.
 - [x] Kiểm tra cảnh báo từ cảm biến lửa và PIR trên Wokwi.
-- [ ] Không có secret trong Git.
+- [x] Không có secret trong Git.
 - [ ] Chỉ tạo PR sang main sau khi người dùng nghiệm thu.
 
 ## Bằng chứng kiểm thử
@@ -60,4 +62,5 @@
 - Người dùng xác nhận đã kiểm thử cảnh báo cảm biến.
 - Người dùng xác nhận bốn cảm biến thật đã đọc/phát hiện được.
 - Người dùng xác nhận máy bơm và quạt thật đã bật/tắt được bằng chương trình test relay.
-- Luồng telemetry/status/control từ ESP32 thật lên Backend/App chưa được đánh dấu hoàn tất cho đến khi kiểm thử sau khi nạp firmware chính.
+- Người dùng xác nhận ESP32 thật đã nạp firmware chính và gửi telemetry lên App LIVE qua broker.emqx.io (test tạm).
+- Luồng điều khiển hai chiều trên tải thật qua HiveMQ Cloud + CA TLS, hiệu chuẩn SOIL_WET_RAW/FLAME_RAW_THRESHOLD và Remote FCM vẫn cần hoàn thiện trước khi merge sang main.

@@ -30,10 +30,11 @@
 // Relay co khi da duoc nguoi dung thu nghiem kich muc LOW.
 #define RELAY_ACTIVE_LOW true
 
-// Gia tri khoi dau; phai hieu chuan lai theo ADC cua cam bien dat that.
-#define SOIL_DRY_RAW 3000
+// Gia tri kho ghi nhan thuc te (raw~3365 khi kho); can do lai SOIL_WET_RAW khi nhung uot.
+#define SOIL_DRY_RAW 3365
 #define SOIL_WET_RAW 1500
 
-// Chua chot chieu kich va nguong cam bien lua bang so do day du.
-#define FLAME_RAW_THRESHOLD 3200
-#define FLAME_ACTIVE_LOW false
+// Module lua thuc te thuong xuat raw~4095 khi binh thuong (active LOW).
+// Can thu lai voi nguon hong ngoai an toan de chot FLAME_RAW_THRESHOLD.
+#define FLAME_RAW_THRESHOLD 2500
+#define FLAME_ACTIVE_LOW true
