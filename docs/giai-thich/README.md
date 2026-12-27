@@ -105,3 +105,10 @@ Arduino/C++ không nằm trong phạm vi chú giải từng dòng. Chỉ giữ h
 Các file JSON/YAML/Docker/ENV có tài liệu cấu hình riêng. package-lock.json là metadata tự sinh nên giải thích theo cấu trúc dependency/lockfile, không coi từng dòng là logic JS. Arduino/C++ không nằm trong phạm vi chú giải theo dòng.
 
 **Cần tiếp tục rà soát chất lượng nội dung và cập nhật số dòng/SHA nếu file nguồn thay đổi.**
+
+
+### Bài học chuyên sâu giao diện React Native
+- [Đọc hiểu UI Components](HUONG_DAN_DOC_UI_COMPONENTS_CHI_TIET.md): COLORS, Card, ScreenScroll, SectionTitle, Pill, ProgressBar, MetricCard, ActionButton, formatTime/formatClock và StyleSheet.
+- [Đọc hiểu Alerts, Sensors, Settings](HUONG_DAN_DOC_ALERTS_SENSORS_SETTINGS.md): bộ lọc cảnh báo, xác nhận, tính toán biểu đồ, props và FCM.
+- [Đọc hiểu App.js](HUONG_DAN_DOC_APP_JS_CHI_TIET.md): điều phối tab, state/ref, effects, FCM và callback.
+- [Đọc hiểu các Screen](HUONG_DAN_DOC_CAC_SCREEN.md): luồng điều khiển thiết bị và dữ liệu giữa cha/con.
