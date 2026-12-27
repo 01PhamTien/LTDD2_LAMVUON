@@ -56,4 +56,6 @@ File này cấu hình ứng dụng Express. Hãy hình dung Express là quầy t
 
 Request từ Mobile đi qua middleware theo thứ tự: tắt ETag → đặt Cache-Control → Helmet → CORS → đọc JSON → Morgan → route tương ứng. Nếu không route nào khớp thì trả 404. Nếu route ném lỗi/chuyển lỗi thì middleware cuối tạo JSON lỗi.
 
-**Đã giải thích toàn bộ 47 dòng vật lý của phiên bản file được ghi trong tiêu đề.**
+| 48 | *(dòng trống cuối file)* | Dòng trống cuối file: không chạy lệnh; chỉ là dòng định dạng kết thúc file. |
+
+**Đã giải thích 48 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
