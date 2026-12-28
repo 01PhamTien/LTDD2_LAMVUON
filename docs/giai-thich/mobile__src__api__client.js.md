@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/api/client.js`
 - SHA nguồn: `bb5cce1593bd37f2548f3286c344b48434994c48`
-- Số dòng nguồn: 41
+- Số dòng nguồn: 40
 
 # Giải thích từng dòng: mobile/src/api/client.js
 
@@ -53,6 +53,5 @@
 
 Khi người dùng bật máy bơm, màn hình gọi \`farmApi.controlDevice({ pumpOn: true })\`. Hàm request thêm base URL, gửi POST JSON, đọc phản hồi. Nếu Backend trả lỗi, request ném Error để màn hình hiển thị thông báo.
 
-| 41 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file. |
 
-**Đã giải thích 41 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 40 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
