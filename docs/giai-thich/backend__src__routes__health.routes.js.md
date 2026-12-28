@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/routes/health.routes.js`
 - SHA nguồn: `a017a3426bf3577e1f0efa869f71007615f95acb`
-- Số dòng nguồn: 19
+- Số dòng nguồn: 18
 
 # Giải thích từng dòng: health.routes.js
 
