@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/services/notification.service.js`
 - SHA nguồn: `30b23760959af5c3b74e7311f5a32d5577715a59`
-- Số dòng nguồn: 119
+- Số dòng nguồn: 118
 
 # Giải thích từng dòng: notification.service.js
 
@@ -126,6 +126,5 @@
 | 116 | \`  }\` | Đóng if. |
 | 117 | \`  return result;\` | Trả số lượng gửi thành công/thất bại. |
 | 118 | \`}\` | Đóng sendTestNotification. |
-| 119 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
 **Đã giải thích từng dòng theo nội dung file nguồn.**
