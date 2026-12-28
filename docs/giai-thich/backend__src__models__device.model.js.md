@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/models/device.model.js`
 - SHA nguồn: `adbda8ac203a9c179f3114ab48c17d8ff7953d39`
-- Số dòng nguồn: 19
+- Số dòng nguồn: 18
 
 # Giải thích từng dòng: device.model.js
 
@@ -24,6 +24,5 @@
 | 16 | \`}, { timestamps: true });\` | Đóng schema và bật timestamps tự động cho createdAt/updatedAt. updatedAt khai báo riêng ở trên nên cần chú ý khả năng trùng với timestamp tự động. |
 | 17 | *(trống)* | Dòng định dạng. |
 | 18 | \`export const Device = mongoose.models.Device || mongoose.model("Device", deviceSchema);\` | Dùng lại model Device đã tồn tại hoặc tạo model mới từ deviceSchema. |
-| 19 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
 **Đã giải thích từng dòng nguồn.**
