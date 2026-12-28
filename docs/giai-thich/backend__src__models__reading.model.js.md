@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/models/reading.model.js`
 - SHA nguồn: `c1b5076caa5bc4399af993b924a291482aadb7f6`
-- Số dòng nguồn: 21
+- Số dòng nguồn: 20
 
 # Giải thích từng dòng: reading.model.js
 
@@ -26,6 +26,5 @@
 | 18 | *(trống)* | Dòng định dạng. |
 | 19 | \`readingSchema.index({ farmId: 1, recordedAt: -1 });\` | Tạo compound index: tìm theo farmId và sắp xếp thời gian mới nhất trước. |
 | 20 | \`export const Reading = mongoose.models.Reading || mongoose.model("Reading", readingSchema);\` | Dùng model Reading có sẵn hoặc tạo model mới từ schema. |
-| 21 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
 **Đã giải thích từng dòng nguồn.**
