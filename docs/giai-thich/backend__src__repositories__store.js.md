@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/repositories/store.js`
 - SHA nguồn: `a73647d269d0bad854c303056e6f4c309992e1a4`
-- Số dòng nguồn: 184
+- Số dòng nguồn: 183
 
 # Giải thích từng dòng: repositories/store.js
 
@@ -191,6 +191,5 @@
 | 181 | \`  const remaining = (device.pushTokens || []).filter((token) => !tokens.includes(token));\` | Lọc giữ token không nằm trong danh sách cần xóa. includes kiểm tra có tồn tại; ! đảo kết quả. |
 | 182 | \`  return upsertDevice({ farmId, deviceId, pushTokens: remaining, source: device.source });\` | Lưu lại danh sách token còn hợp lệ, giữ source hiện tại. |
 | 183 | \`}\` | Đóng removePushTokens. |
-| 184 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
 **Đã giải thích toàn bộ các dòng của file nguồn này theo số dòng ở tiêu đề.**
