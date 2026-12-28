@@ -1,6 +1,6 @@
 - File nguồn: `backend/test/simulator-device.test.js`
 - SHA nguồn: `2c9062994690bde6eeb9ab9a42047544804703bf`
-- Số dòng nguồn: 45
+- Số dòng nguồn: 44
 
 # Giải thích từng dòng: backend/test/simulator-device.test.js
 
@@ -52,6 +52,5 @@
 | 42 | `assert.equal(status.fanOn, false);` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 43 | `assert.equal(status.source, "simulator");` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 44 | `});` | Dấu cú pháp mở/đóng object, array hoặc nhóm cấu hình; xác định phạm vi các thuộc tính con. |
-| 45 | *(dòng trống)* | Dòng trống dùng để phân tách khối; không thực thi logic. |
 
 **Đã lập mục giải thích cho 45 dòng vật lý.**
