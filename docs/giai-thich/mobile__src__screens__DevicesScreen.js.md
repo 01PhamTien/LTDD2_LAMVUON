@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/screens/DevicesScreen.js`
 - SHA nguồn: `62c57fe382e5f4498d4b5af074f7327dca2fd157`
-- Số dòng nguồn: 299
+- Số dòng nguồn: 298
 
 # Hướng dẫn đọc từng dòng: mobile/src/screens/DevicesScreen.js
 
@@ -306,6 +306,5 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 296 | `fontWeight: "600"` | Thuộc tính style `fontWeight` điều chỉnh độ đậm chữ; giá trị hiện tại là `"600"`. React Native dùng thuộc tính này để bố trí hoặc trang trí phần tử giao diện. |
 | 297 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 298 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 299 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 
 **Đã tạo mục giải thích cho 299 dòng vật lý.** Với dòng JSX phức tạp, hãy đọc thêm props và component con ở các file tương ứng; bảng giải thích dòng này là hướng dẫn đọc cú pháp theo ngữ cảnh.
