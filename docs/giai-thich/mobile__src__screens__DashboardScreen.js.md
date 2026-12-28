@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/screens/DashboardScreen.js`
 - SHA nguồn: `52ee1d3e5204b9321d2e49f87b5801257a076e79`
-- Số dòng nguồn: 469
+- Số dòng nguồn: 468
 
 # Hướng dẫn đọc từng dòng: mobile/src/screens/DashboardScreen.js
 
@@ -476,6 +476,5 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 466 | `lineHeight: 15` | Thuộc tính style `lineHeight` điều chỉnh chiều cao dòng; giá trị hiện tại là `15`. React Native dùng thuộc tính này để bố trí hoặc trang trí phần tử giao diện. |
 | 467 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 468 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 469 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 
 **Đã tạo mục giải thích cho 469 dòng vật lý.** Với dòng JSX phức tạp, hãy đọc thêm props và component con ở các file tương ứng; bảng giải thích dòng này là hướng dẫn đọc cú pháp theo ngữ cảnh.
