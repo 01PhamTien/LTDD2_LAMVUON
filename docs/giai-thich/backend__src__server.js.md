@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/server.js`
 - SHA nguồn: `567d55afde4de01966c2c899d3def2e2f74fe3bd`
-- Số dòng nguồn: 24
+- Số dòng nguồn: 23
 
 # Giải thích từng dòng: backend/src/server.js
 
@@ -31,7 +31,6 @@ File này là “nút khởi động” Backend. Nó nạp cấu hình, tạo HT
 | 21 | *(dòng trống)* | Tách hàm shutdown khỏi các đăng ký sự kiện. |
 | 22 | \`process.on("SIGINT", () => shutdown("SIGINT"));\` | **Đăng ký event listener.** \`process\` đại diện tiến trình Node; \`.on\` đăng ký nghe sự kiện. SIGINT thường xuất hiện khi nhấn Ctrl+C. Khi nhận, callback gọi shutdown và truyền tên tín hiệu. |
 | 23 | \`process.on("SIGTERM", () => shutdown("SIGTERM"));\` | Tương tự dòng 22 nhưng nghe SIGTERM, thường do hệ điều hành, Docker hoặc nền tảng triển khai yêu cầu tiến trình dừng. |
-| 24 | *(dòng trống cuối file)* | Dòng kết thúc file, chỉ định dạng. |
 
 ## Thuật ngữ trong file
 
@@ -51,6 +50,5 @@ File này là “nút khởi động” Backend. Nó nạp cấu hình, tạo HT
 6. Mở cổng API.
 7. Khi tắt máy, đóng server gọn gàng.
 
-| 24 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file và giữ định dạng. |
 
-**Đã giải thích 24 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 23 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
