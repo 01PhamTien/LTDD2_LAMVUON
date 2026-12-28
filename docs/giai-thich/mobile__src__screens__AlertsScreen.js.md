@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/screens/AlertsScreen.js`
 - SHA nguồn: `7770713e3e0580dcaf51c96e25591045bfaa064a`
-- Số dòng nguồn: 252
+- Số dòng nguồn: 251
 
 # Hướng dẫn đọc từng dòng: mobile/src/screens/AlertsScreen.js
 
@@ -259,6 +259,5 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 249 | `fontWeight: "500"` | Thuộc tính style `fontWeight` điều chỉnh độ đậm chữ; giá trị hiện tại là `"500"`. React Native dùng thuộc tính này để bố trí hoặc trang trí phần tử giao diện. |
 | 250 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 251 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 252 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 
 **Đã tạo mục giải thích cho 252 dòng vật lý.** Với dòng JSX phức tạp, hãy đọc thêm props và component con ở các file tương ứng; bảng giải thích dòng này là hướng dẫn đọc cú pháp theo ngữ cảnh.
