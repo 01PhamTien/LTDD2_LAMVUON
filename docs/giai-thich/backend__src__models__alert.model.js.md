@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/models/alert.model.js`
 - SHA nguồn: `727d654302ed4c1d40b3233cfb58d56937f006ed`
-- Số dòng nguồn: 17
+- Số dòng nguồn: 16
 
 # Giải thích từng dòng: alert.model.js
 
@@ -24,6 +24,5 @@ File này định nghĩa cấu trúc một cảnh báo trong MongoDB. Schema gi�
 | 14 | *(trống)* | Phân cách schema cơ bản với index ghép. |
 | 15 | \`alertSchema.index({ farmId: 1, status: 1, createdAt: -1 });\` | Tạo compound index gồm farmId tăng dần, status tăng dần, createdAt giảm dần. Giúp truy vấn cảnh báo theo farm/trạng thái và sắp xếp mới nhất hiệu quả hơn. |
 | 16 | \`export const Alert = mongoose.models.Alert || mongoose.model("Alert", alertSchema);\` | Nếu model Alert đã được tạo thì dùng lại; nếu chưa thì tạo model mới từ schema. Cách này tránh lỗi OverwriteModelError khi module được nạp nhiều lần trong môi trường reload/test. |
-| 17 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
 **Đã giải thích từng dòng nguồn.**
