@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/components/ui.js`
 - SHA nguồn: `16c7395c6ab58f58997d432508da5e0cb6f01009`
-- Số dòng nguồn: 345
+- Số dòng nguồn: 344
 
 # Hướng dẫn đọc từng dòng: mobile/src/components/ui.js
 
@@ -352,6 +352,5 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 342 | `fontSize: 12.5` | Thuộc tính style `fontSize` điều chỉnh cỡ chữ; giá trị hiện tại là `12.5`. React Native dùng thuộc tính này để bố trí hoặc trang trí phần tử giao diện. |
 | 343 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 344 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 345 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 
 **Đã tạo mục giải thích cho 345 dòng vật lý.** Với dòng JSX phức tạp, hãy đọc thêm props và component con ở các file tương ứng; bảng giải thích dòng này là hướng dẫn đọc cú pháp theo ngữ cảnh.
