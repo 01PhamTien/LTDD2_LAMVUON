@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/services/control.service.js`
 - SHA nguồn: `72d3fdbc3c21187a43432eb529e460fd19263f8f`
-- Số dòng nguồn: 43
+- Số dòng nguồn: 42
 
 # Giải thích từng dòng: backend/src/services/control.service.js
 
@@ -55,6 +55,5 @@ File này nhận yêu cầu bật/tắt máy bơm hoặc quạt. Nếu MQTT đã
 
 App gửi \`{ pumpOn: true }\` → route gọi controlDevice → hàm tạo commandId → publishControl gửi lệnh lên topic control → ESP32 nhận lệnh, kích GPIO26 → ESP32 gửi status phản hồi → Backend cập nhật trạng thái thiết bị.
 
-| 43 | *(dòng trống cuối file)* | Dòng trống cuối file: không chạy lệnh; chỉ là dòng định dạng kết thúc file. |
 
-**Đã giải thích 43 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 42 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
