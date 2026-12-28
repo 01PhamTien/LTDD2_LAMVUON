@@ -1,6 +1,6 @@
 - File nguồn: `backend/test/device-presence.test.js`
 - SHA nguồn: `29b8c3d18da8e2c78b5929e04cb64e8b9ccf636d`
-- Số dòng nguồn: 31
+- Số dòng nguồn: 30
 
 # Giải thích từng dòng: backend/test/device-presence.test.js
 
@@ -38,6 +38,5 @@
 | 28 | `assert.equal(stored.online, false);` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 29 | `assert.equal(new Date(stored.lastSeenAt).toISOString(), lastSeenAt.toISOString());` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 30 | `});` | Dấu cú pháp mở/đóng object, array hoặc nhóm cấu hình; xác định phạm vi các thuộc tính con. |
-| 31 | *(dòng trống)* | Dòng trống dùng để phân tách khối; không thực thi logic. |
 
 **Đã lập mục giải thích cho 31 dòng vật lý.**
