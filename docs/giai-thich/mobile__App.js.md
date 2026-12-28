@@ -10,23 +10,23 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 |---:|---|---|
 | 1 | `import React, { useCallback, useEffect, useRef, useState } from "react";` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
 | 2 | `import {` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
-| 3 | `Alert,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 4 | `Animated,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 5 | `Platform,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 6 | `Pressable,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 7 | `SafeAreaView,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 8 | `StatusBar,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 9 | `StyleSheet,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 10 | `Text,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 11 | `View` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 3 | `Alert,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `import {`; ngữ cảnh liền sau: `Animated,`. |
+| 4 | `Animated,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `Alert,`; ngữ cảnh liền sau: `Platform,`. |
+| 5 | `Platform,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `Animated,`; ngữ cảnh liền sau: `Pressable,`. |
+| 6 | `Pressable,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `Platform,`; ngữ cảnh liền sau: `SafeAreaView,`. |
+| 7 | `SafeAreaView,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `Pressable,`; ngữ cảnh liền sau: `StatusBar,`. |
+| 8 | `StatusBar,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `SafeAreaView,`; ngữ cảnh liền sau: `StyleSheet,`. |
+| 9 | `StyleSheet,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `StatusBar,`; ngữ cảnh liền sau: `Text,`. |
+| 10 | `Text,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `StyleSheet,`; ngữ cảnh liền sau: `View`. |
+| 11 | `View` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `Text,`; ngữ cảnh liền sau: `} from "react-native";`. |
 | 12 | `} from "react-native";` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 13 | `import { COLORS, cardShadow } from "./src/components/ui";` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
 | 14 | `import { useFarmData } from "./src/hooks/useFarmData";` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
 | 15 | `import { farmApi } from "./src/api/client";` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
 | 16 | `import {` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
-| 17 | `listenForPushTokenChanges,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 18 | `registerForRemotePushNotifications,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 19 | `showLocalAlertNotification` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 17 | `listenForPushTokenChanges,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `import {`; ngữ cảnh liền sau: `registerForRemotePushNotifications,`. |
+| 18 | `registerForRemotePushNotifications,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `listenForPushTokenChanges,`; ngữ cảnh liền sau: `showLocalAlertNotification`. |
+| 19 | `showLocalAlertNotification` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `registerForRemotePushNotifications,`; ngữ cảnh liền sau: `} from "./src/services/notifications";`. |
 | 20 | `} from "./src/services/notifications";` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 21 | `import DashboardScreen from "./src/screens/DashboardScreen";` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
 | 22 | `import SensorsScreen from "./src/screens/SensorsScreen";` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
@@ -35,11 +35,11 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 25 | `import SettingsScreen from "./src/screens/SettingsScreen";` | Nạp thư viện, component, hook hoặc dữ liệu từ module khác để file này sử dụng. |
 | 26 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 | 27 | `const TABS = [` | Khai báo biến. const không cho gán lại; let cho phép thay đổi. Phần bên phải dấu = là giá trị khởi tạo. |
-| 28 | `{ key: "dashboard", icon: "🏡", label: "Trang chủ" },` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 29 | `{ key: "sensors", icon: "🌿", label: "Cảm biến" },` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 30 | `{ key: "devices", icon: "🚿", label: "Thiết bị" },` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 31 | `{ key: "alerts", icon: "🔔", label: "Cảnh báo" },` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 32 | `{ key: "settings", icon: "⚙️", label: "Cài đặt" }` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 28 | `{ key: "dashboard", icon: "🏡", label: "Trang chủ" },` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `const TABS = [`; ngữ cảnh liền sau: `{ key: "sensors", icon: "🌿", label: "Cảm biến" },`. |
+| 29 | `{ key: "sensors", icon: "🌿", label: "Cảm biến" },` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `{ key: "dashboard", icon: "🏡", label: "Trang chủ" },`; ngữ cảnh liền sau: `{ key: "devices", icon: "🚿", label: "Thiết bị" },`. |
+| 30 | `{ key: "devices", icon: "🚿", label: "Thiết bị" },` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `{ key: "sensors", icon: "🌿", label: "Cảm biến" },`; ngữ cảnh liền sau: `{ key: "alerts", icon: "🔔", label: "Cảnh báo" },`. |
+| 31 | `{ key: "alerts", icon: "🔔", label: "Cảnh báo" },` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `{ key: "devices", icon: "🚿", label: "Thiết bị" },`; ngữ cảnh liền sau: `{ key: "settings", icon: "⚙️", label: "Cài đặt" }`. |
+| 32 | `{ key: "settings", icon: "⚙️", label: "Cài đặt" }` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `{ key: "alerts", icon: "🔔", label: "Cảnh báo" },`; ngữ cảnh liền sau: `];`. |
 | 33 | `];` | Dấu đóng lời gọi hàm, mảng, object hoặc biểu thức JSX; hoàn tất cấu trúc đang mở. |
 | 34 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 | 35 | `function getGreeting() {` | Khai báo hàm xử lý; tên hàm mô tả nhiệm vụ, tham số trong ngoặc nhận dữ liệu đầu vào. |
@@ -63,18 +63,18 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 53 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 | 54 | `useEffect(() => {` | React Hook useEffect chạy tác vụ phụ sau render, ví dụ gọi API, đăng ký listener hoặc tạo timer. |
 | 55 | `const loop = Animated.loop(` | Khai báo biến. const không cho gán lại; let cho phép thay đổi. Phần bên phải dấu = là giá trị khởi tạo. |
-| 56 | `Animated.sequence([` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 57 | `Animated.timing(pulse, { toValue: 0.35, duration: 900, useNativeDriver: true }),` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 58 | `Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true })` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 59 | `])` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 56 | `Animated.sequence([` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `const loop = Animated.loop(`; ngữ cảnh liền sau: `Animated.timing(pulse, { toValue: 0.35, duration: 900, useNativeDriver: true }),`. |
+| 57 | `Animated.timing(pulse, { toValue: 0.35, duration: 900, useNativeDriver: true }),` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `Animated.sequence([`; ngữ cảnh liền sau: `Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true })`. |
+| 58 | `Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true })` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `Animated.timing(pulse, { toValue: 0.35, duration: 900, useNativeDriver: true }),`; ngữ cảnh liền sau: `])`. |
+| 59 | `])` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `Animated.timing(pulse, { toValue: 1, duration: 900, useNativeDriver: true })`; ngữ cảnh liền sau: `);`. |
 | 60 | `);` | Dấu đóng lời gọi hàm, mảng, object hoặc biểu thức JSX; hoàn tất cấu trúc đang mở. |
-| 61 | `loop.start();` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 61 | `loop.start();` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `);`; ngữ cảnh liền sau: `return () => loop.stop();`. |
 | 62 | `return () => loop.stop();` | Trả kết quả khỏi hàm hoặc trả JSX để React hiển thị giao diện. |
 | 63 | `}, [pulse]);` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 64 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 | 65 | `const registerPush = useCallback(async () => {` | Khai báo biến. const không cho gán lại; let cho phép thay đổi. Phần bên phải dấu = là giá trị khởi tạo. |
 | 66 | `if (!data.connected \\|\\| pushRegistrationInFlight.current \\|\\| remotePushReady) return;` | Câu lệnh điều kiện: khối bên trong chỉ chạy khi biểu thức điều kiện đúng. |
-| 67 | `pushRegistrationInFlight.current = true;` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 67 | `pushRegistrationInFlight.current = true;` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `if (!data.connected \|\| pushRegistrationInFlight.current \|\| remotePushReady) return;`; ngữ cảnh liền sau: `setRegisteringPush(true);`. |
 | 68 | `setRegisteringPush(true);` | Gọi hàm cập nhật state; React sẽ cập nhật dữ liệu và render lại phần giao diện liên quan. |
 | 69 | `setPushRegistrationError("");` | Gọi hàm cập nhật state; React sẽ cập nhật dữ liệu và render lại phần giao diện liên quan. |
 | 70 | `try {` | Mở khối try để chạy thao tác có thể lỗi, thường là gọi API hoặc xử lý thông báo. |
@@ -90,7 +90,7 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 80 | `setPushRegistrationError(error.message \\|\\| "Khong lay duoc FCM token.");` | Gọi hàm cập nhật state; React sẽ cập nhật dữ liệu và render lại phần giao diện liên quan. |
 | 81 | `console.warn("[FCM] Dang ky native token that bai:", error.message);` | Ghi log ra console để theo dõi hoạt động hoặc lỗi khi phát triển. |
 | 82 | `} finally {` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 83 | `pushRegistrationInFlight.current = false;` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 83 | `pushRegistrationInFlight.current = false;` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `} finally {`; ngữ cảnh liền sau: `setRegisteringPush(false);`. |
 | 84 | `setRegisteringPush(false);` | Gọi hàm cập nhật state; React sẽ cập nhật dữ liệu và render lại phần giao diện liên quan. |
 | 85 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 86 | `}, [data.connected, remotePushReady]);` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
@@ -114,13 +114,13 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 104 | `if (!data.connected) return;` | Câu lệnh điều kiện: khối bên trong chỉ chạy khi biểu thức điều kiện đúng. |
 | 105 | `if (!hasSeededAlerts.current) {` | Câu lệnh điều kiện: khối bên trong chỉ chạy khi biểu thức điều kiện đúng. |
 | 106 | `data.alerts.forEach((item) => seenAlertIds.current.add(String(item._id \\|\\| item.id)));` | Toán tử bảo vệ truy cập hoặc chọn giá trị dự phòng: optional chaining tránh lỗi khi dữ liệu chưa có; || chọn vế phải khi vế trái falsy. |
-| 107 | `hasSeededAlerts.current = true;` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 107 | `hasSeededAlerts.current = true;` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `data.alerts.forEach((item) => seenAlertIds.current.add(String(item._id \|\| item.id)));`; ngữ cảnh liền sau: `return;`. |
 | 108 | `return;` | Trả kết quả khỏi hàm hoặc trả JSX để React hiển thị giao diện. |
 | 109 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 110 | `data.alerts.forEach((item) => {` | Arrow function: hàm ngắn thường được truyền làm callback cho sự kiện hoặc phương thức mảng. |
 | 111 | `const id = String(item._id \\|\\| item.id);` | Khai báo biến. const không cho gán lại; let cho phép thay đổi. Phần bên phải dấu = là giá trị khởi tạo. |
 | 112 | `if (!seenAlertIds.current.has(id)) {` | Câu lệnh điều kiện: khối bên trong chỉ chạy khi biểu thức điều kiện đúng. |
-| 113 | `seenAlertIds.current.add(id);` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 113 | `seenAlertIds.current.add(id);` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `if (!seenAlertIds.current.has(id)) {`; ngữ cảnh liền sau: `if (item.status === "open" && !remotePushReady) {`. |
 | 114 | `if (item.status === "open" && !remotePushReady) {` | Câu lệnh điều kiện: khối bên trong chỉ chạy khi biểu thức điều kiện đúng. |
 | 115 | `showLocalAlertNotification(item).catch(() => {});` | Arrow function: hàm ngắn thường được truyền làm callback cho sự kiện hoặc phương thức mảng. |
 | 116 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
@@ -131,8 +131,8 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 121 | `async function testNotification() {` | Khai báo hàm xử lý; tên hàm mô tả nhiệm vụ, tham số trong ngoặc nhận dữ liệu đầu vào. |
 | 122 | `try {` | Mở khối try để chạy thao tác có thể lỗi, thường là gọi API hoặc xử lý thông báo. |
 | 123 | `const sent = await showLocalAlertNotification({` | Khai báo biến. const không cho gán lại; let cho phép thay đổi. Phần bên phải dấu = là giá trị khởi tạo. |
-| 124 | `title: "Smart Farm 🌱",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 125 | `message: "Thông báo cục bộ đang hoạt động trên ứng dụng."` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 124 | `title: "Smart Farm 🌱",` | Thuộc tính object `title` thiết lập giá trị cấu hình với giá trị `"Smart Farm 🌱"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 125 | `message: "Thông báo cục bộ đang hoạt động trên ứng dụng."` | Thuộc tính object `message` thiết lập giá trị cấu hình với giá trị `"Thông báo cục bộ đang hoạt động trên ứng dụng."`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 126 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 127 | `if (!sent) Alert.alert("Chưa cấp quyền", "Hãy cấp quyền thông báo cho ứng dụng trong cài đặt điện thoại.");` | Câu lệnh điều kiện: khối bên trong chỉ chạy khi biểu thức điều kiện đúng. |
 | 128 | `} catch (error) {` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
@@ -162,13 +162,13 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 152 | `let screen = null;` | Khai báo biến. const không cho gán lại; let cho phép thay đổi. Phần bên phải dấu = là giá trị khởi tạo. |
 | 153 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 | 154 | `if (activeTab === "dashboard") {` | Câu lệnh điều kiện: khối bên trong chỉ chạy khi biểu thức điều kiện đúng. |
-| 155 | `screen = (` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 156 | `<DashboardScreen` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 155 | `screen = (` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `if (activeTab === "dashboard") {`; ngữ cảnh liền sau: `<DashboardScreen`. |
+| 156 | `<DashboardScreen` | Mở component JSX `DashboardScreen`. Các dòng tiếp theo truyền props; thẻ này sẽ đóng bằng /> hoặc thẻ đóng riêng. |
 | 157 | `{...data}` | Spread syntax sao chép/trải thuộc tính hoặc phần tử từ object/array vào cấu trúc mới. |
 | 158 | `onRefresh={() => data.refresh(true)}` | Gắn callback xử lý thao tác người dùng như nhấn nút, đổi công tắc hoặc kéo làm mới. |
-| 159 | `onNavigate={setActiveTab}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 160 | `onControl={controlDevice}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 161 | `/>` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 159 | `onNavigate={setActiveTab}` | Prop `onNavigate` là giá trị/biểu thức được truyền vào component. Biểu thức `setActiveTab` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 160 | `onControl={controlDevice}` | Prop `onControl` là giá trị/biểu thức được truyền vào component. Biểu thức `controlDevice` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 161 | `/>` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `onControl={controlDevice}`; ngữ cảnh liền sau: `);`. |
 | 162 | `);` | Dấu đóng lời gọi hàm, mảng, object hoặc biểu thức JSX; hoàn tất cấu trúc đang mở. |
 | 163 | `} else if (activeTab === "sensors") {` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 164 | `screen = <SensorsScreen readings={data.readings} refreshing={data.refreshing} onRefresh={() => data.refresh(true)} />;` | Gắn callback xử lý thao tác người dùng như nhấn nút, đổi công tắc hoặc kéo làm mới. |
@@ -177,50 +177,50 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 167 | `} else if (activeTab === "alerts") {` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 168 | `screen = <AlertsScreen alerts={data.alerts} connected={data.connected} refreshing={data.refreshing} onRefresh={() => data.refresh(true)} onAcknowledge={acknowledgeAlert} />;` | Gắn callback xử lý thao tác người dùng như nhấn nút, đổi công tắc hoặc kéo làm mới. |
 | 169 | `} else {` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 170 | `screen = (` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 171 | `<SettingsScreen` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 172 | `connected={data.connected}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 173 | `usingDemoData={data.usingDemoData}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 174 | `error={data.error}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 175 | `refreshing={data.refreshing}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 176 | `remotePushReady={remotePushReady}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 177 | `registeringPush={registeringPush}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 178 | `pushRegistrationError={pushRegistrationError}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 170 | `screen = (` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `} else {`; ngữ cảnh liền sau: `<SettingsScreen`. |
+| 171 | `<SettingsScreen` | Mở component JSX `SettingsScreen`. Các dòng tiếp theo truyền props; thẻ này sẽ đóng bằng /> hoặc thẻ đóng riêng. |
+| 172 | `connected={data.connected}` | Prop `connected` là giá trị/biểu thức được truyền vào component. Biểu thức `data.connected` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 173 | `usingDemoData={data.usingDemoData}` | Prop `usingDemoData` là giá trị/biểu thức được truyền vào component. Biểu thức `data.usingDemoData` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 174 | `error={data.error}` | Prop `error` là giá trị/biểu thức được truyền vào component. Biểu thức `data.error` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 175 | `refreshing={data.refreshing}` | Prop `refreshing` là trạng thái đang tải lại. Biểu thức `data.refreshing` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 176 | `remotePushReady={remotePushReady}` | Prop `remotePushReady` là giá trị/biểu thức được truyền vào component. Biểu thức `remotePushReady` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 177 | `registeringPush={registeringPush}` | Prop `registeringPush` là giá trị/biểu thức được truyền vào component. Biểu thức `registeringPush` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 178 | `pushRegistrationError={pushRegistrationError}` | Prop `pushRegistrationError` là giá trị/biểu thức được truyền vào component. Biểu thức `pushRegistrationError` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
 | 179 | `onRefresh={() => data.refresh(true)}` | Gắn callback xử lý thao tác người dùng như nhấn nút, đổi công tắc hoặc kéo làm mới. |
-| 180 | `onTestNotification={testNotification}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 181 | `onTestRemoteNotification={testRemoteNotification}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 182 | `onRegisterPush={registerPush}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 183 | `/>` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 180 | `onTestNotification={testNotification}` | Prop `onTestNotification` là giá trị/biểu thức được truyền vào component. Biểu thức `testNotification` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 181 | `onTestRemoteNotification={testRemoteNotification}` | Prop `onTestRemoteNotification` là giá trị/biểu thức được truyền vào component. Biểu thức `testRemoteNotification` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 182 | `onRegisterPush={registerPush}` | Prop `onRegisterPush` là giá trị/biểu thức được truyền vào component. Biểu thức `registerPush` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 183 | `/>` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `onRegisterPush={registerPush}`; ngữ cảnh liền sau: `);`. |
 | 184 | `);` | Dấu đóng lời gọi hàm, mảng, object hoặc biểu thức JSX; hoàn tất cấu trúc đang mở. |
 | 185 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 186 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 | 187 | `return (` | Trả kết quả khỏi hàm hoặc trả JSX để React hiển thị giao diện. |
-| 188 | `<SafeAreaView style={styles.safeArea}>` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 189 | `<StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 188 | `<SafeAreaView style={styles.safeArea}>` | Bắt đầu hoặc tiếp tục JSX, tức cú pháp mô tả các component và phần tử giao diện React Native. |
+| 189 | `<StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />` | Bắt đầu hoặc tiếp tục JSX, tức cú pháp mô tả các component và phần tử giao diện React Native. |
 | 190 | `<View style={styles.header}>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
 | 191 | `<View style={{ flex: 1 }}>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
 | 192 | `<Text style={styles.eyebrow}>{getGreeting()}</Text>` | Text hiển thị chữ trên màn hình; nội dung nằm giữa thẻ mở và thẻ đóng. |
 | 193 | `<Text style={styles.title}>Khu Vườn Nhỏ</Text>` | Text hiển thị chữ trên màn hình; nội dung nằm giữa thẻ mở và thẻ đóng. |
 | 194 | `</View>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
 | 195 | `<View` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
-| 196 | `style={[` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 197 | `styles.connection,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 198 | `data.connected` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 199 | `? { backgroundColor: COLORS.greenSoft, borderColor: COLORS.greenBorder }` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 200 | `: { backgroundColor: COLORS.amberSoft, borderColor: COLORS.amberBorder }` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 201 | `]}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 202 | `>` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 203 | `<Animated.View` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 204 | `style={[` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 205 | `styles.dot,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 206 | `{` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 207 | `backgroundColor: data.connected ? "#2FA364" : "#D98A22",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 208 | `opacity: data.connected ? pulse : 1` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 196 | `style={[` | Prop `style` là style định dạng bố cục/ngoại hình. Biểu thức `` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 197 | `styles.connection,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `style={[`; ngữ cảnh liền sau: `data.connected`. |
+| 198 | `data.connected` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `styles.connection,`; ngữ cảnh liền sau: `? { backgroundColor: COLORS.greenSoft, borderColor: COLORS.greenBorder }`. |
+| 199 | `? { backgroundColor: COLORS.greenSoft, borderColor: COLORS.greenBorder }` | Dùng toán tử ba ngôi để chọn một trong hai giá trị/giao diện. Điều kiện trước ? đúng thì lấy nhánh giữa; sai thì lấy nhánh sau :. |
+| 200 | `: { backgroundColor: COLORS.amberSoft, borderColor: COLORS.amberBorder }` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `? { backgroundColor: COLORS.greenSoft, borderColor: COLORS.greenBorder }`; ngữ cảnh liền sau: `]}`. |
+| 201 | `]}` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `: { backgroundColor: COLORS.amberSoft, borderColor: COLORS.amberBorder }`; ngữ cảnh liền sau: `>`. |
+| 202 | `>` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `]}`; ngữ cảnh liền sau: `<Animated.View`. |
+| 203 | `<Animated.View` | Bắt đầu hoặc tiếp tục JSX, tức cú pháp mô tả các component và phần tử giao diện React Native. |
+| 204 | `style={[` | Prop `style` là style định dạng bố cục/ngoại hình. Biểu thức `` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 205 | `styles.dot,` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `style={[`; ngữ cảnh liền sau: `{`. |
+| 206 | `{` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `styles.dot,`; ngữ cảnh liền sau: `backgroundColor: data.connected ? "#2FA364" : "#D98A22",`. |
+| 207 | `backgroundColor: data.connected ? "#2FA364" : "#D98A22",` | Thuộc tính object `backgroundColor` thiết lập màu nền với giá trị `data.connected ? "#2FA364" : "#D98A22"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 208 | `opacity: data.connected ? pulse : 1` | Thuộc tính object `opacity` thiết lập giá trị cấu hình với giá trị `data.connected ? pulse : 1`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 209 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 210 | `]}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 211 | `/>` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 210 | `]}` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `}`; ngữ cảnh liền sau: `/>`. |
+| 211 | `/>` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `]}`; ngữ cảnh liền sau: `<Text style={[styles.connectionText, { color: data.connected ? COLORS.greenDark : COLORS.amber }]}>`. |
 | 212 | `<Text style={[styles.connectionText, { color: data.connected ? COLORS.greenDark : COLORS.amber }]}>` | Text hiển thị chữ trên màn hình; nội dung nằm giữa thẻ mở và thẻ đóng. |
-| 213 | `{data.connected ? "LIVE" : "DEMO"}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 213 | `{data.connected ? "LIVE" : "DEMO"}` | Dùng toán tử ba ngôi để chọn một trong hai giá trị/giao diện. Điều kiện trước ? đúng thì lấy nhánh giữa; sai thì lấy nhánh sau :. |
 | 214 | `</Text>` | Text hiển thị chữ trên màn hình; nội dung nằm giữa thẻ mở và thẻ đóng. |
 | 215 | `</View>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
 | 216 | `</View>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
@@ -234,13 +234,13 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 224 | `const showBadge = tab.key === "alerts" && openAlertsCount > 0;` | Khai báo biến. const không cho gán lại; let cho phép thay đổi. Phần bên phải dấu = là giá trị khởi tạo. |
 | 225 | `return (` | Trả kết quả khỏi hàm hoặc trả JSX để React hiển thị giao diện. |
 | 226 | `<Pressable` | Pressable tạo vùng có thể nhấn; onPress quyết định hành động khi người dùng chạm. |
-| 227 | `key={tab.key}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 227 | `key={tab.key}` | Prop `key` là khóa nhận diện phần tử trong danh sách. Biểu thức `tab.key` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
 | 228 | `onPress={() => setActiveTab(tab.key)}` | Gọi hàm cập nhật state; React sẽ cập nhật dữ liệu và render lại phần giao diện liên quan. |
-| 229 | `style={styles.tabButton}` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 230 | `>` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 229 | `style={styles.tabButton}` | Prop `style` là style định dạng bố cục/ngoại hình. Biểu thức `styles.tabButton` được JavaScript tính khi React render; khi dữ liệu liên quan đổi, component nhận prop mới. |
+| 230 | `>` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `style={styles.tabButton}`; ngữ cảnh liền sau: `<View style={[styles.tabIconWrap, selected && styles.tabIconWrapActive]}>`. |
 | 231 | `<View style={[styles.tabIconWrap, selected && styles.tabIconWrapActive]}>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
 | 232 | `<Text style={styles.tabIcon}>{tab.icon}</Text>` | Text hiển thị chữ trên màn hình; nội dung nằm giữa thẻ mở và thẻ đóng. |
-| 233 | `{showBadge ? (` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 233 | `{showBadge ? (` | Dòng này nằm trong phần điều phối giao diện App. Ngữ cảnh liền trước: `<Text style={styles.tabIcon}>{tab.icon}</Text>`; ngữ cảnh liền sau: `<View style={styles.badge}>`. |
 | 234 | `<View style={styles.badge}>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
 | 235 | `<Text style={styles.badgeText}>{openAlertsCount > 9 ? "9+" : openAlertsCount}</Text>` | Text hiển thị chữ trên màn hình; nội dung nằm giữa thẻ mở và thẻ đóng. |
 | 236 | `</View>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
@@ -252,121 +252,121 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 242 | `})}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 243 | `</View>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
 | 244 | `</View>` | View là khối bố cục trong React Native, tương tự container để nhóm các phần tử giao diện. |
-| 245 | `</SafeAreaView>` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 245 | `</SafeAreaView>` | Đóng thẻ JSX </SafeAreaView>; kết thúc component con đã mở trước đó. |
 | 246 | `);` | Dấu đóng lời gọi hàm, mảng, object hoặc biểu thức JSX; hoàn tất cấu trúc đang mở. |
 | 247 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 248 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 | 249 | `const styles = StyleSheet.create({` | Khai báo biến. const không cho gán lại; let cho phép thay đổi. Phần bên phải dấu = là giá trị khởi tạo. |
-| 250 | `safeArea: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 251 | `flex: 1,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 252 | `backgroundColor: COLORS.background,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 250 | `safeArea: {` | Thuộc tính object `safeArea` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 251 | `flex: 1,` | Thuộc tính object `flex` thiết lập giá trị cấu hình với giá trị `1`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 252 | `backgroundColor: COLORS.background,` | Thuộc tính object `backgroundColor` thiết lập màu nền với giá trị `COLORS.background`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 253 | `paddingTop: Platform.OS === "android" ? (StatusBar.currentHeight \\|\\| 0) : 0` | Toán tử bảo vệ truy cập hoặc chọn giá trị dự phòng: optional chaining tránh lỗi khi dữ liệu chưa có; || chọn vế phải khi vế trái falsy. |
 | 254 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 255 | `header: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 256 | `paddingHorizontal: 18,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 257 | `paddingTop: 10,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 258 | `paddingBottom: 12,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 259 | `flexDirection: "row",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 260 | `alignItems: "center",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 261 | `justifyContent: "space-between"` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 255 | `header: {` | Thuộc tính object `header` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 256 | `paddingHorizontal: 18,` | Thuộc tính object `paddingHorizontal` thiết lập giá trị cấu hình với giá trị `18`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 257 | `paddingTop: 10,` | Thuộc tính object `paddingTop` thiết lập giá trị cấu hình với giá trị `10`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 258 | `paddingBottom: 12,` | Thuộc tính object `paddingBottom` thiết lập giá trị cấu hình với giá trị `12`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 259 | `flexDirection: "row",` | Thuộc tính object `flexDirection` thiết lập hướng sắp xếp con với giá trị `"row"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 260 | `alignItems: "center",` | Thuộc tính object `alignItems` thiết lập căn con theo trục phụ với giá trị `"center"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 261 | `justifyContent: "space-between"` | Thuộc tính object `justifyContent` thiết lập phân phối con theo trục chính với giá trị `"space-between"`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 262 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 263 | `eyebrow: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 264 | `color: COLORS.muted,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 265 | `fontSize: 11.5,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 266 | `fontWeight: "700"` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 263 | `eyebrow: {` | Thuộc tính object `eyebrow` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 264 | `color: COLORS.muted,` | Thuộc tính object `color` thiết lập màu chữ với giá trị `COLORS.muted`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 265 | `fontSize: 11.5,` | Thuộc tính object `fontSize` thiết lập cỡ chữ với giá trị `11.5`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 266 | `fontWeight: "700"` | Thuộc tính object `fontWeight` thiết lập độ đậm chữ với giá trị `"700"`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 267 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 268 | `title: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 269 | `color: COLORS.text,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 270 | `fontSize: 22,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 271 | `fontWeight: "900",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 272 | `marginTop: 2,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 273 | `letterSpacing: -0.3` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 268 | `title: {` | Thuộc tính object `title` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 269 | `color: COLORS.text,` | Thuộc tính object `color` thiết lập màu chữ với giá trị `COLORS.text`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 270 | `fontSize: 22,` | Thuộc tính object `fontSize` thiết lập cỡ chữ với giá trị `22`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 271 | `fontWeight: "900",` | Thuộc tính object `fontWeight` thiết lập độ đậm chữ với giá trị `"900"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 272 | `marginTop: 2,` | Thuộc tính object `marginTop` thiết lập giá trị cấu hình với giá trị `2`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 273 | `letterSpacing: -0.3` | Thuộc tính object `letterSpacing` thiết lập giá trị cấu hình với giá trị `-0.3`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 274 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 275 | `connection: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 276 | `flexDirection: "row",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 277 | `alignItems: "center",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 278 | `borderWidth: 1.5,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 279 | `borderRadius: 999,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 280 | `paddingHorizontal: 11,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 281 | `paddingVertical: 7,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 282 | `gap: 6` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 275 | `connection: {` | Thuộc tính object `connection` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 276 | `flexDirection: "row",` | Thuộc tính object `flexDirection` thiết lập hướng sắp xếp con với giá trị `"row"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 277 | `alignItems: "center",` | Thuộc tính object `alignItems` thiết lập căn con theo trục phụ với giá trị `"center"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 278 | `borderWidth: 1.5,` | Thuộc tính object `borderWidth` thiết lập giá trị cấu hình với giá trị `1.5`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 279 | `borderRadius: 999,` | Thuộc tính object `borderRadius` thiết lập độ bo góc với giá trị `999`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 280 | `paddingHorizontal: 11,` | Thuộc tính object `paddingHorizontal` thiết lập giá trị cấu hình với giá trị `11`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 281 | `paddingVertical: 7,` | Thuộc tính object `paddingVertical` thiết lập giá trị cấu hình với giá trị `7`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 282 | `gap: 6` | Thuộc tính object `gap` thiết lập giá trị cấu hình với giá trị `6`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 283 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 284 | `dot: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 285 | `width: 8,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 286 | `height: 8,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 287 | `borderRadius: 4` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 284 | `dot: {` | Thuộc tính object `dot` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 285 | `width: 8,` | Thuộc tính object `width` thiết lập chiều rộng với giá trị `8`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 286 | `height: 8,` | Thuộc tính object `height` thiết lập chiều cao với giá trị `8`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 287 | `borderRadius: 4` | Thuộc tính object `borderRadius` thiết lập độ bo góc với giá trị `4`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 288 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 289 | `connectionText: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 290 | `fontSize: 10.5,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 291 | `fontWeight: "900",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 292 | `letterSpacing: 0.4` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 289 | `connectionText: {` | Thuộc tính object `connectionText` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 290 | `fontSize: 10.5,` | Thuộc tính object `fontSize` thiết lập cỡ chữ với giá trị `10.5`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 291 | `fontWeight: "900",` | Thuộc tính object `fontWeight` thiết lập độ đậm chữ với giá trị `"900"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 292 | `letterSpacing: 0.4` | Thuộc tính object `letterSpacing` thiết lập giá trị cấu hình với giá trị `0.4`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 293 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 294 | `content: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 295 | `flex: 1` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 294 | `content: {` | Thuộc tính object `content` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 295 | `flex: 1` | Thuộc tính object `flex` thiết lập giá trị cấu hình với giá trị `1`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 296 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 297 | `bottomWrap: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 298 | `paddingHorizontal: 12,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 299 | `paddingTop: 4,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 297 | `bottomWrap: {` | Thuộc tính object `bottomWrap` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 298 | `paddingHorizontal: 12,` | Thuộc tính object `paddingHorizontal` thiết lập giá trị cấu hình với giá trị `12`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 299 | `paddingTop: 4,` | Thuộc tính object `paddingTop` thiết lập giá trị cấu hình với giá trị `4`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 300 | `paddingBottom: Platform.OS === "ios" ? 8 : 10,` | Gọi API React Native để định dạng giao diện hoặc xử lý khác biệt giữa Android và iOS. |
-| 301 | `backgroundColor: COLORS.background` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 301 | `backgroundColor: COLORS.background` | Thuộc tính object `backgroundColor` thiết lập màu nền với giá trị `COLORS.background`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 302 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 303 | `bottomNav: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 304 | `flexDirection: "row",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 305 | `backgroundColor: "#FFFFFF",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 306 | `borderRadius: 26,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 307 | `borderWidth: 1.5,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 308 | `borderColor: COLORS.border,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 309 | `paddingVertical: 7,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 310 | `paddingHorizontal: 6` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 303 | `bottomNav: {` | Thuộc tính object `bottomNav` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 304 | `flexDirection: "row",` | Thuộc tính object `flexDirection` thiết lập hướng sắp xếp con với giá trị `"row"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 305 | `backgroundColor: "#FFFFFF",` | Thuộc tính object `backgroundColor` thiết lập màu nền với giá trị `"#FFFFFF"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 306 | `borderRadius: 26,` | Thuộc tính object `borderRadius` thiết lập độ bo góc với giá trị `26`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 307 | `borderWidth: 1.5,` | Thuộc tính object `borderWidth` thiết lập giá trị cấu hình với giá trị `1.5`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 308 | `borderColor: COLORS.border,` | Thuộc tính object `borderColor` thiết lập giá trị cấu hình với giá trị `COLORS.border`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 309 | `paddingVertical: 7,` | Thuộc tính object `paddingVertical` thiết lập giá trị cấu hình với giá trị `7`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 310 | `paddingHorizontal: 6` | Thuộc tính object `paddingHorizontal` thiết lập giá trị cấu hình với giá trị `6`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 311 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 312 | `tabButton: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 313 | `flex: 1,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 314 | `alignItems: "center",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 315 | `justifyContent: "center",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 316 | `gap: 3` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 312 | `tabButton: {` | Thuộc tính object `tabButton` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 313 | `flex: 1,` | Thuộc tính object `flex` thiết lập giá trị cấu hình với giá trị `1`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 314 | `alignItems: "center",` | Thuộc tính object `alignItems` thiết lập căn con theo trục phụ với giá trị `"center"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 315 | `justifyContent: "center",` | Thuộc tính object `justifyContent` thiết lập phân phối con theo trục chính với giá trị `"center"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 316 | `gap: 3` | Thuộc tính object `gap` thiết lập giá trị cấu hình với giá trị `3`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 317 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 318 | `tabIconWrap: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 319 | `width: 44,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 320 | `height: 30,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 321 | `borderRadius: 999,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 322 | `alignItems: "center",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 323 | `justifyContent: "center"` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 318 | `tabIconWrap: {` | Thuộc tính object `tabIconWrap` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 319 | `width: 44,` | Thuộc tính object `width` thiết lập chiều rộng với giá trị `44`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 320 | `height: 30,` | Thuộc tính object `height` thiết lập chiều cao với giá trị `30`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 321 | `borderRadius: 999,` | Thuộc tính object `borderRadius` thiết lập độ bo góc với giá trị `999`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 322 | `alignItems: "center",` | Thuộc tính object `alignItems` thiết lập căn con theo trục phụ với giá trị `"center"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 323 | `justifyContent: "center"` | Thuộc tính object `justifyContent` thiết lập phân phối con theo trục chính với giá trị `"center"`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 324 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 325 | `tabIconWrapActive: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 326 | `backgroundColor: COLORS.greenSoft,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 327 | `borderWidth: 1,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 328 | `borderColor: COLORS.greenBorder` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 325 | `tabIconWrapActive: {` | Thuộc tính object `tabIconWrapActive` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 326 | `backgroundColor: COLORS.greenSoft,` | Thuộc tính object `backgroundColor` thiết lập màu nền với giá trị `COLORS.greenSoft`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 327 | `borderWidth: 1,` | Thuộc tính object `borderWidth` thiết lập giá trị cấu hình với giá trị `1`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 328 | `borderColor: COLORS.greenBorder` | Thuộc tính object `borderColor` thiết lập giá trị cấu hình với giá trị `COLORS.greenBorder`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 329 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 330 | `tabIcon: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 331 | `fontSize: 17` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 330 | `tabIcon: {` | Thuộc tính object `tabIcon` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 331 | `fontSize: 17` | Thuộc tính object `fontSize` thiết lập cỡ chữ với giá trị `17`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 332 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 333 | `tabLabel: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 334 | `color: COLORS.muted,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 335 | `fontSize: 9.5,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 336 | `fontWeight: "700"` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 333 | `tabLabel: {` | Thuộc tính object `tabLabel` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 334 | `color: COLORS.muted,` | Thuộc tính object `color` thiết lập màu chữ với giá trị `COLORS.muted`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 335 | `fontSize: 9.5,` | Thuộc tính object `fontSize` thiết lập cỡ chữ với giá trị `9.5`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 336 | `fontWeight: "700"` | Thuộc tính object `fontWeight` thiết lập độ đậm chữ với giá trị `"700"`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 337 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 338 | `tabLabelActive: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 339 | `color: COLORS.greenDark,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 340 | `fontWeight: "900"` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 338 | `tabLabelActive: {` | Thuộc tính object `tabLabelActive` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 339 | `color: COLORS.greenDark,` | Thuộc tính object `color` thiết lập màu chữ với giá trị `COLORS.greenDark`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 340 | `fontWeight: "900"` | Thuộc tính object `fontWeight` thiết lập độ đậm chữ với giá trị `"900"`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 341 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 342 | `badge: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 343 | `position: "absolute",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 344 | `top: -3,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 345 | `right: 2,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 346 | `minWidth: 16,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 347 | `height: 16,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 348 | `borderRadius: 8,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 349 | `paddingHorizontal: 3,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 350 | `backgroundColor: COLORS.red,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 351 | `borderWidth: 1.5,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 352 | `borderColor: "#FFFFFF",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 353 | `alignItems: "center",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 354 | `justifyContent: "center"` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 342 | `badge: {` | Thuộc tính object `badge` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 343 | `position: "absolute",` | Thuộc tính object `position` thiết lập giá trị cấu hình với giá trị `"absolute"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 344 | `top: -3,` | Thuộc tính object `top` thiết lập giá trị cấu hình với giá trị `-3`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 345 | `right: 2,` | Thuộc tính object `right` thiết lập giá trị cấu hình với giá trị `2`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 346 | `minWidth: 16,` | Thuộc tính object `minWidth` thiết lập giá trị cấu hình với giá trị `16`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 347 | `height: 16,` | Thuộc tính object `height` thiết lập chiều cao với giá trị `16`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 348 | `borderRadius: 8,` | Thuộc tính object `borderRadius` thiết lập độ bo góc với giá trị `8`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 349 | `paddingHorizontal: 3,` | Thuộc tính object `paddingHorizontal` thiết lập giá trị cấu hình với giá trị `3`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 350 | `backgroundColor: COLORS.red,` | Thuộc tính object `backgroundColor` thiết lập màu nền với giá trị `COLORS.red`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 351 | `borderWidth: 1.5,` | Thuộc tính object `borderWidth` thiết lập giá trị cấu hình với giá trị `1.5`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 352 | `borderColor: "#FFFFFF",` | Thuộc tính object `borderColor` thiết lập giá trị cấu hình với giá trị `"#FFFFFF"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 353 | `alignItems: "center",` | Thuộc tính object `alignItems` thiết lập căn con theo trục phụ với giá trị `"center"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 354 | `justifyContent: "center"` | Thuộc tính object `justifyContent` thiết lập phân phối con theo trục chính với giá trị `"center"`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 355 | `},` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 356 | `badgeText: {` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 357 | `color: "#FFFFFF",` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 358 | `fontSize: 8.5,` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
-| 359 | `fontWeight: "900"` | Dòng này là một phần của component React Native; nội dung/cú pháp được hiểu cùng các dòng liền kề, quyết định dữ liệu, giao diện hoặc hành vi tương tác. |
+| 356 | `badgeText: {` | Thuộc tính object `badgeText` thiết lập giá trị cấu hình với giá trị `{`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 357 | `color: "#FFFFFF",` | Thuộc tính object `color` thiết lập màu chữ với giá trị `"#FFFFFF"`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 358 | `fontSize: 8.5,` | Thuộc tính object `fontSize` thiết lập cỡ chữ với giá trị `8.5`. Dấu phẩy kết thúc thuộc tính này trong object. |
+| 359 | `fontWeight: "900"` | Thuộc tính object `fontWeight` thiết lập độ đậm chữ với giá trị `"900"`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 360 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 361 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 362 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
