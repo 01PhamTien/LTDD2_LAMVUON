@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/app.js`
 - SHA nguồn: `602e3cf035742a43e4db9f4714e0139ba54b4b0e`
-- Số dòng nguồn: 48
+- Số dòng nguồn: 47
 
 # Giải thích từng dòng: backend/src/app.js
 
@@ -60,6 +60,5 @@ File này cấu hình ứng dụng Express. Hãy hình dung Express là quầy t
 
 Request từ Mobile đi qua middleware theo thứ tự: tắt ETag → đặt Cache-Control → Helmet → CORS → đọc JSON → Morgan → route tương ứng. Nếu không route nào khớp thì trả 404. Nếu route ném lỗi/chuyển lỗi thì middleware cuối tạo JSON lỗi.
 
-| 48 | *(dòng trống cuối file)* | Dòng trống cuối file: không chạy lệnh; chỉ là dòng định dạng kết thúc file. |
 
-**Đã giải thích 48 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 47 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
