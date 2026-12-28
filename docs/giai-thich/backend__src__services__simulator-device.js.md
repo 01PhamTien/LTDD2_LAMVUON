@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/services/simulator-device.js`
 - SHA nguồn: `8efa1ef4e5e0f6e041eef19dd1bcf2787ff22c88`
-- Số dòng nguồn: 41
+- Số dòng nguồn: 40
 
 # Giải thích từng dòng: simulator-device.js
 
