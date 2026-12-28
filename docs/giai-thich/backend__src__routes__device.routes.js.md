@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/routes/device.routes.js`
 - SHA nguồn: `bee7da591710c1b252cf7740a8acf0b80e0aa008`
-- Số dòng nguồn: 67
+- Số dòng nguồn: 66
 
 # Giải thích từng dòng: device.routes.js
 
