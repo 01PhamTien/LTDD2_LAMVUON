@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/routes/telemetry.routes.js`
 - SHA nguồn: `9c2c08c684dc73be43d78939f10939612858e0a5`
-- Số dòng nguồn: 16
+- Số dòng nguồn: 15
 
 # Giải thích từng dòng: telemetry.routes.js
 
