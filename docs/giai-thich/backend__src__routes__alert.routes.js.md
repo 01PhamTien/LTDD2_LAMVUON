@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/routes/alert.routes.js`
 - SHA nguồn: `f10211a7b980c2da7844796569ef2da181d890dd`
-- Số dòng nguồn: 27
+- Số dòng nguồn: 26
 
 # Giải thích từng dòng: alert.routes.js
 
