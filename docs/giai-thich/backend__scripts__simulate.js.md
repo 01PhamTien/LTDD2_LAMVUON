@@ -28,19 +28,19 @@ File này chạy thiết bị giả lập bằng Node.js. Nó tạo số đo c�
 | 18 | `let mqttWaitLogged = false;` | Khai báo biến có thể gán lại bằng let; dùng cho trạng thái thay đổi trong quá trình chạy. |
 | 19 | *(dòng trống)* | Dòng trống dùng để phân tách các khối logic, không thực thi lệnh. |
 | 20 | `const mqttClient = env.mqttUrl ? mqtt.connect(env.mqttUrl, {` | Khai báo hằng bằng const; giá trị không thể gán lại. Phần bên phải dấu = là giá trị khởi tạo. |
-| 21 | `  username: env.mqttUsername \\|\\| undefined,` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 22 | `  password: env.mqttPassword \\|\\| undefined,` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 23 | `  reconnectPeriod: 5000,` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 24 | `  connectTimeout: 10000,` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 25 | `  will: {` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 21 | `  username: env.mqttUsername \\ | Dòng này cấu hình luồng simulator. Dòng trước: `const mqttClient = env.mqttUrl ? mqtt.connect(env.mqttUrl, {`; dòng sau: `password: env.mqttPassword \|\| undefined,`. |
+| 22 | `  password: env.mqttPassword \\ | Dòng này cấu hình luồng simulator. Dòng trước: `username: env.mqttUsername \|\| undefined,`; dòng sau: `reconnectPeriod: 5000,`. |
+| 23 | `  reconnectPeriod: 5000,` | Dòng này cấu hình luồng simulator. Dòng trước: `password: env.mqttPassword \|\| undefined,`; dòng sau: `connectTimeout: 10000,`. |
+| 24 | `  connectTimeout: 10000,` | Dòng này cấu hình luồng simulator. Dòng trước: `reconnectPeriod: 5000,`; dòng sau: `will: {`. |
+| 25 | `  will: {` | Dòng này cấu hình luồng simulator. Dòng trước: `connectTimeout: 10000,`; dòng sau: `topic: statusTopic,`. |
 | 26 | `    topic: statusTopic,` | Liên quan đến gói status: thông báo online/offline và trạng thái bơm/quạt. |
 | 27 | `    payload: JSON.stringify(createDeviceStatus({` | Chuyển object JavaScript thành chuỗi JSON để truyền qua mạng. |
 | 28 | `      farmId, deviceId, state: deviceState, online: false` | Đọc hoặc cập nhật trạng thái thiết bị giả lập (bơm/quạt); đây chỉ là trạng thái trong Node.js, không phải GPIO thật. |
-| 29 | `    })),` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 30 | `    qos: 1,` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 31 | `    retain: true` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 29 | `    })),` | Dấu đóng khối điều kiện, hàm, callback hoặc object được mở ở phía trên. |
+| 30 | `    qos: 1,` | Dòng này cấu hình luồng simulator. Dòng trước: `})),`; dòng sau: `retain: true`. |
+| 31 | `    retain: true` | Dòng này cấu hình luồng simulator. Dòng trước: `qos: 1,`; dòng sau: `}`. |
 | 32 | `  }` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
-| 33 | `}) : null;` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 33 | `}) : null;` | Dấu đóng khối điều kiện, hàm, callback hoặc object được mở ở phía trên. |
 | 34 | *(dòng trống)* | Dòng trống dùng để phân tách các khối logic, không thực thi lệnh. |
 | 35 | `function publishStatus() {` | Khai báo hàm có tên; phần trong ngoặc là tham số, thân hàm nằm giữa { và }. Hàm chỉ chạy khi được gọi. |
 | 36 | `  if (!mqttClient?.connected) return;` | Câu lệnh điều kiện: chỉ chạy khối bên trong khi biểu thức trong ngoặc tròn đúng (true). |
@@ -64,7 +64,7 @@ File này chạy thiết bị giả lập bằng Node.js. Nó tạo số đo c�
 | 54 | `        return;` | return kết thúc hàm hiện tại; nếu có biểu thức phía sau thì trả kết quả đó cho nơi gọi. |
 | 55 | `      }` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
 | 56 | `      console.log("[Simulator] Dang lang nghe lenh: " + controlTopic);` | Ghi log ra terminal để theo dõi hoạt động hoặc lỗi khi chạy simulator. |
-| 57 | `      publishStatus();` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 57 | `      publishStatus();` | Dòng này cấu hình luồng simulator. Dòng trước: `console.log("[Simulator] Dang lang nghe lenh: " + controlTopic);`; dòng sau: `});`. |
 | 58 | `    });` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
 | 59 | `  });` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
 | 60 | *(dòng trống)* | Dòng trống dùng để phân tách các khối logic, không thực thi lệnh. |
@@ -88,7 +88,7 @@ File này chạy thiết bị giả lập bằng Node.js. Nó tạo số đo c�
 | 78 | `      deviceState.pumpOn = nextState.pumpOn;` | Đọc hoặc cập nhật trạng thái thiết bị giả lập (bơm/quạt); đây chỉ là trạng thái trong Node.js, không phải GPIO thật. |
 | 79 | `      deviceState.fanOn = nextState.fanOn;` | Đọc hoặc cập nhật trạng thái thiết bị giả lập (bơm/quạt); đây chỉ là trạng thái trong Node.js, không phải GPIO thật. |
 | 80 | `      console.log("[Simulator] Da thuc thi lenh " + (command.commandId \\|\\| "khong-co-id"));` | Ghi log ra terminal để theo dõi hoạt động hoặc lỗi khi chạy simulator. |
-| 81 | `      publishStatus();` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 81 | `      publishStatus();` | Dòng này cấu hình luồng simulator. Dòng trước: `console.log("[Simulator] Da thuc thi lenh " + (command.commandId \|\| "khong-co-id"));`; dòng sau: `} catch (error) {`. |
 | 82 | `    } catch (error) {` | Khối catch nhận đối tượng lỗi nếu phần try thất bại; error.message là nội dung lỗi. |
 | 83 | `      console.error("[Simulator] Khong doc duoc lenh control:", error.message);` | Ghi log ra terminal để theo dõi hoạt động hoặc lỗi khi chạy simulator. |
 | 84 | `    }` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
@@ -100,21 +100,21 @@ File này chạy thiết bị giả lập bằng Node.js. Nó tạo số đo c�
 | 90 | `function buildTelemetry() {` | Khai báo hàm có tên; phần trong ngoặc là tham số, thân hàm nằm giữa { và }. Hàm chỉ chạy khi được gọi. |
 | 91 | `  const scenario = requestedScenario === "auto"` | Khai báo hằng bằng const; giá trị không thể gán lại. Phần bên phải dấu = là giá trị khởi tạo. |
 | 92 | `    ? scenarios[Math.floor(tick / 10) % scenarios.length]` | Chọn hoặc kiểm tra kịch bản mô phỏng như bình thường, nhiệt độ cao, đất khô, lửa hoặc chuyển động. |
-| 93 | `    : requestedScenario;` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 93 | `    : requestedScenario;` | Dòng này cấu hình luồng simulator. Dòng trước: `? scenarios[Math.floor(tick / 10) % scenarios.length]`; dòng sau: `const data = {`. |
 | 94 | `  const data = {` | Khai báo hằng bằng const; giá trị không thể gán lại. Phần bên phải dấu = là giá trị khởi tạo. |
-| 95 | `    schemaVersion: 1,` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 95 | `    schemaVersion: 1,` | Dòng này cấu hình luồng simulator. Dòng trước: `const data = {`; dòng sau: `farmId,`. |
 | 96 | `    farmId,` | Gắn định danh nông trại/thiết bị để message được định tuyến và phân biệt đúng thiết bị. |
 | 97 | `    deviceId,` | Gắn định danh nông trại/thiết bị để message được định tuyến và phân biệt đúng thiết bị. |
-| 98 | `    source: "simulator",` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 99 | `    temperature: Number((27 + Math.sin(tick / 4) * 2).toFixed(1)),` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 100 | `    humidity: Math.round(62 + Math.cos(tick / 5) * 5),` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 101 | `    soilMoisture: Number((48 + Math.sin(tick / 7) * 8).toFixed(1)),` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 102 | `    flameDetected: false,` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 103 | `    motionDetected: false,` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 98 | `    source: "simulator",` | Dòng này cấu hình luồng simulator. Dòng trước: `deviceId,`; dòng sau: `temperature: Number((27 + Math.sin(tick / 4) * 2).toFixed(1)),`. |
+| 99 | `    temperature: Number((27 + Math.sin(tick / 4) * 2).toFixed(1)),` | Dòng này cấu hình luồng simulator. Dòng trước: `source: "simulator",`; dòng sau: `humidity: Math.round(62 + Math.cos(tick / 5) * 5),`. |
+| 100 | `    humidity: Math.round(62 + Math.cos(tick / 5) * 5),` | Dòng này cấu hình luồng simulator. Dòng trước: `temperature: Number((27 + Math.sin(tick / 4) * 2).toFixed(1)),`; dòng sau: `soilMoisture: Number((48 + Math.sin(tick / 7) * 8).toFixed(1)),`. |
+| 101 | `    soilMoisture: Number((48 + Math.sin(tick / 7) * 8).toFixed(1)),` | Dòng này cấu hình luồng simulator. Dòng trước: `humidity: Math.round(62 + Math.cos(tick / 5) * 5),`; dòng sau: `flameDetected: false,`. |
+| 102 | `    flameDetected: false,` | Dòng này cấu hình luồng simulator. Dòng trước: `soilMoisture: Number((48 + Math.sin(tick / 7) * 8).toFixed(1)),`; dòng sau: `motionDetected: false,`. |
+| 103 | `    motionDetected: false,` | Dòng này cấu hình luồng simulator. Dòng trước: `flameDetected: false,`; dòng sau: `pumpOn: deviceState.pumpOn,`. |
 | 104 | `    pumpOn: deviceState.pumpOn,` | Đọc hoặc cập nhật trạng thái thiết bị giả lập (bơm/quạt); đây chỉ là trạng thái trong Node.js, không phải GPIO thật. |
 | 105 | `    fanOn: deviceState.fanOn,` | Đọc hoặc cập nhật trạng thái thiết bị giả lập (bơm/quạt); đây chỉ là trạng thái trong Node.js, không phải GPIO thật. |
 | 106 | `    recordedAt: new Date().toISOString()` | Tạo đối tượng ngày giờ hiện tại hoặc từ giá trị thời gian được truyền vào. |
-| 107 | `  };` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 107 | `  };` | Dấu đóng khối điều kiện, hàm, callback hoặc object được mở ở phía trên. |
 | 108 | `  if (scenario === "high-temperature") data.temperature = 39;` | Câu lệnh điều kiện: chỉ chạy khối bên trong khi biểu thức trong ngoặc tròn đúng (true). |
 | 109 | `  if (scenario === "dry-soil") data.soilMoisture = 12;` | Câu lệnh điều kiện: chỉ chạy khối bên trong khi biểu thức trong ngoặc tròn đúng (true). |
 | 110 | `  if (scenario === "fire") data.flameDetected = true;` | Câu lệnh điều kiện: chỉ chạy khối bên trong khi biểu thức trong ngoặc tròn đúng (true). |
@@ -140,8 +140,8 @@ File này chạy thiết bị giả lập bằng Node.js. Nó tạo số đo c�
 | 130 | `  }` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
 | 131 | *(dòng trống)* | Dòng trống dùng để phân tách các khối logic, không thực thi lệnh. |
 | 132 | `  const response = await fetch(env.simulatorApiUrl, {` | Khai báo hằng bằng const; giá trị không thể gán lại. Phần bên phải dấu = là giá trị khởi tạo. |
-| 133 | `    method: "POST",` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
-| 134 | `    headers: { "Content-Type": "application/json" },` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 133 | `    method: "POST",` | Dòng này cấu hình luồng simulator. Dòng trước: `const response = await fetch(env.simulatorApiUrl, {`; dòng sau: `headers: { "Content-Type": "application/json" },`. |
+| 134 | `    headers: { "Content-Type": "application/json" },` | Dòng này cấu hình luồng simulator. Dòng trước: `method: "POST",`; dòng sau: `body: JSON.stringify(data)`. |
 | 135 | `    body: JSON.stringify(data)` | Chuyển object JavaScript thành chuỗi JSON để truyền qua mạng. |
 | 136 | `  });` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
 | 137 | `  if (!response.ok) {` | Câu lệnh điều kiện: chỉ chạy khối bên trong khi biểu thức trong ngoặc tròn đúng (true). |
@@ -154,13 +154,13 @@ File này chạy thiết bị giả lập bằng Node.js. Nó tạo số đo c�
 | 144 | `console.log("[Simulator] Bat dau. Kich ban: " + requestedScenario + ". Chu ky: " + interval + "ms.");` | Ghi log ra terminal để theo dõi hoạt động hoặc lỗi khi chạy simulator. |
 | 145 | `console.log(mqttClient` | Ghi log ra terminal để theo dõi hoạt động hoặc lỗi khi chạy simulator. |
 | 146 | `  ? "[Simulator] Che do MQTT: publish telemetry va subscribe control/status."` | Liên quan đến gói telemetry: dữ liệu cảm biến được gửi tới Backend. |
-| 147 | `  : "[Simulator] Che do HTTP: chua cau hinh MQTT_URL, lenh duoc mo phong boi Backend.");` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 147 | `  : "[Simulator] Che do HTTP: chua cau hinh MQTT_URL, lenh duoc mo phong boi Backend.");` | Dòng này cấu hình luồng simulator. Dòng trước: `? "[Simulator] Che do MQTT: publish telemetry va subscribe control/status."`; dòng sau: ``. |
 | 148 | *(dòng trống)* | Dòng trống dùng để phân tách các khối logic, không thực thi lệnh. |
 | 149 | `await sendTelemetry(buildTelemetry());` | await chờ Promise hoàn tất trước khi chạy tiếp trong hàm async. |
 | 150 | `const timer = setInterval(() => {` | Biểu thức/hàm mũi tên (arrow function). Nó được truyền làm callback hoặc gán vào biến để chạy khi sự kiện xảy ra. |
 | 151 | `  tick += 1;` | Khởi tạo hoặc cập nhật biến đếm/trạng thái bằng số. |
 | 152 | `  sendTelemetry(buildTelemetry()).catch((error) => console.error("[Simulator]", error.message));` | Biểu thức/hàm mũi tên (arrow function). Nó được truyền làm callback hoặc gán vào biến để chạy khi sự kiện xảy ra. |
-| 153 | `}, interval);` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 153 | `}, interval);` | Dấu đóng khối điều kiện, hàm, callback hoặc object được mở ở phía trên. |
 | 154 | *(dòng trống)* | Dòng trống dùng để phân tách các khối logic, không thực thi lệnh. |
 | 155 | `async function shutdown() {` | Khai báo hàm có tên; phần trong ngoặc là tham số, thân hàm nằm giữa { và }. Hàm chỉ chạy khi được gọi. |
 | 156 | `  if (stopping) return;` | Câu lệnh điều kiện: chỉ chạy khối bên trong khi biểu thức trong ngoặc tròn đúng (true). |
@@ -179,7 +179,7 @@ File này chạy thiết bị giả lập bằng Node.js. Nó tạo số đo c�
 | 169 | `  }` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
 | 170 | *(dòng trống)* | Dòng trống dùng để phân tách các khối logic, không thực thi lệnh. |
 | 171 | `  if (mqttClient) mqttClient.end();` | Câu lệnh điều kiện: chỉ chạy khối bên trong khi biểu thức trong ngoặc tròn đúng (true). |
-| 172 | `  process.exit(0);` | Dòng này là một phần của luồng simulator; xem tên biến/phương thức và các dòng liền kề để hiểu dữ liệu được cấu hình, biến đổi hoặc chuyển tiếp. |
+| 172 | `  process.exit(0);` | Dòng này cấu hình luồng simulator. Dòng trước: `if (mqttClient) mqttClient.end();`; dòng sau: `}`. |
 | 173 | `}` | Dấu cú pháp mở/đóng khối hoặc lời gọi hàm; xác định phạm vi lệnh được thực thi. |
 | 174 | *(dòng trống)* | Dòng trống dùng để phân tách các khối logic, không thực thi lệnh. |
 | 175 | `process.on("SIGINT", shutdown);` | Đăng ký listener để khi tiến trình nhận tín hiệu hệ điều hành thì gọi hàm xử lý tương ứng. |
