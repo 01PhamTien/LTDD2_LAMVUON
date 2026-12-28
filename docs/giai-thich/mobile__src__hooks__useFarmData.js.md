@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/hooks/useFarmData.js`
 - SHA nguồn: `57c4d88315fde3f5d9aa393468e44cf47d5b68d2`
-- Số dòng nguồn: 75
+- Số dòng nguồn: 74
 
 # Giải thích từng dòng: mobile/src/hooks/useFarmData.js
 
@@ -92,6 +92,5 @@
 - **Promise.all:** chạy nhiều request đồng thời; chỉ thành công khi tất cả Promise thành công.
 - **async/await:** viết code bất đồng bộ theo cách dễ đọc hơn chuỗi .then().
 
-| 75 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file. |
 
-**Đã giải thích 75 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 74 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
