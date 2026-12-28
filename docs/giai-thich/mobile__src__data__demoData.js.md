@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/data/demoData.js`
 - SHA nguồn: `66778d4ad256a7db4c901c160d788e3a78b9f6ae`
-- Số dòng nguồn: 54
+- Số dòng nguồn: 53
 
 # Giải thích từng dòng: mobile/src/data/demoData.js
 
@@ -61,6 +61,5 @@ File này tạo dữ liệu giả để giao diện vẫn có thứ hiển thị
 | 51 | \`  openAlertCount: 1,\` | Tổng số cảnh báo đang mở trong demo là 1. |
 | 52 | \`  recentAlerts: demoAlerts.filter((item) => item.status === "open")\` | Lọc mảng demoAlerts, chỉ giữ cảnh báo có status open. |
 | 53 | \`};\` | Đóng object demoOverview. |
-| 54 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
-**Đã giải thích 54 dòng theo phiên bản nguồn.**
+**Đã giải thích 53 dòng theo phiên bản nguồn.**
