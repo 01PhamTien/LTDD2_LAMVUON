@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/services/mqtt.service.js`
 - SHA nguồn: `8deb5f1760262d7528090e48fec000048ba898f3`
-- Số dòng nguồn: 108
+- Số dòng nguồn: 107
 
 # Giải thích từng dòng: backend/src/services/mqtt.service.js
 
@@ -120,6 +120,5 @@
 
 ESP32 publish telemetry → broker chuyển message cho Backend → Backend tách topic, đọc JSON → kiểm tra farm/device → gọi ingestTelemetry → lưu số đo và cảnh báo. Khi App gửi lệnh, Backend gọi publishControl để gửi message đến topic control của đúng thiết bị.
 
-| 108 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file. |
 
-**Đã giải thích 108 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 107 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
