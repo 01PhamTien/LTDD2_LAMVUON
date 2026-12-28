@@ -1,6 +1,6 @@
 - File nguồn: `backend/test/env.test.js`
 - SHA nguồn: `5c23cfd644aa541cbbaaf13f263898d5020fbd17`
-- Số dòng nguồn: 17
+- Số dòng nguồn: 16
 
 # Giải thích từng dòng: backend/test/env.test.js
 
@@ -24,6 +24,5 @@
 | 14 | `const { env } = await import("../src/config/env.js?production-enabled");` | Khai báo hằng const; phần bên phải tạo dữ liệu đầu vào hoặc cấu hình được dùng ở các bước sau. |
 | 15 | `assert.equal(env.allowHttpIngest, true);` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 16 | `});` | Dấu cú pháp mở/đóng object, array hoặc nhóm cấu hình; xác định phạm vi các thuộc tính con. |
-| 17 | *(dòng trống)* | Dòng trống dùng để phân tách khối; không thực thi logic. |
 
 **Đã lập mục giải thích cho 17 dòng vật lý.**
