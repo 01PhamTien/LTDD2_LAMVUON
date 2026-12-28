@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/config/database.js`
 - SHA nguồn: `23d2ec4c9d3aef1c6be2238ba2f0f87667f1d405`
-- Số dòng nguồn: 19
+- Số dòng nguồn: 18
 
 # Giải thích từng dòng: database.js
 
@@ -24,6 +24,5 @@
 | 16 | \`    return false;\` | Báo kết nối thất bại bằng false, nhưng không làm server dừng ngay. |
 | 17 | \`  }\` | Đóng khối catch/try. |
 | 18 | \`}\` | Đóng hàm connectDatabase. |
-| 19 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
 **Lưu ý:** in-memory store chỉ giữ dữ liệu trong RAM; khởi động lại Backend có thể mất dữ liệu. MongoDB mới là nơi lưu bền vững.
