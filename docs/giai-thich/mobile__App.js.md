@@ -1,6 +1,6 @@
 - File nguồn: `mobile/App.js`
 - SHA nguồn: `45cfe87b2272c71267f033afd239d1a669676cb2`
-- Số dòng nguồn: 362
+- Số dòng nguồn: 361
 
 # Hướng dẫn đọc từng dòng: mobile/App.js
 
@@ -369,6 +369,5 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 359 | `fontWeight: "900"` | Thuộc tính object `fontWeight` thiết lập độ đậm chữ với giá trị `"900"`. Dấu phẩy kết thúc thuộc tính này trong object. |
 | 360 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 361 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 362 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 
 **Đã tạo mục giải thích cho 362 dòng vật lý.** Với dòng JSX phức tạp, hãy đọc thêm props và component con ở các file tương ứng; bảng giải thích dòng này là hướng dẫn đọc cú pháp theo ngữ cảnh.
