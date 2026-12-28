@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/services/telemetry.service.js`
 - SHA nguồn: `6dcaec896bdb84f05e40c3466dcb40cc0d388851`
-- Số dòng nguồn: 83
+- Số dòng nguồn: 82
 
 # Giải thích từng dòng: backend/src/services/telemetry.service.js
 
@@ -91,6 +91,5 @@
 | 81 | \`  return { reading, device, alerts };\` | Trả object gồm bản ghi cảm biến, trạng thái thiết bị và danh sách cảnh báo. Route hoặc MQTT listener có thể dùng kết quả này. |
 | 82 | \`}\` | Đóng hàm ingestTelemetry. |
 
-| 83 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file. |
 
-**Đã giải thích 83 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 82 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
