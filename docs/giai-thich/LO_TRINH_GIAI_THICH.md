@@ -225,3 +225,15 @@ Các file dưới đây có bảng theo từng dòng nguồn, giải thích phâ
 - Đây là kiểm tra độ khớp và chất lượng mô tả trong tài liệu, không phải chứng nhận ứng dụng đã chạy qua toàn bộ kiểm thử hay biên dịch trên thiết bị.
 
 **Trạng thái:** Đã rà soát độ phủ và thông tin nguồn của 40/40 file JavaScript/JSX. Tài liệu đã được làm rõ các đoạn JSX/style có mô tả chung chung. Khi có thay đổi code, cần chạy lại quy trình đối chiếu.
+
+
+## Kết quả kiểm tra đối chiếu dòng — 2026-12-28
+
+- [x] 40/40 file JavaScript/JSX có tài liệu.
+- [x] 40/40 tài liệu có số dòng nguồn đã chuẩn hóa theo dòng thực tế (không tính dòng rỗng ảo do ký tự newline cuối file).
+- [x] 40/40 bảng có số thứ tự liên tục từ 1 đến dòng cuối, không thiếu số dòng trong bảng.
+- [x] Đã kiểm tra SHA nguồn trong tài liệu khớp file nguồn trên nhánh \`giai-thich\`.
+- [x] Đã rà soát và thay các câu mô tả placeholder chung chung trong App.js, ui.js, các Screen và simulator.js bằng giải thích prop/cú pháp/ngữ cảnh cụ thể.
+- [x] Đã cập nhật bài học chuyên sâu cho JavaScript, App, các Screen và UI components.
+
+**Kết quả:** hoàn tất rà soát đối chiếu tài liệu theo từng dòng cho phạm vi 40 file JS/JSX. Việc này xác nhận độ phủ và độ khớp phiên bản/số dòng; nó không thay thế việc chạy test phần mềm hoặc kiểm thử phần cứng.
