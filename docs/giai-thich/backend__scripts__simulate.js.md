@@ -1,6 +1,6 @@
 - File nguồn: `backend/scripts/simulate.js`
 - SHA nguồn: `5561f4e6432fca627418df1484aeefb1417a8fc6`
-- Số dòng nguồn: 177
+- Số dòng nguồn: 176
 
 # Giải thích từng dòng: backend/scripts/simulate.js
 
@@ -184,7 +184,6 @@ Simulator tạo thiết bị giả bằng Node.js. Nó tạo telemetry, nhận l
 | 174 | *(dòng trống)* | Dòng trống để phân cách các khối cấu hình/logic; không chạy lệnh. |
 | 175 | `process.on("SIGINT", shutdown);` | Đăng ký listener cho tín hiệu hệ điều hành. Khi nhận SIGINT/SIGTERM, callback gọi shutdown để dừng timer và đóng kết nối. |
 | 176 | `process.on("SIGTERM", shutdown);` | Đăng ký listener cho tín hiệu hệ điều hành. Khi nhận SIGINT/SIGTERM, callback gọi shutdown để dừng timer và đóng kết nối. |
-| 177 | *(dòng trống)* | Dòng trống để phân cách các khối cấu hình/logic; không chạy lệnh. |
 
 ## Luồng chạy
 1. Đọc cấu hình và kịch bản từ biến môi trường/tham số dòng lệnh.
@@ -193,4 +192,4 @@ Simulator tạo thiết bị giả bằng Node.js. Nó tạo telemetry, nhận l
 4. Nhận lệnh control, cập nhật state giả và phản hồi status.
 5. Khi dừng, gửi offline và đóng client/timer.
 
-**Đã đối chiếu đủ 177 dòng vật lý của phiên bản nguồn.**
+**Đã đối chiếu đủ 176 dòng vật lý của phiên bản nguồn.**
