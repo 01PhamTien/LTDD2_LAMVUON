@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/screens/SensorsScreen.js`
 - SHA nguồn: `393fd50446c8db52c4db97771828d3ef44aa4641`
-- Số dòng nguồn: 289
+- Số dòng nguồn: 288
 
 # Hướng dẫn đọc từng dòng: mobile/src/screens/SensorsScreen.js
 
@@ -296,6 +296,5 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 286 | `gap: 6` | Thuộc tính style `gap` điều chỉnh khoảng cách giữa phần tử con; giá trị hiện tại là `6`. React Native dùng thuộc tính này để bố trí hoặc trang trí phần tử giao diện. |
 | 287 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 288 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 289 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 
 **Đã tạo mục giải thích cho 289 dòng vật lý.** Với dòng JSX phức tạp, hãy đọc thêm props và component con ở các file tương ứng; bảng giải thích dòng này là hướng dẫn đọc cú pháp theo ngữ cảnh.
