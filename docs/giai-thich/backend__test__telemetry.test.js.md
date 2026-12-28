@@ -1,6 +1,6 @@
 - File nguồn: `backend/test/telemetry.test.js`
 - SHA nguồn: `1757a57e66777dc3dc518351c258a88c840ca970`
-- Số dòng nguồn: 36
+- Số dòng nguồn: 35
 
 # Giải thích từng dòng: backend/test/telemetry.test.js
 
@@ -43,6 +43,5 @@
 | 33 | `const result = validateTelemetry({ ...validPayload, schemaVersion: 2 });` | Khai báo hằng const; phần bên phải tạo dữ liệu đầu vào hoặc cấu hình được dùng ở các bước sau. |
 | 34 | `assert.equal(result.valid, false);` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 35 | `});` | Dấu cú pháp mở/đóng object, array hoặc nhóm cấu hình; xác định phạm vi các thuộc tính con. |
-| 36 | *(dòng trống)* | Dòng trống dùng để phân tách khối; không thực thi logic. |
 
 **Đã lập mục giải thích cho 36 dòng vật lý.**
