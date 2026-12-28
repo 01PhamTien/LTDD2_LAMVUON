@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/config/env.js`
 - SHA nguồn: `84da5d12b38a16875abf36efb290c7f64a19f72a`
-- Số dòng nguồn: 34
+- Số dòng nguồn: 33
 
 # Giải thích từng dòng: backend/src/config/env.js
 
@@ -46,6 +46,5 @@ File này đọc biến môi trường và gom chúng thành một đối tượ
 
 Nếu .env có \`PORT=4000\`, \`nodeEnv\` là development và \`port\` thành số 4000. Nếu không có PORT, Backend dùng 3000. Nếu \`ALLOW_HTTP_INGEST\` không được đặt trong production, HTTP ingest tự tắt theo nhánh mặc định.
 
-| 34 | *(dòng trống cuối file)* | Dòng trống cuối file: không thực thi lệnh; chỉ kết thúc file. |
 
-**Đã giải thích 34 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 33 dòng vật lý, bao gồm dòng trống cuối file, của phiên bản nguồn được ghi trong tiêu đề.**
