@@ -1,6 +1,6 @@
 - File nguồn: `mobile/app.config.js`
 - SHA nguồn: `19bb239f8235378dc78aa7facdbf1d3289db1b05`
-- Số dòng nguồn: 14
+- Số dòng nguồn: 13
 
 # Giải thích từng dòng: mobile/app.config.js
 
@@ -21,6 +21,5 @@ File này khai báo cấu hình build/runtime. Các dòng không phải JavaScri
 | 11 | `googleServicesFile: process.env.GOOGLE_SERVICES_JSON \\|\\| "./google-services.json"` | Thuộc tính cấu hình dùng bởi Expo hoặc Docker; ý nghĩa phụ thuộc nhóm cấu hình chứa nó. |
 | 12 | `}` | Dấu cú pháp mở/đóng object, mảng hoặc lời gọi; xác định phạm vi cấu hình. |
 | 13 | `});` | Dấu cú pháp mở/đóng object, mảng hoặc lời gọi; xác định phạm vi cấu hình. |
-| 14 | *(dòng trống)* | Dòng trống để phân tách cấu hình. |
 
 **Đã lập mục giải thích cho 14 dòng vật lý.**
