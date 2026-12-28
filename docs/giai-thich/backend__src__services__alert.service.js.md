@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/services/alert.service.js`
 - SHA nguồn: `65fd8eb9779689c5d8813ebf2ea77986aa8e217e`
-- Số dòng nguồn: 45
+- Số dòng nguồn: 44
 
 # Giải thích từng dòng: alert.service.js
 
@@ -52,6 +52,5 @@ File này đọc dữ liệu cảm biến, so sánh với ngưỡng cài đặt 
 | 42 | \`  }\` | Đóng vòng lặp candidates. |
 | 43 | \`  return created;\` | Trả mảng các cảnh báo mới tạo; cảnh báo bị cooldown bỏ qua không nằm trong mảng. |
 | 44 | \`}\` | Đóng hàm processTelemetryAlerts. |
-| 45 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
-**Đã giải thích 45 dòng theo phiên bản nguồn được ghi trong tiêu đề.**
+**Đã giải thích 44 dòng theo phiên bản nguồn được ghi trong tiêu đề.**
