@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/screens/SettingsScreen.js`
 - SHA nguồn: `c714579e7d0b6a6b2473e978365e033e051b8065`
-- Số dòng nguồn: 216
+- Số dòng nguồn: 215
 
 # Hướng dẫn đọc từng dòng: mobile/src/screens/SettingsScreen.js
 
@@ -223,6 +223,5 @@ Tài liệu đi theo đúng thứ tự file nguồn. Các thuật ngữ quan tr�
 | 213 | `marginTop: 3` | Thuộc tính style `marginTop` điều chỉnh khoảng cách phía trên; giá trị hiện tại là `3`. React Native dùng thuộc tính này để bố trí hoặc trang trí phần tử giao diện. |
 | 214 | `}` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
 | 215 | `});` | Dấu đóng khối/object/component; kết thúc phạm vi cú pháp bắt đầu ở các dòng phía trên. |
-| 216 | *(dòng trống)* | Dòng trống để tách các phần; không chạy lệnh. |
 
 **Đã tạo mục giải thích cho 216 dòng vật lý.** Với dòng JSX phức tạp, hãy đọc thêm props và component con ở các file tương ứng; bảng giải thích dòng này là hướng dẫn đọc cú pháp theo ngữ cảnh.
