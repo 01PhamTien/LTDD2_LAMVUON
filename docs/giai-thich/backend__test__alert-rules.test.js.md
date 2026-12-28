@@ -1,6 +1,6 @@
 - File nguồn: `backend/test/alert-rules.test.js`
 - SHA nguồn: `c9b6f819b17219377e2b0b5b11cf8a2db77588a4`
-- Số dòng nguồn: 28
+- Số dòng nguồn: 27
 
 # Giải thích từng dòng: backend/test/alert-rules.test.js
 
@@ -35,6 +35,5 @@
 | 25 | `});` | Dấu cú pháp mở/đóng object, array hoặc nhóm cấu hình; xác định phạm vi các thuộc tính con. |
 | 26 | `assert.deepEqual(alerts.map((item) => item.type), ["fire_detected", "intrusion_detected"]);` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 27 | `});` | Dấu cú pháp mở/đóng object, array hoặc nhóm cấu hình; xác định phạm vi các thuộc tính con. |
-| 28 | *(dòng trống)* | Dòng trống dùng để phân tách khối; không thực thi logic. |
 
 **Đã lập mục giải thích cho 28 dòng vật lý.**
