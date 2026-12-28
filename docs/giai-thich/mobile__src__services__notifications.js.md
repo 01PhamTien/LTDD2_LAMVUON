@@ -1,6 +1,6 @@
 - File nguồn: `mobile/src/services/notifications.js`
 - SHA nguồn: `0a8065e054747235d87df97610405144cb57faaf`
-- Số dòng nguồn: 90
+- Số dòng nguồn: 89
 
 # Giải thích từng dòng: mobile/src/services/notifications.js
 
@@ -97,6 +97,5 @@ File này xử lý thông báo trên điện thoại: tạo kênh Android, xin q
 | 87 | \`  });\` | Đóng callback và lời gọi addPushTokenListener. |
 | 88 | \`  return () => subscription.remove();\` | Trả về hàm cleanup. Khi gọi hàm này, listener được gỡ để tránh rò rỉ hoặc đăng ký lặp. |
 | 89 | \`}\` | Đóng listenForPushTokenChanges. |
-| 90 | *(trống cuối file)* | Dòng định dạng kết thúc file. |
 
-**Đã giải thích 90 dòng theo phiên bản nguồn.**
+**Đã giải thích 89 dòng theo phiên bản nguồn.**
