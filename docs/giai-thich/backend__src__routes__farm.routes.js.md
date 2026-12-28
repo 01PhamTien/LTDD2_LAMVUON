@@ -1,6 +1,6 @@
 - File nguồn: `backend/src/routes/farm.routes.js`
 - SHA nguồn: `ae86b3276b71bbbd9edddf5e05edf884b1aa05e9`
-- Số dòng nguồn: 45
+- Số dòng nguồn: 44
 
 # Giải thích từng dòng: farm.routes.js
 
