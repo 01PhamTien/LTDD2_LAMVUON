@@ -192,3 +192,36 @@ Các file dưới đây có bảng theo từng dòng nguồn, giải thích phâ
 - [ ] Kiểm tra lại từng bảng dòng của toàn bộ 40 file để bảo đảm mô tả không còn câu chung chung, nhất là JSX nhiều thuộc tính và các object StyleSheet dài.
 - [ ] Đối chiếu lại số dòng và SHA cho toàn bộ cặp nguồn/tài liệu sau khi hoàn tất chỉnh sửa.
 - [ ] Giải thích package-lock theo cấu trúc dependency; rà soát SVG theo từng nhóm phần tử.
+
+
+## Biên bản rà soát chất lượng — 2026-12-28
+
+### Phạm vi đã kiểm tra
+- 40 file JavaScript/JSX trong Backend và Mobile.
+- Từng cặp file nguồn ↔ tài liệu tương ứng.
+- SHA của file nguồn ghi trong tài liệu.
+- Tổng số dòng nguồn ghi trong tài liệu.
+- Số dòng trong bảng giải thích.
+- Các câu placeholder chung chung như “dòng này là một phần...” trong tài liệu JSX.
+
+### Kết quả
+- [x] 40/40 file JS/JSX có tài liệu tương ứng.
+- [x] Đã kiểm tra SHA nguồn và số dòng cho toàn bộ nhóm JS/JSX; các cặp đã rà soát khớp.
+- [x] Đã loại bỏ các mô tả placeholder chung chung khỏi bảng dòng của App.js, ui.js, 5 Screens và simulator.js.
+- [x] Đã bổ sung diễn giải chi tiết component dùng chung, props, callback, điều kiện render, style/Flexbox, state/ref/effect và luồng thông báo.
+- [x] Arduino/C++ không nằm trong phạm vi giải thích từng dòng.
+
+### Các bài học chuyên sâu
+- \`CAM_NANG_JAVASCRIPT_REACT_NATIVE.md\`: cú pháp nền tảng, kiểu dữ liệu, hàm, object/array, Promise, async/await, JSX, props, state và hooks.
+- \`HUONG_DAN_DOC_APP_JS_CHI_TIET.md\`: điều phối App, tab, state/ref, effects và FCM.
+- \`HUONG_DAN_DOC_CAC_SCREEN.md\`: logic nghiệp vụ Dashboard, Devices, Alerts, Sensors, Settings.
+- \`HUONG_DAN_DOC_UI_COMPONENTS_CHI_TIET.md\`: component dùng chung và từng nhóm style.
+- \`HUONG_DAN_DOC_ALERTS_SENSORS_SETTINGS.md\`: logic lọc cảnh báo, tính toán cảm biến và cài đặt.
+
+### Giới hạn còn lại
+- Bảng giải thích từng dòng là tài liệu học tập do dự án duy trì; khi source code đổi, SHA và số dòng phải được rà soát lại.
+- File package-lock là metadata npm tự sinh, không phải logic JavaScript; nên giải thích theo khối dependency/lockfile thay vì mô tả từng dòng như câu lệnh.
+- JSON/YAML/Docker/ENV và SVG là cấu hình/tài nguyên, cần đọc theo ngữ nghĩa định dạng tương ứng.
+- Đây là kiểm tra độ khớp và chất lượng mô tả trong tài liệu, không phải chứng nhận ứng dụng đã chạy qua toàn bộ kiểm thử hay biên dịch trên thiết bị.
+
+**Trạng thái:** Đã rà soát độ phủ và thông tin nguồn của 40/40 file JavaScript/JSX. Tài liệu đã được làm rõ các đoạn JSX/style có mô tả chung chung. Khi có thay đổi code, cần chạy lại quy trình đối chiếu.
