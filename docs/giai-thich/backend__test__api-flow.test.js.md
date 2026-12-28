@@ -1,6 +1,6 @@
 - File nguồn: `backend/test/api-flow.test.js`
 - SHA nguồn: `6ccd2e3d3d742ef69d0c7ba27e08a6c6e00d7e34`
-- Số dòng nguồn: 73
+- Số dòng nguồn: 72
 
 # Giải thích từng dòng: backend/test/api-flow.test.js
 
@@ -80,6 +80,5 @@
 | 70 | `assert.equal(acknowledged.success, true);` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 71 | `assert.equal(acknowledged.data.status, "acknowledged");` | Assertion: kiểm tra kết quả thực tế có đúng kỳ vọng không. Nếu sai, test thất bại. |
 | 72 | `});` | Dấu cú pháp mở/đóng object, array hoặc nhóm cấu hình; xác định phạm vi các thuộc tính con. |
-| 73 | *(dòng trống)* | Dòng trống dùng để phân tách khối; không thực thi logic. |
 
 **Đã lập mục giải thích cho 73 dòng vật lý.**
